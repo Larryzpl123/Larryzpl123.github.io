@@ -51,9 +51,14 @@ LINK: https://smartschedule.pythonanywhere.com/app
 DESCRIPTION: SSA's rotating Day 1–8 schedule is confusing, so I built a web app that folds it into one clean view.
 
 === AWARDS ===
-YEAR: 2025, 2026
-NAME: John Locke Global Essay Competition, History Shortlist (2025); History & Psychology Commendation (2026)
+YEAR: 2026
+NAME: John Locke Global Essay Competition, Commendation (History, Psychology)
 DETAIL: History & Psychology
+LINK:
+
+YEAR: 2025
+NAME: John Locke Global Essay Competition, Shortlist (History)
+DETAIL: History
 LINK:
 
 YEAR: 2025
