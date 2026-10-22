@@ -11,7 +11,7 @@ I also build things that simply have to work: a dining-hall ordering system for 
 === CURRENTLY ===
 Three **computational-neuroscience preprints** out this year: one recovering emergent gamma in a reduced **CA1 microcircuit**, one diagnosing why **motor-imagery BCIs** fail, one showing that smooth surrogate models certify firing patterns a real neuron cannot produce.
 
-Building **E-Dining**, a full-stack meal-ordering platform piloted with students and dining staff at Shady Side Academy.
+Building **E-Dining**, a full-stack meal-ordering platform tested by dining staff at Shady Side Academy, awaiting implementation.
 
 Founder and co-president of the **Computing Club**, president of the **Neuroscience Club** at Shady Side Academy.
 
@@ -43,7 +43,7 @@ DESCRIPTION: Taught myself Lua, SQL, and XML to build original civilizations: pa
 TAG: Web · 2025–present
 TITLE: E-Dining: Dining-Hall Ordering System
 LINK: https://ssaedining.pythonanywhere.com/
-DESCRIPTION: A system for pre-ordering packed lunches with nutrition and allergen info and kitchen feedback, built so the kitchen gets a clearer view of demand before service. Piloted with students and dining staff.
+DESCRIPTION: A system for pre-ordering packed lunches with nutrition and allergen info and kitchen feedback, built so the kitchen gets a clearer view of demand before service. Tested by dining staff; awaiting implementation.
 
 TAG: Web · 2024–present
 TITLE: Smart Schedule
