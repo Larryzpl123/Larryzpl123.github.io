@@ -29,7 +29,13 @@
           async src="//gc.zgo.at/count.js"></script>
   <script>
     (function () {
-      try { if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
+      var mode = 'light';
+      try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark' || t === 'auto') mode = t; } catch (e) {}
+      var h = new Date().getHours();
+      var eff = mode === 'auto' ? ((h >= 9 && h < 21) ? 'light' : 'dark') : mode;
+      var r = document.documentElement;
+      r.setAttribute('data-mode', mode);
+      if (eff === 'light') r.setAttribute('data-theme', 'light'); else r.removeAttribute('data-theme');
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -75,8 +81,8 @@
     .theme-toggle:hover{border-color:var(--accent);color:var(--accent);background:var(--toggle-hover-bg)}
     .theme-toggle:active{transform:scale(.94)}
     .theme-toggle svg{width:16px;height:16px;display:block}
-    .icon-sun{display:block}.icon-moon{display:none}
-    [data-theme="light"] .icon-sun{display:none}[data-theme="light"] .icon-moon{display:block}
+    .theme-toggle svg.icon-sun,.theme-toggle svg.icon-moon{display:none}
+    :root[data-mode="dark"] .theme-toggle svg.icon-sun{display:block}:root[data-mode="light"] .theme-toggle svg.icon-moon{display:block}:root[data-mode="auto"] .theme-toggle{gap:2px}:root[data-mode="auto"] .theme-toggle svg.icon-sun,:root[data-mode="auto"] .theme-toggle svg.icon-moon{display:block;width:12px;height:12px}
     .hero{padding:90px 0 72px;display:grid;grid-template-columns:1fr 280px;gap:56px;align-items:start}
     .eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:28px;display:inline-flex;align-items:center;gap:10px}
     .eyebrow::before{content:'//';color:var(--muted);font-weight:500}
@@ -278,11 +284,23 @@
     (function () {
       const root = document.documentElement, btn = document.querySelector('.theme-toggle');
       if (!btn) return;
+      const NEXT = { light: 'dark', dark: 'auto', auto: 'light' };
+      const LABEL = { light: 'Theme: light (click for dark)', dark: 'Theme: dark (click for auto)', auto: 'Theme: auto, light 9:00-21:00 (click for light)' };
+      function apply(mode) {
+        const h = new Date().getHours();
+        const eff = mode === 'auto' ? ((h >= 9 && h < 21) ? 'light' : 'dark') : mode;
+        root.setAttribute('data-mode', mode);
+        if (eff === 'light') root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+        btn.setAttribute('title', LABEL[mode]); btn.setAttribute('aria-label', LABEL[mode]);
+      }
+      let mode = root.getAttribute('data-mode') || 'light';
+      apply(mode);
       btn.addEventListener('click', function () {
-        const isLight = root.getAttribute('data-theme') === 'light';
-        if (isLight) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'light');
-        try { localStorage.setItem('theme', isLight ? 'dark' : 'light'); } catch (e) {}
+        mode = NEXT[mode] || 'light';
+        apply(mode);
+        try { localStorage.setItem('theme', mode); } catch (e) {}
       });
+      setInterval(function () { if (mode === 'auto') apply('auto'); }, 60000);
     })();
 
     // ===== SINGLE-FILE CONTENT LOADER — everything comes from content.txt =====
