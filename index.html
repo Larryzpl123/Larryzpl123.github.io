@@ -58,7 +58,7 @@
       --row-hover-bg:linear-gradient(90deg,rgba(0,176,255,.05),transparent);--toggle-hover-bg:rgba(0,176,255,.08);
     }
     :root[data-theme="light"]{
-      --bg:#F7F8FA;--bg-elev:#EEF1F5;--bg-soft:#EEF1F5;--ink:#14181F;--ink-soft:#374151;--muted:#6B7280;
+      --bg:#F7F8FA;--bg-elev:#EEF1F5;--bg-soft:#EEF1F5;--ink:#14181F;--ink-soft:#262D38;--muted:#535B68;
       --accent:#1F3A5F;--accent-bright:#2C5282;--accent-deep:#162B47;--accent-glow:rgba(31,58,95,.25);--line:#D5DAE1;--line-soft:#E4E8EE;
       --font-display:'Fraunces',Georgia,serif;--font-body:'Source Serif 4',Georgia,serif;--font-mono:'JetBrains Mono',ui-monospace,monospace;
       --bg-glow:radial-gradient(circle at 15% 0%,rgba(31,58,95,.04),transparent 45%),radial-gradient(circle at 85% 100%,rgba(31,58,95,.03),transparent 50%);
@@ -122,6 +122,7 @@
     .content-body{grid-column:2;max-width:720px}
     .content-body p{margin-bottom:18px;font-size:16.5px;color:var(--ink-soft)}
     :root[data-theme="light"] .content-body p{font-size:17.5px}
+    :root[data-theme="light"] .content-body p,:root[data-theme="light"] .project p,:root[data-theme="light"] .tagline{font-weight:430}
     .content-body p:last-child{margin-bottom:0}
     .content-body strong{color:var(--ink);font-weight:600}
     .content-body em{color:var(--accent);font-style:italic;text-shadow:var(--accent-text-glow)}
