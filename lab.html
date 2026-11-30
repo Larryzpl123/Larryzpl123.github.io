@@ -30,24 +30,17 @@
   :root{
     --bg:#050810;--bg-elev:#0B1426;--ink:#E0E7F4;--ink-soft:#95A4BD;--muted:#6B7A95;--line:#1A2542;
     --accent:#00B0FF;--real:#FF7A3D;--surr:#4DA8FF;--ok:#2BC48A;--shade:rgba(255,122,61,.13);
-    --bg-glow:radial-gradient(ellipse 80% 50% at 15% 0%,rgba(0,176,255,.08),transparent 60%),radial-gradient(ellipse 70% 50% at 85% 100%,rgba(2,119,189,.07),transparent 60%);
-      --bg-overlay:radial-gradient(circle,rgba(79,134,195,.09) 1px,transparent 1px);--bg-overlay:radial-gradient(circle,rgba(79,134,195,.09) 1px,transparent 1px);--bg-overlay-size:32px 32px;--bg-overlay-opacity:.28;
-      --accent-shadow:0 0 28px rgba(0,176,255,.35);
     --font-display:'IBM Plex Mono',ui-monospace,monospace;--font-body:'IBM Plex Sans',system-ui,sans-serif;--font-mono:'IBM Plex Mono',ui-monospace,monospace;
   }
   :root[data-theme="light"]{
     --bg:#F7F8FA;--bg-elev:#EEF1F5;--ink:#14181F;--ink-soft:#262D38;--muted:#535B68;--line:#D5DAE1;
     --accent:#1F3A5F;--real:#D55E00;--surr:#0072B2;--ok:#009E73;--shade:rgba(213,94,0,.10);
-    --bg-glow:radial-gradient(circle at 15% 0%,rgba(31,58,95,.04),transparent 45%),radial-gradient(circle at 85% 100%,rgba(31,58,95,.03),transparent 50%);
-      --bg-overlay:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");--bg-overlay:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");--bg-overlay-size:auto;--bg-overlay-opacity:.15;
-      --accent-shadow:none;
     --font-display:'Fraunces',Georgia,serif;--font-body:'Source Serif 4',Georgia,serif;--font-mono:'JetBrains Mono',ui-monospace,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);background-image:var(--bg-glow);min-height:100vh;color:var(--ink);font-family:var(--font-body);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
-  body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:var(--bg-overlay-opacity);z-index:1;background-image:var(--bg-overlay);background-size:var(--bg-overlay-size)}
+  body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
   :root[data-theme="light"] body{font-weight:430}
-  .wrap{max-width:900px;margin:0 auto;padding:0 24px 80px;position:relative;z-index:2}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px 80px}
   nav{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
   .brand{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;text-decoration:none}
   :root[data-theme="light"] .brand{color:var(--ink)}
@@ -63,15 +56,26 @@
   .caveats{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-soft)}
   .caveats .k{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
   .caveats ul{margin-left:20px}
+  .toc{list-style:decimal;margin:0 0 10px 22px;font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+  .toc a{color:var(--ink-soft);text-decoration:none} .toc a:hover{color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font:inherit;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:transparent;color:var(--ink-soft);cursor:pointer}
+  .chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .chip[aria-pressed="false"]{opacity:.45}
+  button.plain{font:inherit;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink-soft);padding:7px 12px;cursor:pointer}
+  button.plain:hover{border-color:var(--accent);color:var(--accent)}
+  .tip{position:fixed;pointer-events:none;z-index:10;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft);line-height:1.5;display:none;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+  #sc{aspect-ratio:16/10} #ps{aspect-ratio:16/8}
+  table.rtab{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:12.5px;margin-top:12px}
+  table.rtab td,table.rtab th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+  table.rtab th{font-weight:500;color:var(--muted);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+  table.rtab td.num{text-align:right}
   h1{font-family:var(--font-display);font-weight:500;font-size:clamp(40px,7vw,68px);letter-spacing:-.02em;line-height:1;margin:48px 0 18px}
   :root[data-theme="light"] h1{font-weight:400;font-variation-settings:"opsz" 144}
   h2{font-family:var(--font-display);font-weight:500;font-size:26px;line-height:1.2;margin:0 0 6px}
   :root[data-theme="light"] h2{font-weight:450;font-variation-settings:"opsz" 60}
   .kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
   .kicker a{color:inherit}
-  /* placeholders for Larry's own prose: delete each block once written */
-  .todo-unused{border:1.5px dashed var(--muted);border-radius:6px;padding:14px 18px;margin:18px 0;color:var(--muted);font-family:var(--font-mono);font-size:13px;line-height:1.6}
-  .todo b{color:var(--ink-soft)} .todo ul{margin:6px 0 0 18px}
   .demo{border:1px solid var(--line);background:var(--bg-elev);border-radius:10px;padding:22px;margin:30px 0}
   .controls{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:center;margin:16px 0 18px;font-family:var(--font-mono);font-size:13px;color:var(--ink-soft)}
   .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
@@ -99,7 +103,8 @@
     .controls{grid-template-columns:1fr}
     .readout{grid-template-columns:repeat(2,1fr)}
     .demo{padding:14px}
-    #fi{aspect-ratio:4/3} #tr{aspect-ratio:16/8}
+    #fi{aspect-ratio:4/3} #tr{aspect-ratio:16/8} #sc{aspect-ratio:1/1} #ps{aspect-ratio:4/3}
+    .readout .v{font-size:18px}
   }
 </style>
 </head>
@@ -117,6 +122,11 @@
   </nav>
 
   <h1>Lab</h1>
+  <ol class="toc">
+    <li><a href="#surrogate">Write side: ask a neuron for a firing rate</a></li>
+    <li><a href="#bci">Read side: 75 subjects, three cohorts</a></li>
+    <li><a href="#comb">Rhythm: a gamma peak under a theta comb</a></li>
+  </ol>
   
 
   <section class="demo" id="surrogate">
@@ -156,7 +166,52 @@
       <li>The curves are truncated at 40 &micro;A/cm&sup2;.</li></ul></div>
   </section>
 
-  <footer>Simulation: Connor-Stevens neuron, kinetics from Fehrman &amp; Meliza (2024), integrated with RK4 at 0.01 ms in your browser. Measured curve: archived f&ndash;I points from the preprint&rsquo;s code release. Preprint: <a href="https://doi.org/10.5281/zenodo.21645655">10.5281/zenodo.21645655</a>.</footer>
+  <section class="demo" id="bci">
+    <div class="kicker">2 &middot; Read side &middot; <a href="https://doi.org/10.5281/zenodo.21538627">preprint</a></div>
+    <h2>75 subjects, three cohorts</h2>
+    <div class="controls">
+      <span>Cohorts</span>
+      <div class="chips" id="cohorts"></div>
+      <span>Step 2</span>
+      <label class="chk"><input type="checkbox" id="gate" /> Transfer gate</label>
+      <span>Within-session &kappa; &gt;</span>
+      <div class="slider"><input id="gWithin" type="range" min="0" max="0.6" step="0.01" value="0.20" aria-label="Within-session kappa threshold" /><span class="val" id="gWithinV">0.20</span></div>
+      <span>Cross-session &kappa; &lt;</span>
+      <div class="slider"><input id="gCross" type="range" min="-0.1" max="0.4" step="0.01" value="0.10" aria-label="Cross-session kappa threshold" /><span class="val" id="gCrossV">0.10</span></div>
+    </div>
+    <canvas id="sc" aria-label="classDis against cross-session kappa for 75 subjects"></canvas>
+    <table class="rtab" id="rtab"></table>
+    <div class="verdict" id="gateOut">&nbsp;</div>
+  </section>
+
+  <section class="demo" id="comb">
+    <div class="kicker">3 &middot; Rhythm &middot; <a href="https://doi.org/10.5281/zenodo.21272958">preprint</a></div>
+    <h2>A gamma peak under a theta comb</h2>
+    <div class="controls">
+      <span>Theta locking</span>
+      <div class="slider"><input id="cJit" type="range" min="2" max="25" step="1" value="5" aria-label="Theta volley jitter in milliseconds" /><span class="val" id="cJitV">&sigma; 5 ms</span></div>
+      <span>Real gamma</span>
+      <div class="slider"><label class="chk"><input type="checkbox" id="cOn" checked /></label><input id="cHz" type="range" min="31" max="79" step="1" value="40" aria-label="Frequency of the injected gamma rhythm" /><span class="val" id="cHzV">40 Hz</span></div>
+      <span>Statistic</span>
+      <div class="seg" role="group" aria-label="Statistic" id="cStat">
+        <button type="button" data-n="0" aria-pressed="true">Raw max in 30&ndash;80 Hz</button>
+        <button type="button" data-n="1" aria-pressed="false">Comb-notched</button>
+      </div>
+      <span>Data</span>
+      <div><button type="button" class="plain" id="cRoll">Reroll spikes</button></div>
+    </div>
+    <canvas id="ps" aria-label="Power spectrum of the simulated population rate"></canvas>
+    <div class="readout">
+      <div><div class="k">Truth</div><div class="v" id="cT">&ndash;</div><div class="s">what was put in</div></div>
+      <div><div class="k">Peak found</div><div class="v c-surr" id="cF">&ndash;</div><div class="s" id="cFd">&nbsp;</div></div>
+      <div><div class="k">Surrogate null</div><div class="v" id="cP">&ndash;</div><div class="s" id="cPd">200 Poisson surrogates</div></div>
+      <div><div class="k">Verdict</div><div class="v" id="cV">&ndash;</div><div class="s" id="cVd">&nbsp;</div></div>
+    </div>
+    <div class="meta" id="cMeta">&nbsp;</div>
+  </section>
+
+  <footer>1: Connor-Stevens neuron, kinetics from Fehrman &amp; Meliza (2024), RK4 at 0.01 ms in your browser; measured curve from the preprint&rsquo;s code release (<a href="https://doi.org/10.5281/zenodo.21645655">10.5281/zenodo.21645655</a>). 2: per-subject values from the analysis archive (<a href="https://doi.org/10.5281/zenodo.21537476">10.5281/zenodo.21537476</a>); correlations and intervals recomputed live. 3: spike generator, Welch spectrum, prominence statistics and Poisson surrogates ported from the CA1 archive (<a href="https://doi.org/10.5281/zenodo.21265445">10.5281/zenodo.21265445</a>).</footer>
+<div class="tip" id="tip"></div>
 </div>
 
 <script>
@@ -277,7 +332,121 @@ function buildCell(points, minStep = 0) {
 
 
 
+// Ports of Hippocampus CA1/github_upload/v2/spectral_null.py (pop_rate, psd, prominence,
+// prominence_notched, poisson_surrogate, test_rhythm p-value) and artifact_demo.py
+// (volleys, ground_truth). Same constants: 1 ms bins, Welch nperseg 8192, fit 1-100 Hz, band 30-80.
+const CA1 = (function () {
+  const DT = 1e-3, NPERSEG = 8192, FIT_LO = 1, FIT_HI = 100, BAND = [30, 80], DRIVE = 6.0;
+  const N_NEURON = 80, BASE_HZ = 6.0, T = 21.0;
+
+  function rng(seed) {                       // mulberry32 + Box-Muller
+    let a = seed >>> 0, spare = null;
+    const u = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const normal = () => { if (spare !== null) { const s = spare; spare = null; return s; }
+      let x, y, r; do { x = 2 * u() - 1; y = 2 * u() - 1; r = x * x + y * y; } while (r >= 1 || r === 0);
+      const m = Math.sqrt(-2 * Math.log(r) / r); spare = y * m; return x * m; };
+    const poisson = lam => {
+      if (lam <= 0) return 0;
+      if (lam < 30) { const L = Math.exp(-lam); let k = 0, p = 1; do { k++; p *= u(); } while (p > L); return k - 1; }
+      return Math.max(0, Math.round(lam + Math.sqrt(lam) * normal()));
+    };
+    return { u, normal, poisson };
+  }
+
+  function volleys(f, jitterMs, nPer, R, out, phase = 0.25) {
+    const nCyc = Math.floor(T * f), s = jitterMs / 1000;
+    for (let c = 0; c < nCyc; c++) for (let i = 0; i < nPer; i++) {
+      const t = (c + phase) / f + R.normal() * s; if (t >= 0 && t < T) out.push(t);
+    }
+  }
+  // artifact_demo.ground_truth: union of a 6 Hz theta volley train and, optionally, an independent gamma volley train
+  function groundTruth(R, thetaJit, gammaHz, gammaJit = 3.0, gammaFrac = 0.5) {
+    const nTotal = N_NEURON * BASE_HZ, st = [];
+    const nTheta = Math.round(nTotal * (gammaHz ? 1 - gammaFrac : 1) / DRIVE);
+    volleys(DRIVE, thetaJit, Math.max(nTheta, 1), R, st);
+    if (gammaHz) volleys(gammaHz, gammaJit, Math.max(Math.round(nTotal * gammaFrac / gammaHz), 1), R, st, 0.5);
+    return st;
+  }
+  function popRate(st) {
+    const nb = Math.round(T / DT), r = new Float64Array(nb), k = 1 / (N_NEURON * DT);
+    for (const t of st) { const b = Math.floor(t / DT); if (b >= 0 && b < nb) r[b] += k; }
+    return r;
+  }
+
+  // radix-2 FFT, in place
+  function fft(re, im) {
+    const n = re.length;
+    for (let i = 1, j = 0; i < n; i++) { let bit = n >> 1; for (; j & bit; bit >>= 1) j ^= bit; j ^= bit; if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; } }
+    for (let len = 2; len <= n; len <<= 1) {
+      const ang = -2 * Math.PI / len, wr = Math.cos(ang), wi = Math.sin(ang);
+      for (let i = 0; i < n; i += len) { let cr = 1, ci = 0;
+        for (let j = 0; j < len / 2; j++) {
+          const a = i + j, b = a + len / 2, xr = re[b] * cr - im[b] * ci, xi = re[b] * ci + im[b] * cr;
+          re[b] = re[a] - xr; im[b] = im[a] - xi; re[a] += xr; im[a] += xi;
+          const t = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = t; } }
+    }
+  }
+  const HANN = (() => { const w = new Float64Array(NPERSEG); for (let i = 0; i < NPERSEG; i++) w[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / NPERSEG); return w; })();
+  const S2 = HANN.reduce((a, b) => a + b * b, 0);
+  // scipy.signal.welch defaults: periodic Hann, 50% overlap, per-segment constant detrend, density, one-sided
+  function psd(sig) {
+    const n = sig.length; let mean = 0; for (let i = 0; i < n; i++) mean += sig[i]; mean /= n;
+    const step = NPERSEG / 2, nseg = Math.floor((n - NPERSEG) / step) + 1, nf = NPERSEG / 2 + 1, P = new Float64Array(nf);
+    const re = new Float64Array(NPERSEG), im = new Float64Array(NPERSEG);
+    for (let s = 0; s < nseg; s++) {
+      const o = s * step; let m = 0; for (let i = 0; i < NPERSEG; i++) m += sig[o + i] - mean; m /= NPERSEG;
+      for (let i = 0; i < NPERSEG; i++) { re[i] = (sig[o + i] - mean - m) * HANN[i]; im[i] = 0; }
+      fft(re, im);
+      for (let k = 0; k < nf; k++) P[k] += re[k] * re[k] + im[k] * im[k];
+    }
+    const fs = 1 / DT, scale = 1 / (fs * S2 * nseg), f = new Float64Array(nf);
+    for (let k = 0; k < nf; k++) { P[k] *= scale * (k === 0 || k === nf - 1 ? 1 : 2); f[k] = k * fs / NPERSEG; }
+    return { f, P };
+  }
+  // prominence (notch=false) and prominence_notched (notch=true, 4 bins), as in spectral_null.py
+  function prominence(f, P, notch) {
+    const df = f[1] - f[0], keep = [];
+    for (let k = 0; k < f.length; k++) {
+      if (f[k] < FIT_LO || f[k] > FIT_HI || !(P[k] > 0)) continue;
+      if (notch) { let ok = true; for (let h = 1; h <= Math.floor(FIT_HI / DRIVE) + 1; h++) if (Math.abs(f[k] - DRIVE * h) <= 4 * df) { ok = false; break; } if (!ok) continue; }
+      keep.push(k);
+    }
+    let sx = 0, sy = 0, sxx = 0, sxy = 0; const n = keep.length;
+    for (const k of keep) { const x = Math.log10(f[k]), y = Math.log10(P[k]); sx += x; sy += y; sxx += x * x; sxy += x * y; }
+    const b = (n * sxy - sx * sy) / (n * sxx - sx * sx), a = (sy - b * sx) / n;
+    let best = -Infinity, fpk = NaN;
+    for (const k of keep) { if (f[k] < BAND[0] || f[k] > BAND[1]) continue;
+      const ratio = P[k] / Math.pow(10, a + b * Math.log10(f[k])); if (ratio > best) { best = ratio; fpk = f[k]; } }
+    return { db: 10 * Math.log10(best), fpk, a, b, keep };
+  }
+  function gaussSmooth(x, sigma) {          // scipy.ndimage.gaussian_filter1d, truncate 4, mode 'reflect'
+    const r = Math.floor(4 * sigma + 0.5), w = new Float64Array(2 * r + 1); let s = 0;
+    for (let i = -r; i <= r; i++) { w[i + r] = Math.exp(-0.5 * i * i / (sigma * sigma)); s += w[i + r]; }
+    for (let i = 0; i < w.length; i++) w[i] /= s;
+    const n = x.length, out = new Float64Array(n);
+    const at = i => { if (i < 0) i = -i - 1; if (i >= n) i = 2 * n - i - 1; return x[i]; };
+    for (let i = 0; i < n; i++) { let v = 0; for (let j = -r; j <= r; j++) v += w[j + r] * at(i + j); out[i] = v; }
+    return out;
+  }
+  function poissonSurrogate(rate, R) {     // keep the slow rate (theta, mean rate), redraw spikes
+    const sm = gaussSmooth(rate, (1 / (3 * BAND[0])) / DT), out = new Float64Array(rate.length), k = N_NEURON * DT;
+    for (let i = 0; i < rate.length; i++) out[i] = R.poisson(Math.max(0, sm[i]) * k) / k;
+    return out;
+  }
+  // the three live screens of test_rhythm: p < .05 vs surrogate null, not at a band edge, not a drive/rate harmonic
+  function screens(obs, fpk, nullArr, df, notch) {
+    let ge = 0; for (const v of nullArr) if (v >= obs) ge++;
+    const p = (1 + ge) / (1 + nullArr.length);
+    const edge = Math.abs(fpk - BAND[0]) <= 1.5 * df || Math.abs(fpk - BAND[1]) <= 1.5 * df;
+    const kD = Math.round(fpk / DRIVE), harm = kD >= 1 && kD <= 15 && Math.abs(fpk - kD * DRIVE) <= 1.5 * df ? kD : null;
+    return { p, edge, harm, rhythm: p < 0.05 && !edge && harm === null };
+  }
+  return { rng, groundTruth, popRate, psd, prominence, poissonSurrogate, screens, BAND, DRIVE, T };
+})();
+
+
 const FI = {"CSI": [[0.0, 0.0], [2.0, 0.0], [4.0, 0.0], [6.0, 0.0], [8.0, 0.0], [8.1, 0.0], [8.2, 2.86], [8.3, 4.29], [8.4, 5.71], [8.5, 7.14], [8.6, 8.57], [8.7, 10.0], [8.8, 11.43], [8.9, 12.86], [9.0, 14.29], [9.1, 15.71], [10.0, 27.14], [12.0, 50.0], [14.0, 68.57], [16.0, 87.14], [18.0, 102.86], [20.0, 117.14], [22.0, 132.86], [24.0, 145.71], [26.0, 157.14], [28.0, 168.57], [30.0, 180.0], [32.0, 188.57], [34.0, 198.57], [36.0, 207.14], [38.0, 215.71], [40.0, 222.86]], "CSII": [[0.0, 0.0], [2.0, 0.0], [4.0, 0.0], [6.0, 0.0], [7.1, 0.0], [7.12, 0.0], [7.14, 0.0], [7.16, 67.14], [7.18, 70.0], [7.2, 72.86], [7.22, 74.29], [7.24, 75.71], [7.26, 77.14], [7.28, 78.57], [7.3, 77.14], [8.0, 94.29], [10.0, 115.71], [12.0, 131.43], [14.0, 144.29], [16.0, 155.71], [18.0, 165.71], [20.0, 175.71], [22.0, 184.29], [24.0, 191.43], [26.0, 198.57], [28.0, 205.71], [30.0, 211.43], [32.0, 218.57], [34.0, 222.86], [36.0, 230.0], [38.0, 235.71], [40.0, 240.0]]};
+const BCI = [["BCI IV 2a",1,0.8379008939208142,0.6944444444444444,0.7041873067065589],["BCI IV 2a",2,0.2887956176298421,0.2731481481481481,0.3462718614362614],["BCI IV 2a",3,0.6677999882875578,0.662037037037037,0.8151194508444697],["BCI IV 2a",4,0.32945224704243475,0.3935185185185185,0.351470563039501],["BCI IV 2a",5,0.26088456080686284,0.2824074074074074,0.17081176943611182],["BCI IV 2a",6,0.28161538575494993,0.2685185185185185,0.24983879970708128],["BCI IV 2a",7,0.5004408350016901,0.5787037037037037,0.6817041534360909],["BCI IV 2a",8,0.7164573273357966,0.7037037037037037,0.7499359245149428],["BCI IV 2a",9,0.9157349596600666,0.587962962962963,0.6717931188106767],["BNCI2015-001",1,1.0723872216956025,0.9,0.95],["BNCI2015-001",2,1.1215873859211773,0.94,0.9099999999999999],["BNCI2015-001",3,0.5412739886728919,0.76,0.8099999999999999],["BNCI2015-001",4,0.6357580637243447,0.75,0.64],["BNCI2015-001",5,0.44508144205929007,0.73,0.82],["BNCI2015-001",6,0.278708524689801,0.4499999999999999,0.48],["BNCI2015-001",7,0.5734502254134208,0.8,0.82],["BNCI2015-001",8,0.16361108535324212,0.17,0.20999999999999996],["BNCI2015-001",9,0.20763766367152978,0.52,0.14999999999999997],["BNCI2015-001",10,0.2871695333360256,0.26,0.43000000000000005],["BNCI2015-001",11,0.37408026250854776,0.05,0.86],["BNCI2015-001",12,0.16283673269025822,0.02,0.13],["Lee2019",1,0.16921979746093962,0.28,-0.059999999999999984],["Lee2019",2,0.23631663473748518,0.14,0.86],["Lee2019",3,0.2976673192979006,0.78,0.9199999999999999],["Lee2019",4,0.16310535336183696,0.0,0.09999999999999998],["Lee2019",5,0.22883512367599476,0.0799999999999999,0.86],["Lee2019",6,0.2171944011153582,0.5,0.54],["Lee2019",7,0.20913853690839235,0.14,0.16],["Lee2019",8,0.19517971677627988,-0.1399999999999999,-0.019999999999999997],["Lee2019",9,0.21346190276040047,0.16,0.72],["Lee2019",10,0.23160531452017638,0.0999999999999999,0.24000000000000005],["Lee2019",11,0.18879638209970298,0.0,0.039999999999999945],["Lee2019",12,0.26828738212838116,0.02,0.4],["Lee2019",13,0.19569097405492356,0.02,0.44000000000000006],["Lee2019",14,0.23772129375236453,0.0,0.15999999999999998],["Lee2019",15,0.26832185253664675,-0.06,0.23999999999999994],["Lee2019",16,0.3788231796242345,-0.08,0.12],["Lee2019",17,0.1990724552745172,0.0,0.5800000000000001],["Lee2019",18,0.28668147555192786,0.5800000000000001,0.9199999999999999],["Lee2019",19,0.2549816866356895,0.6599999999999999,0.6],["Lee2019",20,0.20128555011111027,0.0,0.5599999999999999],["Lee2019",21,0.31194795407275744,0.94,0.9800000000000001],["Lee2019",22,0.249132446211346,0.0,0.36],["Lee2019",23,0.23709639676641536,0.6599999999999999,0.8400000000000001],["Lee2019",24,0.2355416150798469,0.3,0.6],["Lee2019",25,0.22461092055074405,0.2199999999999999,0.2],["Lee2019",26,0.18341468672605343,0.06,0.019999999999999973],["Lee2019",27,0.1635690446724317,-0.1599999999999999,-0.20000000000000004],["Lee2019",28,0.3012427288938886,0.7,0.56],["Lee2019",29,0.6875188110868263,0.8200000000000001,0.5800000000000001],["Lee2019",30,0.18982392088831504,0.0,0.33999999999999997],["Lee2019",31,0.18702975376929282,-0.02,0.09999999999999998],["Lee2019",32,0.342324162603938,0.8,0.96],["Lee2019",33,0.2836961147911592,0.84,0.8400000000000001],["Lee2019",34,0.20599734794209124,0.0999999999999999,0.05999999999999996],["Lee2019",35,0.2224964460440474,0.0,0.6199999999999999],["Lee2019",36,0.37856567898284293,0.94,0.9399999999999998],["Lee2019",37,0.3227473134689089,0.48,0.9],["Lee2019",38,0.21647663262994776,0.04,0.09999999999999998],["Lee2019",39,0.22109412299569844,0.1999999999999999,0.5599999999999999],["Lee2019",40,0.22208787499883925,-0.04,0.05999999999999994],["Lee2019",41,0.1757777699118198,0.06,0.05999999999999996],["Lee2019",42,0.2138175009333499,0.26,0.09999999999999998],["Lee2019",43,0.24012924216910697,0.26,0.6399999999999999],["Lee2019",44,0.27217301116240106,0.9,0.76],["Lee2019",45,0.2557197165164139,0.6,0.72],["Lee2019",46,0.21710509369522318,0.0,0.07999999999999999],["Lee2019",47,0.19625829438967812,0.16,0.07999999999999996],["Lee2019",48,0.2342962279356943,0.14,0.44000000000000006],["Lee2019",49,0.22790871326580622,0.3,0.44000000000000006],["Lee2019",50,0.21452274377710373,0.0,0.25999999999999995],["Lee2019",51,0.20836180511774438,0.12,0.07999999999999999],["Lee2019",52,0.21793419875602976,0.12,0.38],["Lee2019",53,0.19358737031451906,0.2199999999999999,0.33999999999999997],["Lee2019",54,0.19331849514658464,-0.02,0.1]];
 
 (function () {
   const cells = { I: buildCell(FI.CSI, 0.5), II: buildCell(FI.CSII, 0.5) };
@@ -412,8 +581,8 @@ const FI = {"CSI": [[0.0, 0.0], [2.0, 0.0], [4.0, 0.0], [6.0, 0.0], [8.0, 0.0], 
 
   function update(resim) { readouts(); drawFI(); if (resim) { drawTrace(0); simulate(); } }
 
-  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
-    type = b.dataset.type; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('#surrogate .seg button').forEach(b => b.addEventListener('click', () => {
+    type = b.dataset.type; document.querySelectorAll('#surrogate .seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
     update(true);
   }));
   $('rho').addEventListener('input', e => { rho = +e.target.value; update(true); });
@@ -439,6 +608,225 @@ const FI = {"CSI": [[0.0, 0.0], [2.0, 0.0], [4.0, 0.0], [6.0, 0.0], [8.0, 0.0], 
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawFI(); drawTrace(1); });
   update(true);
 })();
+// ===================== shared helpers for demos 2 and 3 =====================
+(function () {
+  const $ = id => document.getElementById(id);
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const mono = () => '11px ' + (css('--font-mono') || 'monospace');
+  function setup(c) {
+    const r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
+    const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w: r.width, h: r.height };
+  }
+  const tip = $('tip');
+  function showTip(e, html) { tip.innerHTML = html; tip.style.display = 'block'; tip.style.left = Math.min(e.clientX + 14, window.innerWidth - 230) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; }
+  function hideTip() { tip.style.display = 'none'; }
+
+  // ===================== 2. BCI: classDis vs cross-session kappa =====================
+  const COH = [
+    { key: 'BCI IV 2a', col: '#E69F00', on: true },
+    { key: 'BNCI2015-001', col: '#56B4E9', on: true },
+    { key: 'Lee2019', col: '#009E73', on: true }];
+  // Step 3 outcomes at the paper's thresholds (within > .20, cross < .10), from phase3b / phase3h permutation CSVs
+  const RECOVERED = { 'Lee2019:5': 'MDM', 'Lee2019:12': 'FBCSP', 'Lee2019:17': 'FBCSP', 'Lee2019:20': 'FBCSP' };
+  const pts = BCI.map(([c, s, cd, cross, within]) => ({ c, s, cd, cross, within }));
+  let gateOn = false, thW = 0.20, thC = 0.10, scPos = [];
+
+  function pearson(xs, ys) {
+    const n = xs.length, mx = xs.reduce((a, b) => a + b) / n, my = ys.reduce((a, b) => a + b) / n;
+    let sxy = 0, sxx = 0, syy = 0; for (let i = 0; i < n; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) ** 2; syy += (ys[i] - my) ** 2; }
+    return { r: sxy / Math.sqrt(sxx * syy), slope: sxy / sxx, icpt: my - sxy / sxx * mx, n };
+  }
+  const ci = (r, n) => { const z = Math.atanh(r), se = 1 / Math.sqrt(n - 3); return [Math.tanh(z - 1.96 * se), Math.tanh(z + 1.96 * se)]; };
+  const f2 = x => (x < 0 ? '−' : '') + Math.abs(x).toFixed(2).replace(/^0/, '');
+  // 1e-9 tolerance: kappa values such as 0.10 are stored as 0.0999999999999999, which would wrongly pass a strict < 0.10
+  const flagged = p => p.within > thW + 1e-9 && p.cross < thC - 1e-9;
+  const atDefault = () => Math.abs(thW - 0.20) < 1e-9 && Math.abs(thC - 0.10) < 1e-9;
+  function outcome(p) {
+    if (!gateOn || !flagged(p)) return null;
+    if (!atDefault()) return 'flagged';
+    return RECOVERED[p.c + ':' + p.s] ? 'recovered (' + RECOVERED[p.c + ':' + p.s] + ')' : 'transfer failure';
+  }
+
+  function chips() {
+    const box = $('cohorts');
+    COH.forEach(c => {
+      const n = pts.filter(p => p.c === c.key).length, b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.setAttribute('aria-pressed', 'true');
+      b.innerHTML = `<i style="background:${c.col}"></i>${c.key} (${n})`;
+      b.addEventListener('click', () => { c.on = !c.on; b.setAttribute('aria-pressed', c.on); bciDraw(); });
+      box.appendChild(b);
+    });
+  }
+
+  function bciDraw() {
+    const { g, w, h } = setup($('sc'));
+    const L = 52, R = 14, T = 12, B = 40, pw = w - L - R, ph = h - T - B, XMAX = 1.15, YMIN = -0.25, YMAX = 1.0;
+    const X = x => L + pw * x / XMAX, Y = y => T + ph * (1 - (y - YMIN) / (YMAX - YMIN));
+    const muted = css('--muted'), line = css('--line'), ink = css('--ink-soft'), real = css('--real'), ok = css('--ok');
+    g.clearRect(0, 0, w, h); g.font = mono(); g.strokeStyle = line; g.fillStyle = muted; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(L, T); g.lineTo(L, T + ph); g.lineTo(L + pw, T + ph); g.stroke();
+    g.textAlign = 'right'; g.textBaseline = 'middle';
+    for (let y = -0.25; y <= 1.001; y += 0.25) { g.fillText(y.toFixed(2), L - 6, Y(y)); }
+    g.setLineDash([2, 4]); g.beginPath(); g.moveTo(L, Y(0)); g.lineTo(L + pw, Y(0)); g.stroke(); g.setLineDash([]);
+    g.textAlign = 'center'; g.textBaseline = 'top';
+    for (let x = 0; x <= 1.1; x += 0.2) g.fillText(x.toFixed(1), X(x), T + ph + 6);
+    g.fillText('classDis, training session only', L + pw / 2, T + ph + 22);
+    g.save(); g.translate(14, T + ph / 2); g.rotate(-Math.PI / 2); g.fillText('cross-session κ (CSP-LDA)', 0, -6); g.restore();
+    if (gateOn) {                       // the gate region: cross-session kappa below the threshold
+      g.fillStyle = css('--shade'); g.fillRect(L, Y(thC), pw, Y(YMIN) - Y(thC));
+      g.fillStyle = real; g.textAlign = 'right'; g.textBaseline = 'bottom'; g.fillText('cross-session κ < ' + thC.toFixed(2), L + pw - 6, Y(thC) - 3);
+    }
+    const on = COH.filter(c => c.on).map(c => c.key), vis = pts.filter(p => on.includes(p.c));
+    // per-cohort least-squares lines
+    COH.filter(c => c.on).forEach(c => {
+      const q = pts.filter(p => p.c === c.key), fit = pearson(q.map(p => p.cd), q.map(p => p.cross));
+      const x0 = Math.min(...q.map(p => p.cd)), x1 = Math.max(...q.map(p => p.cd));
+      g.strokeStyle = c.col; g.globalAlpha = .55; g.lineWidth = 1.5; g.beginPath();
+      g.moveTo(X(x0), Y(fit.icpt + fit.slope * x0)); g.lineTo(X(x1), Y(fit.icpt + fit.slope * x1)); g.stroke(); g.globalAlpha = 1;
+    });
+    scPos = [];
+    for (const p of vis) {
+      const col = COH.find(c => c.key === p.c).col, x = X(p.cd), y = Y(p.cross), o = outcome(p);
+      if (o) {                          // gap: within-session score above, cross-session below
+        const yw = Y(Math.min(p.within, YMAX));
+        g.strokeStyle = col; g.lineWidth = 1; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(x, y); g.lineTo(x, yw); g.stroke(); g.setLineDash([]);
+        g.beginPath(); g.arc(x, yw, 3.5, 0, 7); g.stroke();
+        g.strokeStyle = o.startsWith('recovered') ? ok : o === 'transfer failure' ? real : ink; g.lineWidth = 2;
+        g.beginPath(); g.arc(x, y, 7.5, 0, 7); g.stroke();
+      }
+      g.fillStyle = col; g.globalAlpha = gateOn && !o ? .35 : .9; g.beginPath(); g.arc(x, y, 4.2, 0, 7); g.fill(); g.globalAlpha = 1;
+      scPos.push({ x, y, p, o });
+    }
+    bciTable(on);
+  }
+
+  function bciTable(on) {
+    const rows = [], zs = []; let wsum = 0;
+    for (const c of COH) {
+      if (!on.includes(c.key)) continue;
+      const q = pts.filter(p => p.c === c.key), fit = pearson(q.map(p => p.cd), q.map(p => p.cross)), [lo, hi] = ci(fit.r, fit.n);
+      const fl = q.filter(flagged).length;
+      zs.push(Math.atanh(fit.r) * (fit.n - 3)); wsum += fit.n - 3;
+      rows.push(`<tr><td><span style="color:${c.col}">●</span> ${c.key}</td><td class="num">${fit.n}</td><td class="num">${f2(fit.r)}</td><td class="num">[${f2(lo)}, ${f2(hi)}]</td>${gateOn ? `<td class="num">${fl} (${(100 * fl / fit.n).toFixed(1)}%)</td>` : ''}</tr>`);
+    }
+    if (rows.length > 1) {
+      const zb = zs.reduce((a, b) => a + b) / wsum, se = 1 / Math.sqrt(wsum), n = pts.filter(p => on.includes(p.c)).length;
+      const fl = pts.filter(p => on.includes(p.c) && flagged(p)).length;
+      rows.push(`<tr><td><b>Pooled, fixed effect</b></td><td class="num">${n}</td><td class="num"><b>${f2(Math.tanh(zb))}</b></td><td class="num">[${f2(Math.tanh(zb - 1.96 * se))}, ${f2(Math.tanh(zb + 1.96 * se))}]</td>${gateOn ? `<td class="num">${fl} (${(100 * fl / n).toFixed(1)}%)</td>` : ''}</tr>`);
+    }
+    $('rtab').innerHTML = rows.length ? `<tr><th>Cohort</th><th class="num">n</th><th class="num">r</th><th class="num">95% CI</th>${gateOn ? '<th class="num">flagged</th>' : ''}</tr>` + rows.join('') : '';
+    const out = $('gateOut');
+    if (!gateOn) { out.className = 'verdict'; out.innerHTML = '&nbsp;'; return; }
+    const vis = pts.filter(p => on.includes(p.c) && flagged(p));
+    if (!atDefault()) { out.className = 'verdict'; out.textContent = vis.length + ' flagged at these thresholds. Step 3 was run only at within > 0.20, cross < 0.10.'; return; }
+    const rec = vis.filter(p => RECOVERED[p.c + ':' + p.s]).length;
+    out.className = 'verdict';
+    out.innerHTML = `${vis.length} flagged &middot; <span class="c-ok">${rec} recovered by a stronger decoder (green ring)</span> &middot; <span class="c-real">${vis.length - rec} transfer failure (red ring)</span>`;
+  }
+
+  $('sc').addEventListener('mousemove', e => {
+    const r = e.target.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    let best = null, bd = 64; for (const q of scPos) { const d = (q.x - mx) ** 2 + (q.y - my) ** 2; if (d < bd) { bd = d; best = q; } }
+    if (!best) return hideTip();
+    const p = best.p;
+    showTip(e, `<b>${p.c} &middot; S${p.s}</b><br>classDis ${p.cd.toFixed(3)}<br>cross-session &kappa; ${p.cross.toFixed(2)}<br>within-session &kappa; ${p.within.toFixed(2)}${best.o ? '<br>' + best.o : ''}`);
+  });
+  $('sc').addEventListener('mouseleave', hideTip);
+  $('gate').addEventListener('change', e => { gateOn = e.target.checked; bciDraw(); });
+  $('gWithin').addEventListener('input', e => { thW = +e.target.value; $('gWithinV').textContent = thW.toFixed(2); bciDraw(); });
+  $('gCross').addEventListener('input', e => { thC = +e.target.value; $('gCrossV').textContent = thC.toFixed(2); bciDraw(); });
+  chips();
+
+  // ===================== 3. CA1: the comb masks a real rhythm =====================
+  let jit = 5, gOn = true, gHz = 40, notch = false, seed = 1, cur = null, token = 0;
+
+  function cCompute() {
+    const R = CA1.rng(seed), st = CA1.groundTruth(R, jit, gOn ? gHz : null), rate = CA1.popRate(st), sp = CA1.psd(rate);
+    const stat = CA1.prominence(sp.f, sp.P, notch);
+    cur = { rate, sp, stat, nulls: [], done: false, nSpk: st.length, truth: gOn ? gHz : null, notch };
+    cReadout(); cDraw(); cNull(++token);
+  }
+  function cNull(tk) {                        // 200 Poisson surrogates, scored with the same statistic, in chunks
+    const R = CA1.rng(seed * 7919 + 17), c = cur;
+    const chunk = () => {
+      if (tk !== token) return;
+      for (let i = 0; i < 10 && c.nulls.length < 200; i++) { const s = CA1.psd(CA1.poissonSurrogate(c.rate, R)); c.nulls.push(CA1.prominence(s.f, s.P, c.notch).db); }
+      if (c.nulls.length >= 200) c.done = true;
+      cReadout(); if (c.done) cDraw(); else setTimeout(chunk, 0);
+    };
+    setTimeout(chunk, 0);
+  }
+  function cReadout() {
+    const c = cur, s = c.stat, df = c.sp.f[1] - c.sp.f[0];
+    $('cT').textContent = c.truth ? c.truth + ' Hz' : 'no rhythm';
+    $('cF').textContent = s.fpk.toFixed(1) + ' Hz'; $('cFd').textContent = s.db.toFixed(1) + ' dB above the 1/f fit';
+    if (!c.done) { $('cP').textContent = c.nulls.length + '/200'; $('cPd').textContent = 'scoring surrogates…'; $('cV').textContent = '…'; $('cV').className = 'v'; $('cVd').innerHTML = '&nbsp;'; return; }
+    const sc = CA1.screens(s.db, s.fpk, c.nulls, df, c.notch), srt = [...c.nulls].sort((a, b) => a - b);
+    $('cP').textContent = 'p = ' + sc.p.toFixed(3); $('cPd').textContent = 'null 95th pct ' + srt[189].toFixed(1) + ' dB';
+    const why = [sc.p >= 0.05 ? 'not above chance' : null, sc.edge ? 'peak at band edge' : null, sc.harm ? '= ' + sc.harm + ' × 6 Hz drive' : null].filter(Boolean);
+    const v = $('cV');
+    v.textContent = sc.rhythm ? 'rhythm' : 'no rhythm';
+    const right = c.truth ? (sc.rhythm && Math.abs(s.fpk - c.truth) < 1) : !sc.rhythm;
+    v.className = 'v ' + (right ? 'c-ok' : 'c-real');
+    $('cVd').textContent = (right ? '✓ matches the truth' : (c.truth ? '✗ missed the real ' + c.truth + ' Hz' : '✗ false alarm')) + (why.length ? ' · ' + why.join(', ') : '');
+    $('cMeta').textContent = 'Generated just now: ' + c.nSpk.toLocaleString() + ' spikes from 80 cells over 21 s, binned at 1 ms, Welch spectrum (8192-point segments, 0.12 Hz resolution), then 200 surrogates that keep the theta rhythm and firing rate and erase fast synchrony.';
+  }
+  function cDraw() {
+    if (!cur) return;
+    const { g, w, h } = setup($('ps')), { f, P } = cur.sp, s = cur.stat, df = f[1] - f[0];
+    const L = 52, R = 14, T = 14, B = 40, pw = w - L - R, ph = h - T - B, FMAX = 100;
+    const dB = v => 10 * Math.log10(v);
+    let lo = Infinity, hi = -Infinity;
+    for (let k = 0; k < f.length && f[k] <= FMAX; k++) if (f[k] >= 1) { const v = dB(P[k]); lo = Math.min(lo, v); hi = Math.max(hi, v); }
+    lo = Math.floor(lo / 10) * 10; hi = Math.ceil(hi / 10) * 10 + 5;
+    const X = fr => L + pw * fr / FMAX, Y = v => T + ph * (1 - (v - lo) / (hi - lo));
+    const muted = css('--muted'), line = css('--line'), surr = css('--surr'), real = css('--real'), ink = css('--ink');
+    g.clearRect(0, 0, w, h); g.font = mono(); g.lineWidth = 1;
+    g.fillStyle = css('--bg'); g.globalAlpha = .6; g.fillRect(X(30), T, X(80) - X(30), ph); g.globalAlpha = 1;
+    g.fillStyle = muted; g.textAlign = 'right'; g.textBaseline = 'top'; g.fillText('search band 30–80 Hz', X(80) - 4, T + ph - 16);
+    if (cur.notch) {                          // excised bins: within 4 bins of every multiple of the 6 Hz drive
+      g.fillStyle = muted; g.globalAlpha = .18;
+      for (let k = 1; k * 6 <= FMAX; k++) g.fillRect(X(6 * k - 4 * df), T, Math.max(1.5, X(6 * k + 4 * df) - X(6 * k - 4 * df)), ph);
+      g.globalAlpha = 1;
+    }
+    g.strokeStyle = line; g.beginPath(); g.moveTo(L, T); g.lineTo(L, T + ph); g.lineTo(L + pw, T + ph); g.stroke();
+    g.fillStyle = muted; g.textAlign = 'right'; g.textBaseline = 'middle';
+    for (let v = lo; v <= hi; v += 10) g.fillText(v, L - 6, Y(v));
+    g.textAlign = 'center'; g.textBaseline = 'top';
+    for (let fr = 0; fr <= FMAX; fr += 10) g.fillText(fr, X(fr), T + ph + 6);
+    for (let k = 1; k * 6 <= FMAX; k++) { g.beginPath(); g.moveTo(X(6 * k), T + ph); g.lineTo(X(6 * k), T + ph - 5); g.stroke(); }
+    g.fillText(pw < 450 ? 'frequency (Hz)' : 'frequency (Hz) · ticks at multiples of the 6 Hz theta drive', L + pw / 2, T + ph + 22);
+    g.save(); g.translate(14, T + ph / 2); g.rotate(-Math.PI / 2); g.fillText('power (dB)', 0, -6); g.restore();
+    g.strokeStyle = ink; g.globalAlpha = .75; g.lineWidth = 1; g.beginPath(); let st = false;
+    for (let k = 1; k < f.length && f[k] <= FMAX; k++) { const x = X(f[k]), y = Y(dB(P[k])); st ? g.lineTo(x, y) : g.moveTo(x, y); st = true; }
+    g.stroke(); g.globalAlpha = 1;
+    g.strokeStyle = surr; g.setLineDash([5, 4]); g.lineWidth = 1.4; g.beginPath();
+    for (let fr = 1; fr <= FMAX; fr += 0.5) { const y = Y(10 * (s.a + s.b * Math.log10(fr))); fr === 1 ? g.moveTo(X(fr), y) : g.lineTo(X(fr), y); }
+    g.stroke(); g.setLineDash([]);
+    const kpk = Math.round(s.fpk / df);
+    g.strokeStyle = surr; g.lineWidth = 2.2; g.beginPath(); g.arc(X(s.fpk), Y(dB(P[kpk])), 7, 0, 7); g.stroke();
+    g.fillStyle = surr; g.textAlign = 'left'; g.textBaseline = 'bottom'; g.fillText('peak ' + s.fpk.toFixed(1) + ' Hz', X(s.fpk) + 9, Y(dB(P[kpk])) - 4);
+    if (cur.truth) {
+      g.fillStyle = real; g.beginPath(); const xt = X(cur.truth); g.moveTo(xt, T + 18); g.lineTo(xt - 5, T + 10); g.lineTo(xt + 5, T + 10); g.fill();
+      g.textAlign = 'center'; g.textBaseline = 'bottom'; g.fillText('real ' + cur.truth + ' Hz', xt, T + 10);
+    }
+  }
+  document.querySelectorAll('#cStat button').forEach(b => b.addEventListener('click', () => {
+    notch = b.dataset.n === '1'; document.querySelectorAll('#cStat button').forEach(x => x.setAttribute('aria-pressed', x === b)); cCompute();
+  }));
+  $('cJit').addEventListener('input', e => { jit = +e.target.value; $('cJitV').textContent = 'σ ' + jit + ' ms'; cCompute(); });
+  $('cHz').addEventListener('input', e => { gHz = +e.target.value; $('cHzV').textContent = gHz + ' Hz'; if (gOn) cCompute(); });
+  $('cOn').addEventListener('change', e => { gOn = e.target.checked; $('cHz').disabled = !gOn; cCompute(); });
+  $('cRoll').addEventListener('click', () => { seed = (seed * 48271 + 11) % 2147483647; cCompute(); });
+
+  const redraw = () => { bciDraw(); cDraw(); };
+  window.addEventListener('resize', redraw);
+  new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
+  bciDraw(); cCompute();
+})();
+
 </script>
 </body>
 </html>
