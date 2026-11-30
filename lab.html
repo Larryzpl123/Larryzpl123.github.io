@@ -182,6 +182,11 @@
     <canvas id="sc" aria-label="classDis against cross-session kappa for 75 subjects"></canvas>
     <table class="rtab" id="rtab"></table>
     <div class="verdict" id="gateOut">&nbsp;</div>
+    <div class="caveats"><div class="k">Caveats</div><ul>
+      <li>Transfer gate: when enabled, flagged participants get a dashed line drawn from cross-session &kappa; to within-session &kappa;, directly showing &ldquo;decodable on the same day, falls apart on a different day.&rdquo; The two thresholds can be dragged.</li>
+      <li>At 0.20 / 0.10, the flagged participants are circled according to the Step 3 results: green circles are those rescued by a stronger decoder, red circles are transfer failures. The result is 10 flagged in Lee2019 plus 1 in BNCI2015-001, of which 4 are rescued and 7 are transfer failures.</li>
+      <li>After the thresholds are dragged away from 0.20 / 0.10, a note indicates that Step 3 was only run at those thresholds.</li>
+      </ul></div>
   </section>
 
   <section class="demo" id="comb">
@@ -208,6 +213,11 @@
       <div><div class="k">Verdict</div><div class="v" id="cV">&ndash;</div><div class="s" id="cVd">&nbsp;</div></div>
     </div>
     <div class="meta" id="cMeta">&nbsp;</div>
+    <div class="caveats"><div class="k">Caveats</div><ul>
+      <li>This interactive demo shows how a theta-band comb can hide a genuine gamma rhythm in CA1. It generates 21 seconds of synthetic spikes live (6 Hz theta volleys, optionally plus an independent gamma volley train), then computes the Welch spectrum and prominence, runs 200 Poisson surrogates to obtain p-values, and passes the result through a three-stage screen to produce a verdict.</li>
+      <li>Porting accuracy is checked directly: feeding the seed-6000 signal group from the archive into the JavaScript version reproduces all four rows of the E6 table digit for digit (32.97 dB @ 30.0 Hz, 28.91 dB @ 40.0 Hz, etc.), with a PSD relative error of about 1e-13 and a surrogate null that matches Python.</li>
+      <li>The key point is visible in the statistic choice. With the Raw statistic and default θ locking (σ = 5 ms; tighter behaves the same), a true 40 Hz rhythm is consistently reported as a 30.0 Hz peak (a band edge plus 5×6 Hz harmonics), so the verdict is 'missing the true 40 Hz.' At σ ≥ 6 ms the Raw statistic finds 40.0 Hz as well; switching to Comb-notched recovers the true 40.0 Hz peak at the default σ.</li>
+      </ul></div>
   </section>
 
   <footer>1: Connor-Stevens neuron, kinetics from Fehrman &amp; Meliza (2024), RK4 at 0.01 ms in your browser; measured curve from the preprint&rsquo;s code release (<a href="https://doi.org/10.5281/zenodo.21645655">10.5281/zenodo.21645655</a>). 2: per-subject values from the analysis archive (<a href="https://doi.org/10.5281/zenodo.21537476">10.5281/zenodo.21537476</a>); correlations and intervals recomputed live. 3: spike generator, Welch spectrum, prominence statistics and Poisson surrogates ported from the CA1 archive (<a href="https://doi.org/10.5281/zenodo.21265445">10.5281/zenodo.21265445</a>).</footer>
