@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lab · Peilin (Larry) Zhong</title>
+<meta name="description" content="Interactive demos of Peilin (Larry) Zhong's computational neuroscience research, simulated live in the browser." />
+<link rel="canonical" href="https://larryzpl123.github.io/lab.html" />
+<link id="favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050810'/%3E%3Cg fill='%2300B0FF'%3E%3Crect x='3.5' y='6' width='4.4' height='20'/%3E%3Crect x='3.5' y='21.6' width='10' height='4.4'/%3E%3Crect x='15.5' y='6' width='13' height='4.4'/%3E%3Crect x='15.5' y='21.6' width='13' height='4.4'/%3E%3C/g%3E%3Cpath d='M26.5 9 L17.5 23' stroke='%2300B0FF' stroke-width='4.4' fill='none'/%3E%3C/svg%3E" />
+<script>
+  (function () {
+    var mode = 'light';
+    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark' || t === 'auto') mode = t; } catch (e) {}
+    var h = new Date().getHours();
+    var eff = mode === 'auto' ? ((h >= 9 && h < 21) ? 'light' : 'dark') : mode;
+    var r = document.documentElement;
+    r.setAttribute('data-mode', mode);
+    if (eff === 'light') r.setAttribute('data-theme', 'light'); else r.removeAttribute('data-theme');
+    var FAV_DARK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050810'/%3E%3Cg fill='%2300B0FF'%3E%3Crect x='3.5' y='6' width='4.4' height='20'/%3E%3Crect x='3.5' y='21.6' width='10' height='4.4'/%3E%3Crect x='15.5' y='6' width='13' height='4.4'/%3E%3Crect x='15.5' y='21.6' width='13' height='4.4'/%3E%3C/g%3E%3Cpath d='M26.5 9 L17.5 23' stroke='%2300B0FF' stroke-width='4.4' fill='none'/%3E%3C/svg%3E";
+    var FAV_LIGHT = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='.75' y='.75' width='30.5' height='30.5' rx='6.5' fill='%23F7F8FA' stroke='%23C9D0DA' stroke-width='1.5'/%3E%3Cpath d='M10.14 9.28 9.48 9.41Q9.25 9.47 9.12 9.58Q9 9.7 9 9.89V22.05Q9 22.38 9.18 22.52Q9.37 22.66 9.73 22.66H11.31Q11.86 22.66 12.31 22.48Q12.77 22.3 13.19 21.82Q13.61 21.34 14.05 20.44L14.92 18.67Q15.01 18.48 15.13 18.42Q15.25 18.36 15.42 18.4Q15.59 18.44 15.66 18.57Q15.73 18.69 15.67 18.9L14.68 23.16Q14.6 23.47 14.48 23.6Q14.37 23.74 14.15 23.74Q13.99 23.74 13.8 23.65Q13.61 23.57 13.36 23.48Q13.1 23.4 12.74 23.4H4.43Q4.21 23.4 4.11 23.31Q4 23.22 4 23.07Q4 22.8 4.32 22.7L4.98 22.57Q5.22 22.51 5.34 22.4Q5.46 22.28 5.46 22.09V9.89Q5.46 9.7 5.34 9.58Q5.22 9.47 4.98 9.41L4.32 9.28Q4 9.18 4 8.91Q4 8.76 4.11 8.67Q4.21 8.58 4.43 8.58H10.03Q10.25 8.58 10.36 8.67Q10.46 8.76 10.46 8.91Q10.46 9.18 10.14 9.28ZM27.76 9.38 19.63 23.13 18.6 22.67H23.52Q24.1 22.67 24.55 22.54Q25 22.42 25.39 22.09Q25.78 21.77 26.16 21.16Q26.53 20.55 26.98 19.58L27.23 18.96Q27.31 18.78 27.44 18.72Q27.56 18.66 27.72 18.7Q27.9 18.73 27.96 18.86Q28.02 18.99 27.98 19.18L27.28 23.14Q27.22 23.42 27.1 23.56Q26.98 23.7 26.75 23.7Q26.6 23.7 26.43 23.62Q26.25 23.55 26.03 23.47Q25.8 23.4 25.48 23.4H16.27Q16.07 23.4 15.98 23.31Q15.88 23.22 15.88 23.07Q15.88 22.97 15.93 22.85Q15.97 22.73 16.06 22.59L24.23 8.83L24.46 9.32H20.55Q19.86 9.32 19.35 9.53Q18.84 9.75 18.41 10.28Q17.98 10.82 17.53 11.79L17.24 12.44Q17.14 12.64 17 12.7Q16.87 12.76 16.73 12.73Q16.56 12.7 16.48 12.58Q16.4 12.46 16.44 12.24L17.04 8.82Q17.1 8.53 17.22 8.4Q17.35 8.26 17.58 8.26Q17.73 8.26 17.9 8.34Q18.08 8.42 18.31 8.5Q18.53 8.58 18.84 8.58H27.56Q27.75 8.58 27.85 8.67Q27.95 8.75 27.95 8.9Q27.95 8.99 27.9 9.11Q27.86 9.23 27.76 9.38Z' fill='%231F3A5F'/%3E%3C/svg%3E";
+    function fav() { var l = document.getElementById('favicon'); if (l) l.href = r.getAttribute('data-theme') === 'light' ? FAV_LIGHT : FAV_DARK; }
+    fav();
+    new MutationObserver(fav).observe(r, { attributes: true, attributeFilter: ['data-theme'] });
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,300..700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#050810;--bg-elev:#0B1426;--ink:#E0E7F4;--ink-soft:#95A4BD;--muted:#6B7A95;--line:#1A2542;
+    --accent:#00B0FF;--real:#FF7A3D;--surr:#4DA8FF;--ok:#2BC48A;--shade:rgba(255,122,61,.13);
+    --font-display:'IBM Plex Mono',ui-monospace,monospace;--font-body:'IBM Plex Sans',system-ui,sans-serif;--font-mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  :root[data-theme="light"]{
+    --bg:#F7F8FA;--bg-elev:#EEF1F5;--ink:#14181F;--ink-soft:#262D38;--muted:#535B68;--line:#D5DAE1;
+    --accent:#1F3A5F;--real:#D55E00;--surr:#0072B2;--ok:#009E73;--shade:rgba(213,94,0,.10);
+    --font-display:'Fraunces',Georgia,serif;--font-body:'Source Serif 4',Georgia,serif;--font-mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  :root[data-theme="light"] body{font-weight:430}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px 80px}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+  .brand{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;text-decoration:none}
+  :root[data-theme="light"] .brand{color:var(--ink)}
+  .nav-right{display:flex;align-items:center;gap:20px}
+  .nav-links{display:flex;gap:24px;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  :root[data-theme="light"] .nav-links{text-transform:none;letter-spacing:.04em}
+  .nav-links a{color:var(--ink-soft);text-decoration:none} .nav-links a:hover,.nav-links a[aria-current]{color:var(--accent)}
+  .theme-toggle{width:36px;height:36px;border:1px solid var(--line);background:transparent;color:var(--ink-soft);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+  .theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+  .theme-toggle svg{width:16px;height:16px;display:block}
+  .theme-toggle svg.icon-sun,.theme-toggle svg.icon-moon{display:none}
+  :root[data-mode="dark"] .theme-toggle svg.icon-sun{display:block}:root[data-mode="light"] .theme-toggle svg.icon-moon{display:block}:root[data-mode="auto"] .theme-toggle{gap:2px}:root[data-mode="auto"] .theme-toggle svg.icon-sun,:root[data-mode="auto"] .theme-toggle svg.icon-moon{display:block;width:12px;height:12px}
+  .caveats{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-soft)}
+  .caveats .k{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .caveats ul{margin-left:20px}
+  h1{font-family:var(--font-display);font-weight:500;font-size:clamp(40px,7vw,68px);letter-spacing:-.02em;line-height:1;margin:48px 0 18px}
+  :root[data-theme="light"] h1{font-weight:400;font-variation-settings:"opsz" 144}
+  h2{font-family:var(--font-display);font-weight:500;font-size:26px;line-height:1.2;margin:0 0 6px}
+  :root[data-theme="light"] h2{font-weight:450;font-variation-settings:"opsz" 60}
+  .kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
+  .kicker a{color:inherit}
+  /* placeholders for Larry's own prose: delete each block once written */
+  .todo-unused{border:1.5px dashed var(--muted);border-radius:6px;padding:14px 18px;margin:18px 0;color:var(--muted);font-family:var(--font-mono);font-size:13px;line-height:1.6}
+  .todo b{color:var(--ink-soft)} .todo ul{margin:6px 0 0 18px}
+  .demo{border:1px solid var(--line);background:var(--bg-elev);border-radius:10px;padding:22px;margin:30px 0}
+  .controls{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:center;margin:16px 0 18px;font-family:var(--font-mono);font-size:13px;color:var(--ink-soft)}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .seg button{font:inherit;background:transparent;color:var(--ink-soft);border:0;padding:7px 12px;cursor:pointer}
+  .seg button+button{border-left:1px solid var(--line)}
+  .seg button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+  .slider{display:flex;align-items:center;gap:12px}
+  input[type=range]{flex:1;accent-color:var(--accent)}
+  .val{min-width:64px;text-align:right;color:var(--ink);font-weight:600}
+  label.chk{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+  input[type=checkbox]{accent-color:var(--ok);width:16px;height:16px}
+  canvas{display:block;width:100%;border-radius:6px}
+  #fi{aspect-ratio:16/9} #tr{aspect-ratio:16/4.2;margin-top:10px}
+  .readout{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:14px 0 4px}
+  .readout div{background:var(--bg);padding:10px 12px}
+  .readout .k{font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+  .readout .v{font-family:var(--font-mono);font-size:22px;font-weight:600;line-height:1.3}
+  .readout .s{font-family:var(--font-mono);font-size:11.5px;color:var(--muted)}
+  .c-surr{color:var(--surr)} .c-real{color:var(--real)} .c-ok{color:var(--ok)}
+  .verdict{font-family:var(--font-mono);font-size:13px;min-height:22px;margin:8px 0 0}
+  .meta{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);margin-top:6px}
+  footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+  footer a{color:var(--ink-soft)}
+  @media (max-width:640px){
+    .controls{grid-template-columns:1fr}
+    .readout{grid-template-columns:repeat(2,1fr)}
+    .demo{padding:14px}
+    #fi{aspect-ratio:4/3} #tr{aspect-ratio:16/8}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="./">L.Z. &mdash; '27</a>
+    <div class="nav-right">
+      <div class="nav-links"><a href="./">Home</a><a href="lab.html" aria-current="page">Lab</a></div>
+      <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <h1>Lab</h1>
+  
+
+  <section class="demo" id="surrogate">
+    <div class="kicker">1 · Write side · <a href="https://doi.org/10.5281/zenodo.21645655">preprint</a></div>
+    <h2>Ask a neuron for a firing rate</h2>
+    
+
+    <div class="controls">
+      <span>Neuron</span>
+      <div class="seg" role="group" aria-label="Neuron type">
+        <button type="button" data-type="II" aria-pressed="true">Type II (Hopf onset)</button>
+        <button type="button" data-type="I" aria-pressed="false">Type I (SNIC onset)</button>
+      </div>
+      <span>Requested rate</span>
+      <div class="slider"><input id="rho" type="range" min="0" max="200" step="1" value="30" aria-label="Requested firing rate in Hz" /><span class="val" id="rhoVal">30 Hz</span></div>
+      <span>Screen</span>
+      <label class="chk"><input type="checkbox" id="screen" /> Feasibility screen against the real f&ndash;I curve</label>
+    </div>
+
+    <canvas id="fi" aria-label="Firing rate versus input current: measured neuron and smooth surrogate"></canvas>
+
+    <div class="readout">
+      <div><div class="k">Requested</div><div class="v" id="oReq">30 Hz</div><div class="s">target rate</div></div>
+      <div><div class="k">Current chosen</div><div class="v" id="oI">&ndash;</div><div class="s">&micro;A/cm&sup2;, by the surrogate</div></div>
+      <div><div class="k">Surrogate says</div><div class="v c-surr" id="oS">&ndash;</div><div class="s" id="oSe">&nbsp;</div></div>
+      <div><div class="k">Real neuron</div><div class="v c-real" id="oR">&ndash;</div><div class="s" id="oRe">&nbsp;</div></div>
+    </div>
+    <div class="verdict" id="verdict">&nbsp;</div>
+
+    <canvas id="tr" aria-label="Membrane voltage of the simulated neuron at the chosen current"></canvas>
+    <div class="meta" id="meta">&nbsp;</div>
+
+    <div class="caveats"><div class="k">Caveats</div><ul>
+      <li>Connor-Stevens is a model, not a real cell; the parameters are from Fehrman &amp; Meliza (2024).</li>
+      <li>This applies only to constant current; pulsed stimulation can bypass this gap.</li>
+      <li>Firing rate is computed by counting spikes in a 700 ms window, giving a resolution of about 1.43 Hz.</li>
+      <li>The curves are truncated at 40 &micro;A/cm&sup2;.</li></ul></div>
+  </section>
+
+  <footer>Simulation: Connor-Stevens neuron, kinetics from Fehrman &amp; Meliza (2024), integrated with RK4 at 0.01 ms in your browser. Measured curve: archived f&ndash;I points from the preprint&rsquo;s code release. Preprint: <a href="https://doi.org/10.5281/zenodo.21645655">10.5281/zenodo.21645655</a>.</footer>
+</div>
+
+<script>
+// Connor-Stevens neuron, kinetics and parameters copied from hwrite/github/code/measure_cs_fi.py
+// (which transcribes Fehrman & Meliza 2024, melizalab/mpc-hh). Units: mV, ms, uA/cm^2.
+function makeCS(type) {
+  const p = { Cm: 1.0, ENa: 50.0, EK: -77.0, EA: -80.0, gNa: 120.0, gK: 20.0, gA: 47.7, gL: 0.3,
+              EL: type === "I" ? -22.0 : -72.8, hasA: type === "I" };
+  const ex = Math.exp;
+  const a_inf = V => Math.pow(0.0761 * ex((V + 99.22) / 31.84) / (1 + ex((V + 6.17) / 28.93)), 1 / 3);
+  const b_inf = V => 1.0 / Math.pow(1 + ex((V + 58.3) / 14.54), 4);
+  const tau_a = V => 0.3632 + 1.158 / (1 + ex((V + 60.96) / 20.12));
+  const tau_b = V => 1.24 + 2.678 / (1 + ex((V - 55) / 16.027));
+  const a_m = V => 3.8 * (-0.1 * (V + 34.7)) / (ex(-(V + 34.7) / 10) - 1);
+  const a_h = V => 3.8 * 0.07 * ex(-(V + 53) / 20);
+  const a_n = V => (3.8 / 2) * (-0.01 * (V + 50.7)) / (ex(-(V + 50.7) / 10) - 1);
+  const b_m = V => 3.8 * 4 * ex(-(V + 59.7) / 18);
+  const b_h = V => 3.8 / (ex(-(V + 23) / 10) + 1);
+  const b_n = V => (3.8 / 2) * 0.125 * ex(-(V + 60.7) / 80);
+  function f(s, I, d) {
+    const V = s[0], a = s[1], b = s[2], m = s[3], h = s[4], n = s[5];
+    const IA = p.hasA ? p.gA * a * a * a * b * (V - p.EA) : 0;
+    const INa = p.gNa * m * m * m * h * (V - p.ENa);
+    const IK = p.gK * n * n * n * n * (V - p.EK);
+    const IL = p.gL * (V - p.EL);
+    d[0] = (I - INa - IK - IA - IL) / p.Cm;
+    d[1] = (a_inf(V) - a) / tau_a(V);
+    d[2] = (b_inf(V) - b) / tau_b(V);
+    d[3] = a_m(V) * (1 - m) - b_m(V) * m;
+    d[4] = a_h(V) * (1 - h) - b_h(V) * h;
+    d[5] = a_n(V) * (1 - n) - b_n(V) * n;
+  }
+  const k1 = new Float64Array(6), k2 = new Float64Array(6), k3 = new Float64Array(6), k4 = new Float64Array(6), t = new Float64Array(6);
+  function step(s, I, dt) {
+    f(s, I, k1); for (let i = 0; i < 6; i++) t[i] = s[i] + 0.5 * dt * k1[i];
+    f(t, I, k2); for (let i = 0; i < 6; i++) t[i] = s[i] + 0.5 * dt * k2[i];
+    f(t, I, k3); for (let i = 0; i < 6; i++) t[i] = s[i] + dt * k3[i];
+    f(t, I, k4); for (let i = 0; i < 6; i++) s[i] += dt / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]);
+  }
+  function initial(V0) {
+    return Float64Array.from([V0, a_inf(V0), b_inf(V0), a_m(V0) / (a_m(V0) + b_m(V0)),
+      a_h(V0) / (a_h(V0) + b_h(V0)), a_n(V0) / (a_n(V0) + b_n(V0))]);
+  }
+  // same protocol as measure_cs_fi.py: settle 400 ms at I = 0 from V = -70 mV
+  let restCache = null;
+  function rest(dt) {
+    if (restCache) return Float64Array.from(restCache);
+    const s = initial(-70.0); for (let i = 0, n = Math.round(400 / dt); i < n; i++) step(s, 0, dt);
+    restCache = Float64Array.from(s); return Float64Array.from(s);
+  }
+  // simulate T ms at constant I from rest; returns voltage samples every `every` steps
+  function run(I, T, dt, every) {
+    const s = rest(dt), n = Math.round(T / dt), out = new Float32Array(Math.floor(n / every) + 1);
+    let j = 0;
+    for (let i = 0; i < n; i++) { if (i % every === 0) out[j++] = s[0]; step(s, I, dt); }
+    return out.subarray(0, j);
+  }
+  return { run, type };
+}
+
+// rate the way the archive measured it: upward 0 mV crossings in the last 700 ms of a 1000 ms run
+function archiveRate(V, dtSample, T = 1000, last = 700) {
+  const i0 = Math.round((T - last) / dtSample); let c = 0;
+  for (let i = i0 + 1; i < V.length; i++) if (V[i - 1] <= 0 && V[i] > 0) c++;
+  return c / (last / 1000);
+}
+
+// SciPy PchipInterpolator (not-a-knot-free, Fritsch-Butland derivatives + scipy's end rule)
+function pchip(x, y) {
+  const n = x.length, h = [], dlt = [], d = new Array(n).fill(0);
+  for (let i = 0; i < n - 1; i++) { h[i] = x[i + 1] - x[i]; dlt[i] = (y[i + 1] - y[i]) / h[i]; }
+  for (let k = 1; k < n - 1; k++) {
+    if (dlt[k - 1] * dlt[k] <= 0) { d[k] = 0; continue; }
+    const w1 = 2 * h[k] + h[k - 1], w2 = h[k] + 2 * h[k - 1];
+    d[k] = (w1 + w2) / (w1 / dlt[k - 1] + w2 / dlt[k]);
+  }
+  const edge = (h0, h1, m0, m1) => {
+    let dd = ((2 * h0 + h1) * m0 - h0 * m1) / (h0 + h1);
+    if (Math.sign(dd) !== Math.sign(m0)) dd = 0;
+    else if (Math.sign(m0) !== Math.sign(m1) && Math.abs(dd) > Math.abs(3 * m0)) dd = 3 * m0;
+    return dd;
+  };
+  d[0] = edge(h[0], h[1], dlt[0], dlt[1]);
+  d[n - 1] = edge(h[n - 2], h[n - 3], dlt[n - 2], dlt[n - 3]);
+  return function (xq) {
+    if (xq < x[0] || xq > x[n - 1]) return NaN;
+    let k = 0; while (k < n - 2 && xq > x[k + 1]) k++;
+    const t = (xq - x[k]) / h[k], t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * y[k] + (t3 - 2 * t2 + t) * h[k] * d[k] + (-2 * t3 + 3 * t2) * y[k + 1] + (t3 - t2) * h[k] * d[k + 1];
+  };
+}
+
+function interp(x, xs, ys, left, right) {
+  if (x < xs[0]) return left; if (x > xs[xs.length - 1]) return right;
+  let k = 0; while (k < xs.length - 2 && x > xs[k + 1]) k++;
+  return ys[k] + (ys[k + 1] - ys[k]) * (x - xs[k]) / (xs[k + 1] - xs[k]);
+}
+
+// the write pipeline of writeblind_by_class.py: PCHIP through (0,0) + the firing branch,
+// monotone-accumulated on an 8000-point grid, inverted by linear interpolation
+function buildCell(points, minStep = 0) {
+  // minStep > 0: fit the surrogate through firing points at least minStep apart (always keeping the onset),
+  // so the dense 0.02-0.1 onset sampling does not put a one-count kink into a curve meant to be smooth
+  const fir = points.filter(p => p[1] > 0).filter((p, k, a) => {
+    if (k === 0 || !minStep) return true;
+    let last = a[0]; for (let j = 1; j < k; j++) if (a[j][0] - last[0] >= minStep) last = a[j];
+    return p[0] - last[0] >= minStep;
+  });
+  const If = fir.map(p => p[0]), rf = fir.map(p => p[1]);
+  const surr = pchip([0, ...If], [0, ...rf]);
+  const Imax = If[If.length - 1], N = 8000, Ig = new Float64Array(N), smon = new Float64Array(N);
+  let run = 0;
+  for (let i = 0; i < N; i++) { Ig[i] = Imax * i / (N - 1); const v = surr(Ig[i]); run = Math.max(run, isNaN(v) ? 0 : Math.max(0, v)); smon[i] = run; }
+  const invert = rho => interp(rho, Array.from(smon), Array.from(Ig), Ig[0], Ig[N - 1]);
+  const real = I => interp(I, If, rf, 0, 0);
+  return { surr, invert, real, If, rf, floor: rf[0], onset: If[0], Imax, Ig, smon, points };
+}
+
+
+
+const FI = {"CSI": [[0.0, 0.0], [2.0, 0.0], [4.0, 0.0], [6.0, 0.0], [8.0, 0.0], [8.1, 0.0], [8.2, 2.86], [8.3, 4.29], [8.4, 5.71], [8.5, 7.14], [8.6, 8.57], [8.7, 10.0], [8.8, 11.43], [8.9, 12.86], [9.0, 14.29], [9.1, 15.71], [10.0, 27.14], [12.0, 50.0], [14.0, 68.57], [16.0, 87.14], [18.0, 102.86], [20.0, 117.14], [22.0, 132.86], [24.0, 145.71], [26.0, 157.14], [28.0, 168.57], [30.0, 180.0], [32.0, 188.57], [34.0, 198.57], [36.0, 207.14], [38.0, 215.71], [40.0, 222.86]], "CSII": [[0.0, 0.0], [2.0, 0.0], [4.0, 0.0], [6.0, 0.0], [7.1, 0.0], [7.12, 0.0], [7.14, 0.0], [7.16, 67.14], [7.18, 70.0], [7.2, 72.86], [7.22, 74.29], [7.24, 75.71], [7.26, 77.14], [7.28, 78.57], [7.3, 77.14], [8.0, 94.29], [10.0, 115.71], [12.0, 131.43], [14.0, 144.29], [16.0, 155.71], [18.0, 165.71], [20.0, 175.71], [22.0, 184.29], [24.0, 191.43], [26.0, 198.57], [28.0, 205.71], [30.0, 211.43], [32.0, 218.57], [34.0, 222.86], [36.0, 230.0], [38.0, 235.71], [40.0, 240.0]]};
+
+(function () {
+  const cells = { I: buildCell(FI.CSI, 0.5), II: buildCell(FI.CSII, 0.5) };
+  const sims = { I: makeCS('I'), II: makeCS('II') };
+  const DT = 0.01, EVERY = 10, T = 1000;             // archive protocol: 1000 ms from rest, 0.1 ms samples
+  const IMAX = 40, RMAX = 250;
+  let type = 'II', rho = 30, screen = false, live = null, simToken = 0, anim = null;
+
+  const $ = id => document.getElementById(id);
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const fmt = (x, d = 1) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+
+  function setupCanvas(c) {
+    const r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
+    const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { g, w: r.width, h: r.height };
+  }
+
+  function feasible(cell, r) { return r === 0 || (r >= cell.floor && r <= cell.rf[cell.rf.length - 1]); }
+
+  function drawFI() {
+    const { g, w, h } = setupCanvas($('fi'));
+    const cell = cells[type], L = 52, R = 14, Tm = 14, B = 40, pw = w - L - R, ph = h - Tm - B;
+    const X = I => L + pw * I / IMAX, Y = r => Tm + ph * (1 - r / RMAX);
+    const ink = css('--ink-soft'), muted = css('--muted'), line = css('--line'), real = css('--real'), surr = css('--surr'), ok = css('--ok');
+    const mono = '11px ' + (css('--font-mono') || 'monospace');
+    g.clearRect(0, 0, w, h);
+    // axes + ticks
+    g.strokeStyle = line; g.lineWidth = 1; g.font = mono; g.fillStyle = muted;
+    g.beginPath(); g.moveTo(L, Tm); g.lineTo(L, Tm + ph); g.lineTo(L + pw, Tm + ph); g.stroke();
+    g.textAlign = 'right'; g.textBaseline = 'middle';
+    for (let r = 0; r <= RMAX; r += 50) { g.fillText(r, L - 6, Y(r)); g.beginPath(); g.moveTo(L - 3, Y(r)); g.lineTo(L, Y(r)); g.stroke(); }
+    g.textAlign = 'center'; g.textBaseline = 'top';
+    for (let I = 0; I <= IMAX; I += 5) { g.fillText(I, X(I), Tm + ph + 6); g.beginPath(); g.moveTo(X(I), Tm + ph); g.lineTo(X(I), Tm + ph + 3); g.stroke(); }
+    g.fillText('input current (µA/cm²)', L + pw / 2, Tm + ph + 22);
+    g.save(); g.translate(14, Tm + ph / 2); g.rotate(-Math.PI / 2); g.fillText('firing rate (Hz)', 0, -6); g.restore();
+    // screen: the rates no constant current can produce
+    if (screen && cell.floor > 1) {
+      g.fillStyle = css('--shade'); g.fillRect(L, Y(cell.floor), pw, Y(0) - Y(cell.floor));
+      g.fillStyle = real; g.textAlign = 'left'; g.textBaseline = 'bottom';
+      g.textAlign = 'right'; g.fillText('not writable: 0 < rate < ' + fmt(cell.floor, 2) + ' Hz', L + pw - 8, Y(cell.floor) - 4);
+    }
+    // surrogate: the monotone curve the pipeline actually inverts (PCHIP through the origin, running max)
+    g.strokeStyle = surr; g.lineWidth = 2.2; g.beginPath();
+    for (let i = 0; i < cell.Ig.length; i += 8) { const x = X(cell.Ig[i]), y = Y(cell.smon[i]); i ? g.lineTo(x, y) : g.moveTo(x, y); }
+    g.stroke();
+    // measured neuron: silent points on the axis, firing branch joined, never joined across the jump
+    g.fillStyle = real; g.strokeStyle = real; g.lineWidth = 1.6;
+    const pts = cell.points;
+    // display only: near onset the archive samples every 0.02-0.1 uA/cm^2, which stacks into a spike at
+    // this scale. Show points at least 0.5 apart, always keeping the last silent point and the first firing
+    // point (the jump itself). The surrogate is fit through the same thinned firing points.
+    const onsetIdx = pts.findIndex(p => p[1] > 0), shown = [];
+    pts.forEach((p, k) => {
+      const keep = k === onsetIdx || k === onsetIdx - 1 || !shown.length || p[0] - shown[shown.length - 1][0] >= 0.5;
+      if (keep) shown.push(p);
+    });
+    const lineP = shown.filter(p => p[1] > 0);
+    g.beginPath(); lineP.forEach(([I, r], k) => k ? g.lineTo(X(I), Y(r)) : g.moveTo(X(I), Y(r))); g.stroke();
+    for (const [I, r] of shown) { g.beginPath(); g.arc(X(I), Y(r), 2.4, 0, 7); g.fill(); }
+    // legend
+    g.font = mono; g.textAlign = 'left'; g.textBaseline = 'middle';
+    const lx = L + pw - 170, ly = Y(0) - 44;
+    g.fillStyle = css('--bg'); g.globalAlpha = .85; g.fillRect(lx - 8, ly - 11, 166, 40); g.globalAlpha = 1;
+    g.strokeStyle = surr; g.lineWidth = 2.2; g.beginPath(); g.moveTo(lx, ly); g.lineTo(lx + 18, ly); g.stroke();
+    g.fillStyle = ink; g.fillText('smooth surrogate', lx + 24, ly);
+    g.fillStyle = real; g.beginPath(); g.arc(lx + 9, ly + 18, 2.8, 0, 7); g.fill();
+    g.fillStyle = ink; g.fillText('measured neuron', lx + 24, ly + 18);
+    // the request
+    const I = cell.invert(rho), sv = interp(I, Array.from(cell.Ig), Array.from(cell.smon), 0, 0);
+    g.setLineDash([4, 4]); g.strokeStyle = muted; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(L, Y(rho)); g.lineTo(X(I), Y(rho)); g.lineTo(X(I), Y(0)); g.stroke(); g.setLineDash([]);
+    g.fillStyle = surr; g.beginPath(); g.arc(X(I), Y(sv), 5, 0, 7); g.fill();
+    if (live && live.type === type && Math.abs(live.I - I) < 1e-9) {
+      g.strokeStyle = real; g.lineWidth = 2.4; g.beginPath(); g.arc(X(I), Y(live.rate), 6.5, 0, 7); g.stroke();
+    }
+  }
+
+  function drawTrace(progress) {
+    const { g, w, h } = setupCanvas($('tr'));
+    const L = 52, R = 14, Tm = 8, B = 20, pw = w - L - R, ph = h - Tm - B;
+    const muted = css('--muted'), line = css('--line'), real = css('--real');
+    const VMIN = -90, VMAX = 60, t0 = 300;                      // show the 700 ms the rate is counted on
+    const X = t => L + pw * (t - t0) / (T - t0), Y = v => Tm + ph * (1 - (v - VMIN) / (VMAX - VMIN));
+    g.clearRect(0, 0, w, h);
+    g.font = '11px ' + (css('--font-mono') || 'monospace'); g.fillStyle = muted; g.strokeStyle = line; g.lineWidth = 1;
+    g.textAlign = 'right'; g.textBaseline = 'middle';
+    for (const v of [-80, 0, 40]) { g.fillText(v + ' mV', L - 6, Y(v)); }
+    g.setLineDash([2, 4]); g.beginPath(); g.moveTo(L, Y(0)); g.lineTo(L + pw, Y(0)); g.stroke(); g.setLineDash([]);
+    g.textAlign = 'center'; g.textBaseline = 'top';
+    for (let t = 300; t <= 1000; t += (pw < 450 ? 350 : 100)) { g.textAlign = t === 1000 ? 'right' : 'center'; g.fillText(t + ' ms', X(t), Tm + ph + 5); }
+    if (!live) return;
+    const V = live.V, dts = DT * EVERY, i0 = Math.round(t0 / dts), i1 = Math.min(V.length - 1, Math.round(i0 + (V.length - 1 - i0) * progress));
+    g.strokeStyle = real; g.lineWidth = 1.3; g.beginPath();
+    for (let i = i0; i <= i1; i++) { const x = X(i * dts), y = Y(V[i]); i === i0 ? g.moveTo(x, y) : g.lineTo(x, y); }
+    g.stroke();
+  }
+
+  function readouts() {
+    const cell = cells[type], I = cell.invert(rho), sv = interp(I, Array.from(cell.Ig), Array.from(cell.smon), 0, 0);
+    $('rhoVal').textContent = rho + ' Hz'; $('oReq').textContent = rho + ' Hz';
+    $('oI').textContent = fmt(I, 2);
+    $('oS').textContent = fmt(sv) + ' Hz'; $('oSe').textContent = 'claims error ' + fmt(Math.abs(sv - rho)) + ' Hz';
+    if (live && live.type === type && Math.abs(live.I - I) < 1e-9) {
+      $('oR').textContent = fmt(live.rate) + ' Hz';
+      const e = live.rate - rho; $('oRe').textContent = 'actual error ' + (e > 0 ? '+' : '') + fmt(e) + ' Hz';
+    } else { $('oR').textContent = '…'; $('oRe').textContent = 'simulating'; }
+    const v = $('verdict');
+    if (!screen) { v.innerHTML = '&nbsp;'; return; }
+    if (feasible(cell, rho)) { v.className = 'verdict c-ok'; v.textContent = '✓ screen: ' + rho + ' Hz is on the real curve, request passes'; }
+    else { v.className = 'verdict c-real'; v.textContent = '✗ screen: no constant current gives ' + rho + ' Hz on this neuron, request refused before stimulating'; }
+  }
+
+  function simulate() {
+    const token = ++simToken, t = type, I = cells[t].invert(rho);
+    if (anim) cancelAnimationFrame(anim);
+    setTimeout(() => {
+      if (token !== simToken) return;
+      const t1 = performance.now();
+      const V = sims[t].run(I, T, DT, EVERY);
+      const ms = performance.now() - t1;
+      if (token !== simToken) return;
+      live = { type: t, I, V, rate: archiveRate(V, DT * EVERY, T, 700) };
+      $('meta').textContent = 'Simulated just now in your browser: ' + (Math.round(T / DT)).toLocaleString() + ' RK4 steps from rest at I = ' + fmt(I, 2) + ' µA/cm² (' + Math.round(ms) + ' ms). Rate = spikes crossing 0 mV in the last 700 ms.';
+      readouts(); drawFI();
+      const start = performance.now();
+      const tick = now => { const p = Math.min(1, (now - start) / 900); drawTrace(p); if (p < 1) anim = requestAnimationFrame(tick); };
+      anim = requestAnimationFrame(tick);
+    }, 60);
+  }
+
+  function update(resim) { readouts(); drawFI(); if (resim) { drawTrace(0); simulate(); } }
+
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    type = b.dataset.type; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    update(true);
+  }));
+  $('rho').addEventListener('input', e => { rho = +e.target.value; update(true); });
+  $('screen').addEventListener('change', e => { screen = e.target.checked; update(false); });
+  window.addEventListener('resize', () => { drawFI(); drawTrace(1); });
+  new MutationObserver(() => { drawFI(); drawTrace(1); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  (function () {
+    const root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    const NEXT = { light: 'dark', dark: 'auto', auto: 'light' };
+    const LABEL = { light: 'Theme: light (click for dark)', dark: 'Theme: dark (click for auto)', auto: 'Theme: auto, light 9:00-21:00 (click for light)' };
+    function apply(mode) {
+      const h = new Date().getHours();
+      const eff = mode === 'auto' ? ((h >= 9 && h < 21) ? 'light' : 'dark') : mode;
+      root.setAttribute('data-mode', mode);
+      if (eff === 'light') root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+      btn.setAttribute('title', LABEL[mode]); btn.setAttribute('aria-label', LABEL[mode]);
+    }
+    let mode = root.getAttribute('data-mode') || 'light';
+    apply(mode);
+    btn.addEventListener('click', function () { mode = NEXT[mode] || 'light'; apply(mode); try { localStorage.setItem('theme', mode); } catch (e) {} });
+    setInterval(function () { if (mode === 'auto') apply('auto'); }, 60000);
+  })();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawFI(); drawTrace(1); });
+  update(true);
+})();
+</script>
+</body>
+</html>
