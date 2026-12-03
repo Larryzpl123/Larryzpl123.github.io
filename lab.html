@@ -58,6 +58,13 @@
   .caveats{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-soft)}
   .caveats .k{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
   .caveats ul{margin-left:20px}
+  details.caveats summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;user-select:none}
+  details.caveats summary::-webkit-details-marker{display:none}
+  details.caveats summary::before{content:'\25B8';font-size:10px;transition:transform .15s}
+  details.caveats[open] summary::before{transform:rotate(90deg)}
+  details.caveats[open] summary{margin-bottom:6px}
+  button.plain.demo-btn{margin:2px 0 4px;font-family:var(--font-mono);font-size:12px;padding:5px 11px}
+  .demo-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
   .toc{list-style:decimal;margin:0 0 10px 22px;font-family:var(--font-mono);font-size:13px;color:var(--muted)}
   .toc a{color:var(--ink-soft);text-decoration:none} .toc a:hover{color:var(--accent)}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -115,7 +122,7 @@
   <nav>
     <a class="brand" href="./">L.Z. &mdash; '27</a>
     <div class="nav-right">
-      <div class="nav-links"><a href="./">Home</a><a href="lab.html" aria-current="page">Lab</a></div>
+      <div class="nav-links"><a href="./">Home</a><a href="lab.html" aria-current="page">Lab</a><a href="cv.pdf">CV</a></div>
       <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -134,6 +141,7 @@
   <section class="demo" id="surrogate">
     <div class="kicker">1 · Write side · <a href="https://doi.org/10.5281/zenodo.21645655">preprint</a></div>
     <h2>Ask a neuron for a firing rate</h2>
+    <button type="button" class="plain demo-btn" data-demo="surrogate" aria-pressed="false">&#9654; Demo</button>
     
 
     <div class="controls">
@@ -161,16 +169,17 @@
     <canvas id="tr" aria-label="Membrane voltage of the simulated neuron at the chosen current"></canvas>
     <div class="meta" id="meta">&nbsp;</div>
 
-    <div class="caveats"><div class="k">Caveats</div><ul>
+    <details class="caveats" data-key="surrogate"><summary class="k">Caveats</summary><ul>
       <li>Connor-Stevens is a model, not a real cell; the parameters are from Fehrman &amp; Meliza (2024).</li>
       <li>This applies only to constant current; pulsed stimulation can bypass this gap.</li>
       <li>Firing rate is computed by counting spikes in a 700 ms window, giving a resolution of about 1.43 Hz.</li>
-      <li>The curves are truncated at 40 &micro;A/cm&sup2;.</li></ul></div>
+      <li>The curves are truncated at 40 &micro;A/cm&sup2;.</li></ul></details>
   </section>
 
   <section class="demo" id="bci">
     <div class="kicker">2 &middot; Read side &middot; <a href="https://doi.org/10.5281/zenodo.21538627">preprint</a></div>
     <h2>75 subjects, three cohorts</h2>
+    <button type="button" class="plain demo-btn" data-demo="bci" aria-pressed="false">&#9654; Demo</button>
     <div class="controls">
       <span>Cohorts</span>
       <div class="chips" id="cohorts"></div>
@@ -184,16 +193,17 @@
     <canvas id="sc" aria-label="classDis against cross-session kappa for 75 subjects"></canvas>
     <table class="rtab" id="rtab"></table>
     <div class="verdict" id="gateOut">&nbsp;</div>
-    <div class="caveats"><div class="k">Caveats</div><ul>
+    <details class="caveats" data-key="bci"><summary class="k">Caveats</summary><ul>
       <li>Transfer gate: when enabled, flagged participants get a dashed line drawn from cross-session &kappa; to within-session &kappa;, directly showing &ldquo;decodable on the same day, falls apart on a different day.&rdquo; The two thresholds can be dragged.</li>
       <li>At 0.20 / 0.10, the flagged participants are circled according to the Step 3 results: green circles are those rescued by a stronger decoder, red circles are transfer failures. The result is 10 flagged in Lee2019 plus 1 in BNCI2015-001, of which 4 are rescued and 7 are transfer failures.</li>
       <li>After the thresholds are dragged away from 0.20 / 0.10, a note indicates that Step 3 was only run at those thresholds.</li>
-      </ul></div>
+      </ul></details>
   </section>
 
   <section class="demo" id="comb">
     <div class="kicker">3 &middot; Rhythm &middot; <a href="https://doi.org/10.5281/zenodo.21272958">preprint</a></div>
     <h2>A gamma peak under a theta comb</h2>
+    <button type="button" class="plain demo-btn" data-demo="comb" aria-pressed="false">&#9654; Demo</button>
     <div class="controls">
       <span>Theta locking</span>
       <div class="slider"><input id="cJit" type="range" min="2" max="25" step="1" value="5" aria-label="Theta volley jitter in milliseconds" /><span class="val" id="cJitV">&sigma; 5 ms</span></div>
@@ -215,11 +225,11 @@
       <div><div class="k">Verdict</div><div class="v" id="cV">&ndash;</div><div class="s" id="cVd">&nbsp;</div></div>
     </div>
     <div class="meta" id="cMeta">&nbsp;</div>
-    <div class="caveats"><div class="k">Caveats</div><ul>
+    <details class="caveats" data-key="comb"><summary class="k">Caveats</summary><ul>
       <li>This interactive demo shows how a theta-band comb can hide a genuine gamma rhythm in CA1. It generates 21 seconds of synthetic spikes live (6 Hz theta volleys, optionally plus an independent gamma volley train), then computes the Welch spectrum and prominence, runs 200 Poisson surrogates to obtain p-values, and passes the result through a three-stage screen to produce a verdict.</li>
       <li>Porting accuracy is checked directly: feeding the seed-6000 signal group from the archive into the JavaScript version reproduces all four rows of the E6 table digit for digit (32.97 dB @ 30.0 Hz, 28.91 dB @ 40.0 Hz, etc.), with a PSD relative error of about 1e-13 and a surrogate null that matches Python.</li>
       <li>The key point is visible in the statistic choice. With the Raw statistic and default θ locking (σ = 5 ms; tighter behaves the same), a true 40 Hz rhythm is consistently reported as a 30.0 Hz peak (a band edge plus 5×6 Hz harmonics), so the verdict is 'missing the true 40 Hz.' At σ ≥ 6 ms the Raw statistic finds 40.0 Hz as well; switching to Comb-notched recovers the true 40.0 Hz peak at the default σ.</li>
-      </ul></div>
+      </ul></details>
   </section>
 
   <footer>1: Connor-Stevens neuron, kinetics from Fehrman &amp; Meliza (2024), RK4 at 0.01 ms in your browser; measured curve from the preprint&rsquo;s code release (<a href="https://doi.org/10.5281/zenodo.21645655">10.5281/zenodo.21645655</a>). 2: per-subject values from the analysis archive (<a href="https://doi.org/10.5281/zenodo.21537476">10.5281/zenodo.21537476</a>); correlations and intervals recomputed live. 3: spike generator, Welch spectrum, prominence statistics and Poisson surrogates ported from the CA1 archive (<a href="https://doi.org/10.5281/zenodo.21265445">10.5281/zenodo.21265445</a>).</footer>
@@ -837,6 +847,61 @@ const BCI = [["BCI IV 2a",1,0.8379008939208142,0.6944444444444444,0.704187306706
   new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
   bciDraw(); cCompute();
+})();
+
+// ===================== caveats: collapsed by default, remembered per demo =====================
+document.querySelectorAll('details.caveats').forEach(function (d) {
+  var key = 'lab-caveats-' + d.dataset.key;
+  try { if (localStorage.getItem(key) === 'open') d.open = true; } catch (e) {}
+  d.addEventListener('toggle', function () { try { localStorage.setItem(key, d.open ? 'open' : 'closed'); } catch (e) {} });
+});
+
+// ===================== demo buttons: drive each demo's own controls =====================
+(function () {
+  const $ = id => document.getElementById(id);
+  const setRange = (el, v) => { el.value = v; el.dispatchEvent(new Event('input')); };
+  const setCheck = (el, v) => { if (el.checked !== v) { el.checked = v; el.dispatchEvent(new Event('change')); } };
+  const press = btn => { if (btn.getAttribute('aria-pressed') !== 'true') btn.click(); };
+  const SCRIPTS = {
+    // sweep the requested rate up and down on the Type II cell
+    surrogate: () => {
+      press(document.querySelector('#surrogate .seg button[data-type="II"]'));
+      let v = 0, dir = 1;
+      return setInterval(() => { v += 3 * dir; if (v >= 150 || v <= 0) dir = -dir; setRange($('rho'), Math.max(0, Math.min(150, v))); }, 220);
+    },
+    // gate on, sweep the cross-session threshold
+    bci: () => {
+      setCheck($('gate'), true); setRange($('gWithin'), 0.20);
+      let v = -0.10, dir = 1;
+      return setInterval(() => { v = Math.round((v + 0.01 * dir) * 100) / 100; if (v >= 0.40 || v <= -0.10) dir = -dir; setRange($('gCross'), v); }, 140);
+    },
+    // real gamma at 40 / 55 / 68 Hz, each shown raw then comb-notched; dwell long enough for the surrogate null
+    comb: () => {
+      setCheck($('cOn'), true); setRange($('cJit'), 5);
+      const steps = [[40, 0], [40, 1], [55, 0], [55, 1], [68, 0], [68, 1]]; let k = 0;
+      const go = () => { const [hz, n] = steps[k % steps.length]; k++;
+        if (+$('cHz').value !== hz) setRange($('cHz'), hz);
+        document.querySelector('#cStat button[data-n="' + n + '"]').click(); };
+      go(); return setInterval(go, 4000);
+    }
+  };
+  const running = {};
+  function stop(sec) {
+    if (!running[sec]) return; clearInterval(running[sec]); delete running[sec];
+    const b = document.querySelector('.demo-btn[data-demo="' + sec + '"]'); b.setAttribute('aria-pressed', 'false'); b.innerHTML = '&#9654; Demo';
+  }
+  document.querySelectorAll('.demo-btn').forEach(b => {
+    const sec = b.dataset.demo;
+    b.addEventListener('click', () => {
+      if (running[sec]) return stop(sec);
+      running[sec] = SCRIPTS[sec](); b.setAttribute('aria-pressed', 'true'); b.innerHTML = '&#9632; Stop';
+    });
+    // any real touch of that demo's controls hands control back to the visitor
+    const section = document.getElementById(sec);
+    ['input', 'change', 'click'].forEach(ev => section.addEventListener(ev, e => {
+      if (e.isTrusted && running[sec] && !e.target.closest('.demo-btn') && !e.target.closest('details')) stop(sec);
+    }, true));
+  });
 })();
 
 </script>
