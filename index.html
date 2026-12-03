@@ -23,7 +23,6 @@
   <meta name="twitter:title" content="Peilin (Larry) Zhong · Computational Neuroscience &amp; BCI" />
   <meta name="twitter:description" content="Peilin (Larry) Zhong (Larry Zhong) — computational neuroscience, brain-computer interfaces, and history. Preprints on reduced hippocampal CA1 microcircuits, motor-imagery BCI failure, and surrogate models in neural stimulation. Shady Side Academy, Class of 2027. ORCID 0009-0006-5542-8057." />
   <meta name="twitter:image" content="https://larryzpl123.github.io/portrait.jpg" />
-  <noscript><style>.fade-in{opacity:1 !important;transform:none !important}</style></noscript>
   <!-- Analytics: GoatCounter. No cookies, no persistent identifiers, no GDPR banner needed.
        The site code below is a public client-side beacon target, not a secret.
        Dashboard: https://larryzpl123.goatcounter.com/ -->
@@ -49,6 +48,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="rail.css" />
   <style>
     :root{
       --bg:#050810;--bg-elev:#0B1426;--bg-soft:#0F1A30;--ink:#E0E7F4;--ink-soft:#95A4BD;--muted:#4D5A75;
@@ -145,22 +145,7 @@
     :root[data-theme="light"] .project p{font-size:15px}
     /* wide screens: the page sits a little left of centre so the section rail has room on the right */
     @media (min-width:1240px){ :root{--cl:max(0px,calc((100vw - 1100px) / 2 - 100px))} .container{margin-left:var(--cl);margin-right:auto} }
-    .rail{display:none}
-    @media (min-width:1240px){
-      .rail{display:flex;border:0;padding:0;position:fixed;left:calc(var(--cl) + 1100px + 56px);right:auto;top:50%;transform:translateY(-50%);height:min(72vh,620px);z-index:5;flex-direction:column;align-items:flex-end;justify-content:space-between;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.04em}
-      .rail-track{position:absolute;right:3px;top:10px;bottom:10px;width:1px;background:var(--line)}
-      .rail-fill{position:absolute;left:0;top:0;width:1px;height:0;background:var(--accent);transition:height .3s}
-      .rail a{position:relative;display:flex;align-items:center;gap:12px;padding:0;line-height:20px;color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .2s}
-      .rail a b{font-weight:inherit}
-      .rail a span{min-width:3.2ch;text-align:right}
-      .rail a i{flex:none;width:7px;height:7px;border-radius:50%;border:1px solid var(--muted);background:var(--bg);position:relative;z-index:1;transition:background .2s,border-color .2s,transform .2s}
-      .rail a:hover,.rail a[aria-current]{color:var(--accent)}
-      .rail a:hover i{border-color:var(--accent)}
-      .rail a[aria-current] i{background:var(--accent);border-color:var(--accent);transform:scale(1.3)}
-    }
-    @media (min-width:1240px) and (max-width:1319px){ .rail a b{display:none} }
     .projects:not(.filtered) .project:nth-child(odd):last-child,.projects.filtered .project.pos-l.solo{grid-column:1/-1;border-right:none;padding-right:0}
-    .projects:not(.filtered) .project:nth-child(odd):last-child>*,.projects.filtered .project.solo>*{max-width:calc(50% - 32px)}
     .chipbar{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 0 18px}
     .projects.filtered .project.pos-l{padding-left:0;padding-right:32px;border-right:1px solid var(--line)}
     .projects.filtered .project.pos-r{padding-left:32px;padding-right:0;border-right:none}
@@ -218,8 +203,6 @@
     .contact-value a:hover{border-color:var(--accent);color:var(--accent)}
     footer{padding:40px 0 56px;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
     :root[data-theme="light"] footer{text-transform:none}
-    .fade-in{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
-    .fade-in.visible{opacity:1;transform:translateY(0)}
     ::selection{background:var(--accent);color:var(--bg)}
     @media(max-width:768px){
       .container{padding:0 24px}nav{padding:22px 0}.nav-links{gap:18px;font-size:11px}.nav-right{gap:14px}
@@ -228,7 +211,7 @@
       section{padding:56px 0}.section-header,.content{grid-template-columns:1fr;gap:14px}.section-num{padding-top:0}.section-title{font-size:28px}
       .content-body,.projects,.awards,.contact-grid,.waveform-wrap{grid-column:1}
       .projects{grid-template-columns:1fr}.project:nth-child(odd){padding-right:0;border-right:none}.project:nth-child(even){padding-left:0}
-      .chipbar{grid-column:1}.projects .project:nth-child(odd):last-child>*,.projects.filtered .project.solo>*{max-width:none}.projects.filtered .project.pos-l,.projects.filtered .project.pos-r{padding-left:0;padding-right:0;border-right:none}
+      .chipbar{grid-column:1}.projects.filtered .project.pos-l,.projects.filtered .project.pos-r{padding-left:0;padding-right:0;border-right:none}
       .contact-grid{grid-template-columns:1fr}
       .awards li{grid-template-columns:80px 1fr;gap:12px}.award-detail{grid-column:2;text-align:left;margin-top:2px}
     }
@@ -277,7 +260,7 @@
   </script>
 </head>
 <body>
-  <nav class="rail" aria-label="Sections">
+  <nav class="rail" aria-label="Sections" data-spy style="--n:7">
     <span class="rail-track" aria-hidden="true"><span class="rail-fill"></span></span>
     <a href="#about"><b>About</b><span>I</span><i></i></a>
     <a href="#currently"><b>Currently</b><span>II</span><i></i></a>
@@ -404,14 +387,7 @@
       return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
     };
 
-    const fadeIn = () => {
-      const io = new IntersectionObserver((es) => es.forEach(x => {
-        if (x.isIntersecting) { x.target.classList.add('visible'); io.unobserve(x.target); }
-      }), { threshold: .08, rootMargin: '0px 0px -40px 0px' });
-      [...document.querySelectorAll('section')]
-        .filter(s => s.style.display !== 'none')
-        .forEach(el => { el.classList.add('fade-in'); io.observe(el); });
-    };
+    const fadeIn = () => {};      // sections used to fade in on scroll; removed, every section is shown at once
 
     const staleBanner = (pre, live) => {
       const bar = document.createElement('div');
@@ -490,21 +466,7 @@
       fadeIn(); ready();
     })();
   </script>
-  <script>
-    // section rail: mark the section whose top has passed 40% of the window
-    (function () {
-      var links = [].slice.call(document.querySelectorAll('.rail a'));
-      var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
-      function spy() {
-        var y = innerHeight * 0.4, cur = 0;
-        secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= y) cur = i; });
-        links.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-        var tr = document.querySelector('.rail-track'), dot = links[cur].querySelector('i');
-        if (tr && dot) { var t = tr.getBoundingClientRect().top, d = dot.getBoundingClientRect(); document.querySelector('.rail-fill').style.height = Math.max(0, d.top + d.height / 2 - t) + 'px'; }
-      }
-      addEventListener('scroll', spy, { passive: true }); addEventListener('resize', spy); spy();
-    })();
-  </script>
+  <script src="rail.js"></script>
   <script src="stats.js" defer></script>
 </body>
 </html>

@@ -28,6 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,300..700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="rail.css" />
 <style>
   :root{
     --bg:#050810;--bg-elev:#0B1426;--ink:#E0E7F4;--ink-soft:#95A4BD;--muted:#6B7A95;--line:#1A2542;
@@ -150,6 +151,7 @@
   .cv-pages{display:flex;flex-direction:column;gap:18px;margin-bottom:48px}
   .cv-page{position:relative}
   .cv-page a{position:absolute;display:block}
+  .cv-anchor{position:absolute;left:0;width:1px;height:1px;scroll-margin-top:24px}
   .cv-page a:hover{background:rgba(31,58,95,.08);outline:1px solid rgba(31,58,95,.35)}
   .cv-pages canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);box-shadow:0 2px 14px rgba(0,0,0,.12)}
   .cv-loading{font-family:var(--font-mono);font-size:12px;color:var(--muted);padding:40px 0}
@@ -169,6 +171,10 @@
 </style>
 </head>
 <body>
+  <nav class="rail" aria-label="CV sections" data-spy style="--n:6">
+    <span class="rail-track" aria-hidden="true"><span class="rail-fill"></span></span>
+  </nav>
+
 <div class="wrap">
   <nav>
     <a class="brand" href="./">L.Z. &mdash; '27</a>
@@ -222,7 +228,7 @@
       var dpr = Math.min(window.devicePixelRatio || 1, 3), jobs = [];
       for (var n = 1; n <= doc.numPages; n++) jobs.push(doc.getPage(n));
       Promise.all(jobs).then(function (pages) {
-        var frag = document.createDocumentFragment();
+        var frag = document.createDocumentFragment(), heads = [];
         return Promise.all(pages.map(function (pg, i) {
           var v = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: w / v.width * dpr });
           var wrap = document.createElement('div'); wrap.className = 'cv-page';
@@ -240,13 +246,40 @@
               wrap.appendChild(l);
             });
           });
-          return pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
-        })).then(function () { box.innerHTML = ''; box.appendChild(frag); });
+          // section headings (all-caps lines in the larger type) become anchors for the right-hand rail
+          var hp = pg.getTextContent().then(function (tc) {
+            var sizes = tc.items.map(function (t) { return Math.abs(t.transform[0]); }).sort(function (a, b) { return a - b; });
+            var med = sizes[Math.floor(sizes.length / 2)] || 0;
+            tc.items.forEach(function (t) {
+              var s = t.str.trim();
+              if (s.length < 5 || !/^[A-Z][A-Z &]+$/.test(s) || Math.abs(t.transform[0]) < med) return;
+              var top = 1 - (t.transform[5] + Math.abs(t.transform[0])) / v.height;
+              var id = 'cv-' + s.toLowerCase().replace(/[^a-z]+/g, '-');
+              var mark = document.createElement('span'); mark.className = 'cv-anchor'; mark.id = id; mark.style.top = 100 * top + '%';
+              wrap.appendChild(mark);
+              heads.push({ id: id, label: s.split(' ')[0].charAt(0) + s.split(' ')[0].slice(1).toLowerCase(), page: i, top: top });
+            });
+          });
+          return Promise.all([pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise, hp]);
+        })).then(function () {
+          box.innerHTML = ''; box.appendChild(frag);
+          var rail = document.querySelector('.rail'), R = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+          heads.sort(function (a, b) { return a.page - b.page || a.top - b.top; });
+          if (rail && heads.length) {
+            rail.querySelectorAll('a').forEach(function (a) { a.remove(); });
+            rail.style.setProperty('--n', heads.length);
+            rail.insertAdjacentHTML('beforeend', heads.map(function (h, k) {
+              return '<a href="#' + h.id + '"><b>' + h.label + '</b><span>' + (R[k] || k + 1) + '</span><i></i></a>';
+            }).join(''));
+            if (window.Rail) Rail.spy();
+          }
+        });
       }).catch(fallback);
     }
     pdfjsLib.getDocument('cv.pdf').promise.then(function (d) { doc = d; draw(); }).catch(fallback);
     var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(draw, 200); });
   })();
 </script>
+<script src="rail.js"></script>
 </body>
 </html>

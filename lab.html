@@ -28,6 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,300..700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="rail.css" />
 <style>
   :root{
     --bg:#050810;--bg-elev:#0B1426;--ink:#E0E7F4;--ink-soft:#95A4BD;--muted:#6B7A95;--line:#1A2542;
@@ -129,6 +130,13 @@
 </style>
 </head>
 <body>
+  <nav class="rail" aria-label="Demos" data-spy style="--n:3">
+    <span class="rail-track" aria-hidden="true"><span class="rail-fill"></span></span>
+    <a href="#surrogate"><b>Write side</b><span>I</span><i></i></a>
+    <a href="#bci"><b>Read side</b><span>II</span><i></i></a>
+    <a href="#comb"><b>Rhythm</b><span>III</span><i></i></a>
+  </nav>
+
 <div class="wrap">
   <nav>
     <a class="brand" href="./">L.Z. &mdash; '27</a>
@@ -923,5 +931,6 @@ document.querySelectorAll('details.caveats').forEach(function (d) {
 })();
 
 </script>
+<script src="rail.js"></script>
 </body>
 </html>

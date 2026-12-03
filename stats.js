@@ -250,6 +250,8 @@
           '<label class="jump">Go to page <input type="number" min="1" max="' + last + '" value="' + state.page + '" aria-label="Page number" /></label>';
       }
       if (history.replaceState) history.replaceState(null, '', state.page > 1 ? '#p=' + state.page : location.pathname);
+      document.querySelectorAll('.rail a[data-lang]').forEach(function (a) { if (a.dataset.lang === state.lang) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      if (window.Rail) Rail.fill();
     }
     $('pager').addEventListener('click', function (e) { var b = e.target.closest('button[data-p]'); if (!b || b.disabled) return; state.page = +b.dataset.p; draw(); window.scrollTo({ top: root.offsetTop - 120 }); });
     $('pager').addEventListener('change', function (e) { if (e.target.matches('.jump input')) { state.page = +e.target.value || 1; draw(); } });
@@ -264,6 +266,19 @@
       // the language menu lists only languages that a shown repo actually has
       var langs = []; own.forEach(function (r) { if (r.lang && langs.indexOf(r.lang) < 0) langs.push(r.lang); });
       langs.sort().forEach(function (l) { var o = document.createElement('option'); o.value = l; o.textContent = l; $('lang').appendChild(o); });
+      // right-hand rail: the same languages with their counts; a click filters like the menu does
+      var rail = document.querySelector('.rail');
+      if (rail) {
+        var count = function (l) { return own.filter(function (r) { return !l || r.lang === l; }).length; };
+        rail.style.setProperty('--n', langs.length + 1);
+        rail.insertAdjacentHTML('beforeend', [''].concat(langs).map(function (l) {
+          return '<a data-lang="' + esc(l) + '"><b>' + esc(l || 'All') + '</b><span>' + count(l) + '</span><i></i></a>';
+        }).join(''));
+        rail.addEventListener('click', function (e) {
+          var a = e.target.closest('a[data-lang]'); if (!a) return;
+          state.lang = a.dataset.lang; $('lang').value = state.lang; state.page = 1; draw();
+        });
+      }
       draw();
     }).catch(function () {
       root.innerHTML = '<p class="empty">Couldn’t reach GitHub right now. <a href="https://github.com/' + USER + '?tab=repositories">See the repositories on GitHub</a>.</p>';
