@@ -30,14 +30,13 @@
           async src="//gc.zgo.at/count.js"></script>
   <script>
     (function () {
-      var mode = 'light';   // default light; follow the system again once the dark theme is fixed (todo.md)
-      try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark' || t === 'auto') mode = t; } catch (e) {}
-      var h = new Date().getHours();
-      var eff = mode === 'auto' ? ((h >= 9 && h < 21) ? 'light' : 'dark') : mode;
+      var mode = null;   // the visitor's own choice from the toggle; none -> follow the system
+      try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') mode = t; } catch (e) {}
+      var eff = mode || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       var r = document.documentElement;
-      r.setAttribute('data-mode', mode);
+      r.setAttribute('data-mode', eff);
       if (eff === 'light') r.setAttribute('data-theme', 'light'); else r.removeAttribute('data-theme');
-      // Favicon follows the site theme (also on toggle and in auto mode).
+      // Favicon follows the site theme (also on toggle).
       var FAV_DARK = "favicon-dark.svg";
       var FAV_LIGHT = "favicon-light.svg";
       function fav() { var l = document.getElementById('favicon'); if (l) l.href = r.getAttribute('data-theme') === 'light' ? FAV_LIGHT : FAV_DARK; }
@@ -91,7 +90,7 @@
     .theme-toggle:active{transform:scale(.94)}
     .theme-toggle svg{width:16px;height:16px;display:block}
     .theme-toggle svg.icon-sun,.theme-toggle svg.icon-moon{display:none}
-    :root[data-mode="dark"] .theme-toggle svg.icon-sun{display:block}:root[data-mode="light"] .theme-toggle svg.icon-moon{display:block}:root[data-mode="auto"] .theme-toggle{gap:2px}:root[data-mode="auto"] .theme-toggle svg.icon-sun,:root[data-mode="auto"] .theme-toggle svg.icon-moon{display:block;width:12px;height:12px}
+    :root[data-mode="dark"] .theme-toggle svg.icon-sun{display:block}:root[data-mode="light"] .theme-toggle svg.icon-moon{display:block}
     .hero{padding:90px 0 72px;display:grid;grid-template-columns:1fr 280px;gap:56px;align-items:start}
     .eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:28px;display:inline-flex;align-items:center;gap:10px}
     .eyebrow::before{content:'//';color:var(--muted);font-weight:500}
@@ -342,23 +341,21 @@
     (function () {
       const root = document.documentElement, btn = document.querySelector('.theme-toggle');
       if (!btn) return;
-      const NEXT = { light: 'dark', dark: 'auto', auto: 'light' };
-      const LABEL = { light: 'Theme: light (click for dark)', dark: 'Theme: dark (click for auto)', auto: 'Theme: auto, light 9:00-21:00 (click for light)' };
+      const LABEL = { light: 'Switch to dark theme', dark: 'Switch to light theme' };
       function apply(mode) {
-        const h = new Date().getHours();
-        const eff = mode === 'auto' ? ((h >= 9 && h < 21) ? 'light' : 'dark') : mode;
         root.setAttribute('data-mode', mode);
-        if (eff === 'light') root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+        if (mode === 'light') root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
         btn.setAttribute('title', LABEL[mode]); btn.setAttribute('aria-label', LABEL[mode]);
       }
-      let mode = root.getAttribute('data-mode') || 'light';
+      let mode = root.getAttribute('data-mode') === 'dark' ? 'dark' : 'light';
       apply(mode);
-      btn.addEventListener('click', function () {
-        mode = NEXT[mode] || 'light';
-        apply(mode);
-        try { localStorage.setItem('theme', mode); } catch (e) {}
-      });
-      setInterval(function () { if (mode === 'auto') apply('auto'); }, 60000);
+      btn.addEventListener('click', function () { mode = mode === 'light' ? 'dark' : 'light'; apply(mode); try { localStorage.setItem('theme', mode); } catch (e) {} });
+      // Until the visitor picks a theme, keep following the system when it changes.
+      const mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+      if (mq) {
+        const onSys = function () { let saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {} if (saved !== 'light' && saved !== 'dark') { mode = mq.matches ? 'dark' : 'light'; apply(mode); } };
+        if (mq.addEventListener) mq.addEventListener('change', onSys); else mq.addListener(onSys);
+      }
     })();
 
     // ===== SINGLE-FILE CONTENT LOADER — everything comes from content.txt =====

@@ -22,12 +22,11 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <script>
   (function () {
-    var mode = 'light';   // default light; follow the system again once the dark theme is fixed (todo.md)
-    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark' || t === 'auto') mode = t; } catch (e) {}
-    var h = new Date().getHours();
-    var eff = mode === 'auto' ? ((h >= 9 && h < 21) ? 'light' : 'dark') : mode;
+    var mode = null;   // the visitor's own choice from the toggle; none -> follow the system
+    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') mode = t; } catch (e) {}
+    var eff = mode || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     var r = document.documentElement;
-    r.setAttribute('data-mode', mode);
+    r.setAttribute('data-mode', eff);
     if (eff === 'light') r.setAttribute('data-theme', 'light'); else r.removeAttribute('data-theme');
     var FAV_DARK = "favicon-dark.svg";
     var FAV_LIGHT = "favicon-light.svg";
@@ -66,7 +65,7 @@
   .theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
   .theme-toggle svg{width:16px;height:16px;display:block}
   .theme-toggle svg.icon-sun,.theme-toggle svg.icon-moon{display:none}
-  :root[data-mode="dark"] .theme-toggle svg.icon-sun{display:block}:root[data-mode="light"] .theme-toggle svg.icon-moon{display:block}:root[data-mode="auto"] .theme-toggle{gap:2px}:root[data-mode="auto"] .theme-toggle svg.icon-sun,:root[data-mode="auto"] .theme-toggle svg.icon-moon{display:block;width:12px;height:12px}
+  :root[data-mode="dark"] .theme-toggle svg.icon-sun{display:block}:root[data-mode="light"] .theme-toggle svg.icon-moon{display:block}
   .caveats{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-soft)}
   .caveats .k{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
   .caveats ul{margin-left:20px}
@@ -566,12 +565,14 @@ const BCI = [["BCI IV 2a",1,0.8379008939208142,0.6944444444444444,0.704187306706
     for (const [I, r] of thin) { g.beginPath(); g.arc(X(I), Y(r), 2.4, 0, 7); g.fill(); }
     // legend
     g.font = mono; g.textAlign = 'left'; g.textBaseline = 'middle';
-    const lx = L + pw - 170, ly = Y(0) - 44;
-    g.fillStyle = css('--bg'); g.globalAlpha = .85; g.fillRect(lx - 8, ly - 11, 166, 40); g.globalAlpha = 1;
+    const lx = L + pw - 170, ly = Y(0) - 62;
+    g.fillStyle = css('--bg'); g.globalAlpha = .85; g.fillRect(lx - 8, ly - 11, 166, 58); g.globalAlpha = 1;
     g.strokeStyle = surr; g.lineWidth = 2.2; g.beginPath(); g.moveTo(lx, ly); g.lineTo(lx + 18, ly); g.stroke();
     g.fillStyle = ink; g.fillText('smooth surrogate', lx + 24, ly);
     g.fillStyle = real; g.beginPath(); g.arc(lx + 9, ly + 18, 2.8, 0, 7); g.fill();
     g.fillStyle = ink; g.fillText('measured neuron', lx + 24, ly + 18);
+    g.strokeStyle = real; g.lineWidth = 2.4; g.beginPath(); g.arc(lx + 9, ly + 36, 6.5, 0, 7); g.stroke();
+    g.fillStyle = ink; g.fillText('simulated just now', lx + 24, ly + 36);
     // the request
     const rq = shown.rho, I = cell.invert(rq), sv = interp(I, Array.from(cell.Ig), Array.from(cell.smon), 0, 0);
     g.setLineDash([4, 4]); g.strokeStyle = muted; g.lineWidth = 1;
@@ -652,19 +653,21 @@ const BCI = [["BCI IV 2a",1,0.8379008939208142,0.6944444444444444,0.704187306706
   new MutationObserver(() => { drawFI(); drawTrace(1); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   (function () {
     const root = document.documentElement, btn = document.querySelector('.theme-toggle');
-    const NEXT = { light: 'dark', dark: 'auto', auto: 'light' };
-    const LABEL = { light: 'Theme: light (click for dark)', dark: 'Theme: dark (click for auto)', auto: 'Theme: auto, light 9:00-21:00 (click for light)' };
+    const LABEL = { light: 'Switch to dark theme', dark: 'Switch to light theme' };
     function apply(mode) {
-      const h = new Date().getHours();
-      const eff = mode === 'auto' ? ((h >= 9 && h < 21) ? 'light' : 'dark') : mode;
       root.setAttribute('data-mode', mode);
-      if (eff === 'light') root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+      if (mode === 'light') root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
       btn.setAttribute('title', LABEL[mode]); btn.setAttribute('aria-label', LABEL[mode]);
     }
-    let mode = root.getAttribute('data-mode') || 'light';
+    let mode = root.getAttribute('data-mode') === 'dark' ? 'dark' : 'light';
     apply(mode);
-    btn.addEventListener('click', function () { mode = NEXT[mode] || 'light'; apply(mode); try { localStorage.setItem('theme', mode); } catch (e) {} });
-    setInterval(function () { if (mode === 'auto') apply('auto'); }, 60000);
+    btn.addEventListener('click', function () { mode = mode === 'light' ? 'dark' : 'light'; apply(mode); try { localStorage.setItem('theme', mode); } catch (e) {} });
+    // Until the visitor picks a theme, keep following the system when it changes.
+    const mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+    if (mq) {
+      const onSys = function () { let saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {} if (saved !== 'light' && saved !== 'dark') { mode = mq.matches ? 'dark' : 'light'; apply(mode); } };
+      if (mq.addEventListener) mq.addEventListener('change', onSys); else mq.addListener(onSys);
+    }
   })();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawFI(); drawTrace(1); });
   update(true);
