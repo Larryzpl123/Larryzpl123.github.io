@@ -475,7 +475,7 @@ const BCI = [["BCI IV 2a",1,0.8379008939208142,0.6944444444444444,0.704187306706
   const sims = { I: makeCS('I'), II: makeCS('II') };
   const DT = 0.01, EVERY = 10, T = 1000;             // archive protocol: 1000 ms from rest, 0.1 ms samples
   const IMAX = 40, RMAX = 250;
-  let type = 'II', rho = 30, screen = false, live = null, simToken = 0, anim = null;
+  let type = 'II', rho = 30, screen = false, live = null, simToken = 0, anim = null, lastSim = 0, shownToken = 0;
 
   const $ = id => document.getElementById(id);
   const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -543,8 +543,9 @@ const BCI = [["BCI IV 2a",1,0.8379008939208142,0.6944444444444444,0.704187306706
     g.setLineDash([4, 4]); g.strokeStyle = muted; g.lineWidth = 1;
     g.beginPath(); g.moveTo(L, Y(rho)); g.lineTo(X(I), Y(rho)); g.lineTo(X(I), Y(0)); g.stroke(); g.setLineDash([]);
     g.fillStyle = surr; g.beginPath(); g.arc(X(I), Y(sv), 5, 0, 7); g.fill();
-    if (live && live.type === type && Math.abs(live.I - I) < 1e-9) {
-      g.strokeStyle = real; g.lineWidth = 2.4; g.beginPath(); g.arc(X(I), Y(live.rate), 6.5, 0, 7); g.stroke();
+    // ring = last simulated result, drawn at the current it was simulated at; it stays put while the next one runs
+    if (live && live.type === type) {
+      g.strokeStyle = real; g.lineWidth = 2.4; g.beginPath(); g.arc(X(live.I), Y(live.rate), 6.5, 0, 7); g.stroke();
     }
   }
 
@@ -573,9 +574,11 @@ const BCI = [["BCI IV 2a",1,0.8379008939208142,0.6944444444444444,0.704187306706
     $('rhoVal').textContent = rho + ' Hz'; $('oReq').textContent = rho + ' Hz';
     $('oI').textContent = fmt(I, 2);
     $('oS').textContent = fmt(sv) + ' Hz'; $('oSe').textContent = 'claims error ' + fmt(Math.abs(sv - rho)) + ' Hz';
-    if (live && live.type === type && Math.abs(live.I - I) < 1e-9) {
-      $('oR').textContent = fmt(live.rate) + ' Hz';
-      const e = live.rate - rho; $('oRe').textContent = 'actual error ' + (e > 0 ? '+' : '') + fmt(e) + ' Hz';
+    if (live && live.type === type) {
+      if (Math.abs(live.I - I) < 1e-9) {
+        $('oR').textContent = fmt(live.rate) + ' Hz';
+        const e = live.rate - rho; $('oRe').textContent = 'actual error ' + (e > 0 ? '+' : '') + fmt(e) + ' Hz';
+      }                                   // otherwise keep the previous numbers until the new run finishes
     } else { $('oR').textContent = '…'; $('oRe').textContent = 'simulating'; }
     const v = $('verdict');
     if (!screen) { v.innerHTML = '&nbsp;'; return; }
@@ -591,17 +594,19 @@ const BCI = [["BCI IV 2a",1,0.8379008939208142,0.6944444444444444,0.704187306706
       const t1 = performance.now();
       const V = sims[t].run(I, T, DT, EVERY);
       const ms = performance.now() - t1;
-      if (token !== simToken) return;
+      if (token < shownToken) return;     // a finished run is real data for its own current: keep it unless a newer one is already shown
+      shownToken = token;
       live = { type: t, I, V, rate: archiveRate(V, DT * EVERY, T, 700) };
       $('meta').textContent = 'Simulated just now in your browser: ' + (Math.round(T / DT)).toLocaleString() + ' RK4 steps from rest at I = ' + fmt(I, 2) + ' µA/cm² (' + Math.round(ms) + ' ms). Rate = spikes crossing 0 mV in the last 700 ms.';
       readouts(); drawFI();
-      const start = performance.now();
-      const tick = now => { const p = Math.min(1, (now - start) / 900); drawTrace(p); if (p < 1) anim = requestAnimationFrame(tick); };
-      anim = requestAnimationFrame(tick);
+      const start = performance.now(), quick = start - lastSim < 1000; lastSim = start;
+      if (quick) drawTrace(1);              // rapid changes (dragging, Demo): draw at once, no sweep, no flicker
+      else { const tick = now => { const p = Math.min(1, (now - start) / 900); drawTrace(p); if (p < 1) anim = requestAnimationFrame(tick); };
+             anim = requestAnimationFrame(tick); }
     }, 60);
   }
 
-  function update(resim) { readouts(); drawFI(); if (resim) { drawTrace(0); simulate(); } }
+  function update(resim) { readouts(); drawFI(); if (resim) simulate(); }
 
   document.querySelectorAll('#surrogate .seg button').forEach(b => b.addEventListener('click', () => {
     type = b.dataset.type; document.querySelectorAll('#surrogate .seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
@@ -867,7 +872,7 @@ document.querySelectorAll('details.caveats').forEach(function (d) {
     surrogate: () => {
       press(document.querySelector('#surrogate .seg button[data-type="II"]'));
       let v = 0, dir = 1;
-      return setInterval(() => { v += 3 * dir; if (v >= 150 || v <= 0) dir = -dir; setRange($('rho'), Math.max(0, Math.min(150, v))); }, 220);
+      return setInterval(() => { v += 3 * dir; if (v >= 150 || v <= 0) dir = -dir; setRange($('rho'), Math.max(0, Math.min(150, v))); }, 300);
     },
     // gate on, sweep the cross-session threshold
     bci: () => {
