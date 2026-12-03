@@ -63,9 +63,8 @@
   function n(x, word) { return x > 0 ? x.toLocaleString() + ' ' + word + (x === 1 || /s$/.test(word) ? '' : 's') : ''; }
   function slug(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48); }
   // a stats row = fixed columns; an empty string keeps its column (so numbers line up across cards) but shows nothing
-  function cells(list) { return list.map(function (x) { return '<span class="st' + (/^0 /.test(x || '') ? ' zero' : '') + '">' + esc(x || '') + '</span>'; }).join(''); }
-  function nz(x, word) { return (x || 0).toLocaleString() + ' ' + word + (x === 1 || /s$/.test(word) ? '' : 's'); }
-  function repoCells(r) { return [(r.stars || 0) + ' \u2605', nz(r.forks, 'fork'), r.pushed ? 'Updated ' + fmtDateFixed(r.pushed) : '', r.lang]; }
+  function cells(list) { return list.map(function (x) { return '<span class="st">' + esc(x || '') + '</span>'; }).join(''); }
+  function repoCells(r) { return [r.stars > 0 ? r.stars + ' \u2605' : '', n(r.forks, 'fork'), r.pushed ? 'Updated ' + fmtDateFixed(r.pushed) : '', r.lang]; }
   // line columns up across every row in a group: each column gets the width of its longest entry (monospace font),
   // and a column that is empty in every row is dropped
   function widths(table) {         // table = array of rows of strings
@@ -80,8 +79,8 @@
     if (w) w = w.slice();
     else {
       w = widths(table);
-      // drop a column that is empty or zero in every row
-      for (var j = 0; j < ncol; j++) if (table.every(function (row) { return !row[j] || /^0 /.test(row[j]); })) w[j] = 0;
+      // drop a column that is empty in every row
+      for (var j = 0; j < ncol; j++) if (table.every(function (row) { return !row[j]; })) w[j] = 0;
     }
     var keep = w.filter(Boolean);
     // every column but the last also holds the separator: text, then the dot centred in the space left over
@@ -90,9 +89,11 @@
       for (var j = ncol - 1; j >= 0; j--) if (!w[j]) r.removeChild(r.children[j]);
       r.style.gridTemplateColumns = cols;
       var c = [].slice.call(r.children);
-      c.forEach(function (x, k) {              // no dot after an empty cell or after the last filled one
-        var later = c.slice(k + 1).some(function (y) { return y.textContent; });
-        x.classList.toggle('nodot', !x.textContent || !later);
+      // the dot between two columns is drawn only if the next column has text and something before it does too;
+      // an empty cell keeps its slot, so the dot before the next item stays in line with the other rows
+      c.forEach(function (x, k) {
+        var next = c[k + 1] && c[k + 1].textContent, before = c.slice(0, k + 1).some(function (y) { return y.textContent; });
+        x.classList.toggle('nodot', !(next && before));
       });
     });
   }
@@ -173,7 +174,7 @@
           var id = zen[1], doi = '10.5281/zenodo.' + id;
           // with numbers already cached, draw at once (before the first paint), otherwise when they arrive
           var renderZ = function (z, cited) {
-            meta.__cells = [nz(cited, 'citation'), nz(z.views, 'view'), nz(z.downloads, 'download'), z.date ? fmtDateFixed(z.date) : '', z.version ? 'v' + z.version : ''];
+            meta.__cells = [n(cited, 'citation'), n(z.views, 'view'), n(z.downloads, 'download'), z.date ? fmtDateFixed(z.date) : '', z.version ? 'v' + z.version : ''];
             meta.innerHTML = cells(meta.__cells);
             // Expand: what does not fit on the row
             var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'details-btn'; btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Expand';

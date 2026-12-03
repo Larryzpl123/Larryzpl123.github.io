@@ -157,10 +157,8 @@
     .project-meta .st{position:relative;padding-right:3ch}
     .project-meta .st::after{content:'\00B7';position:absolute;right:0;top:0;width:3ch;text-align:center}
     .project-meta .st:last-child::after,.project-meta .st.nodot::after{content:none}
-    .project-meta .st.zero{color:color-mix(in srgb,var(--muted) 50%,transparent)}
-    .project-meta .st.zero::after{color:var(--muted)}
     .project-meta .st:last-child{padding-right:0}
-    @media (max-width:768px){ .project-meta{display:flex;flex-wrap:wrap;gap:2px 0;white-space:normal} .project-meta .st:empty{display:none} .project-meta .st{padding-right:0} .project-meta .st::after{position:static;display:inline-block;width:auto;padding:0 .9ch} }
+    @media (max-width:768px){ .project-meta{display:flex;flex-wrap:wrap;gap:2px 0;white-space:normal} .project-meta .st:empty{display:none} .project-meta .st.nodot:not(:last-child){margin-right:2ch} .project-meta .st{padding-right:0} .project-meta .st::after{position:static;display:inline-block;width:auto;padding:0 .9ch} }
     .meta-line{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin:6px 0 12px}
     .meta-line .details-btn{margin-top:0;flex:none}
     .project-meta:not(.meta-line .project-meta){margin:6px 0 12px}

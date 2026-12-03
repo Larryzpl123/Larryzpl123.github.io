@@ -119,9 +119,10 @@
   .brand::before{content:'';display:inline-block;width:6px;height:6px;background:var(--accent);border-radius:50%;margin-right:10px;box-shadow:0 0 10px var(--accent),0 0 4px var(--accent);animation:pulse 2.4s ease-in-out infinite}
   :root[data-theme="light"] .brand::before{display:none}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  @media (min-width:1240px){ .wrap{margin-left:max(0px,calc((100vw - 1100px) / 2 - 100px));margin-right:auto} }
   @media (max-width:768px){ .wrap{padding:0 24px 80px} nav{padding:22px 0} .nav-links{gap:18px;font-size:11px} }
   @media (max-width:480px){ .brand{white-space:nowrap} .nav-right{gap:10px} .nav-links{gap:10px;font-size:10.5px;letter-spacing:0} .theme-toggle{width:32px;height:32px} } @media (max-width:380px){ .brand{font-size:11px;letter-spacing:0} .brand::before{margin-right:6px} .nav-right{gap:8px} .nav-links{gap:8px;font-size:10px} }
-  /* 404 has no side rail, so the page stays centred and the message sits in the middle */
+  /* the message sits in the middle between the logo and the menu */
   .nf{text-align:center;display:flex;flex-direction:column;align-items:center}
 </style>
 </head>
@@ -129,12 +130,35 @@
 <div class="wrap">
   <nav>
     <a class="brand" href="/">L.Z. &mdash; '27</a>
-    <div class="nav-right"><div class="nav-links"><a href="/">Home</a><a href="/lab.html">Explorables</a><a href="/projects.html">Projects</a><a href="/cv.html">CV</a></div></div>
+    <div class="nav-right"><div class="nav-links"><a href="/">Home</a><a href="/lab.html">Explorables</a><a href="/projects.html">Projects</a><a href="/cv.html">CV</a></div>
+      <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
   </nav>
   <main class="nf">
     <div class="code">404</div>
     <p>This page doesn&rsquo;t exist.</p>
   </main>
 </div>
+<script>
+  (function () {
+    const root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    const NEXT = { light: 'dark', dark: 'auto', auto: 'light' };
+    const LABEL = { light: 'Theme: light (click for dark)', dark: 'Theme: dark (click for auto)', auto: 'Theme: auto, light 9:00-21:00 (click for light)' };
+    function apply(mode) {
+      const h = new Date().getHours();
+      const eff = mode === 'auto' ? ((h >= 9 && h < 21) ? 'light' : 'dark') : mode;
+      root.setAttribute('data-mode', mode);
+      if (eff === 'light') root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+      btn.setAttribute('title', LABEL[mode]); btn.setAttribute('aria-label', LABEL[mode]);
+    }
+    let mode = root.getAttribute('data-mode') || 'light';
+    apply(mode);
+    btn.addEventListener('click', function () { mode = NEXT[mode] || 'light'; apply(mode); try { localStorage.setItem('theme', mode); } catch (e) {} });
+    setInterval(function () { if (mode === 'auto') apply('auto'); }, 60000);
+  })();
+</script>
 </body>
 </html>
