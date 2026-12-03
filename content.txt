@@ -6,12 +6,12 @@ I work at the intersection of **neuroscience, computing, and history**. Three of
 
 The question is not only a technical one. I spent a semester on a paper arguing that McCarthyism damaged American universities less through congressional pressure than through administrative capitulation, institutions failing the value they claimed to exist for. In an essay on psychiatric diagnosis I argued that the threshold for *clinically significant* is a judgment, not a measurement, and that where it falls decides whose hard life becomes a condition. I build historical arguments in **Civilization VI** mods too, where a claim about what a leader optimized for has to be written as numbers and can then be proved wrong by play.
 
-I also build things that simply have to work: a dining-hall ordering system for my school, and a rating engine that turned my dorm's foosball table into a social hub. What drives me is curiosity about the brain: how it computes, remembers, and might one day interface with machines, and I care about using what I build to help people, from a scholarship-funded housing project for rural families to reading with kids.
+I also build things that simply have to work: a platform where students taking CS courses at my school run and simulate their code, and a rating engine that turned my dorm's foosball table into a social hub. What drives me is curiosity about the brain: how it computes, remembers, and might one day interface with machines, and I care about using what I build to help people, from a scholarship-funded housing project for rural families to reading with kids.
 
 === CURRENTLY ===
 Three **computational-neuroscience preprints** out this year: one recovering emergent gamma in a reduced **CA1 microcircuit**, one diagnosing why **motor-imagery BCIs** fail, one showing that smooth surrogate models certify firing patterns a real neuron cannot produce.
 
-Building **E-Dining**, a full-stack meal-ordering platform tested by dining staff at Shady Side Academy, awaiting implementation.
+Building **SSA CS**, a platform where students taking CS courses run and simulate code on multiple test worlds; the CS chair put it on the department agenda for review.
 
 Founder and co-president of the **Computing Club**, president of the **Neuroscience Club** at Shady Side Academy.
 
@@ -46,9 +46,9 @@ LINK: https://github.com/Larryzpl123/Skybreak--Protocol
 DESCRIPTION: Build a plane from parts, then fly it: a 3D dogfighting game in the browser (three.js). Waves and bosses, an AI ladder, co-op and PvP, daily maps and weather.
 
 TAG: Web · 2026–present
-TITLE: SSACS: Practice Tools for SSA Computer Science
+TITLE: SSA CS Platform
 LINK: https://ssacs.pythonanywhere.com/
-DESCRIPTION: Practice tools for Shady Side Academy CS courses: Problem Solving, Web Programming, Robotics (VEX), Computer Architecture, Discrete Structures, Data Structures, AP Computer Science A and Artificial Intelligence.
+DESCRIPTION: Built a platform where students taking CS courses run and simulate code (Karel the Robot, graphics problems) on multiple test worlds; the CS chair put it on the department agenda for review.
 
 TAG: Web · 2024–present
 TITLE: Smart Schedule

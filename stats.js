@@ -57,9 +57,20 @@
   function fmtDate(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }); }
   function n(x, word) { return x > 0 ? x.toLocaleString() + ' ' + word + (x === 1 || /s$/.test(word) ? '' : 's') : ''; }
   function slug(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48); }
-  function repoMeta(r) {
-    return [r.lang, r.pushed ? 'updated ' + fmtDate(r.pushed) : '', r.stars > 0 ? '★ ' + r.stars : '', n(r.forks, 'fork')]
-      .filter(Boolean).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('');
+  // a stats row = fixed columns; an empty string keeps its column (so numbers line up across cards) but shows nothing
+  function cells(list) { return list.map(function (x) { return '<span class="st">' + esc(x || '') + '</span>'; }).join(''); }
+  function repoCells(r) { return [r.stars > 0 ? '\u2605 ' + r.stars : '', n(r.forks, 'fork'), r.lang, r.pushed ? 'updated ' + fmtDate(r.pushed) : '']; }
+  // line columns up across every row in a group: each column gets the width of its longest entry (monospace font),
+  // and a column that is empty in every row is dropped
+  function align(rows) {
+    rows = rows.filter(function (r) { return r.children.length; });
+    if (!rows.length) return;
+    var ncol = rows[0].children.length, w = [];
+    for (var j = 0; j < ncol; j++) w[j] = Math.max.apply(null, rows.map(function (r) { return (r.children[j].textContent || '').length; }));
+    rows.forEach(function (r) {
+      for (var j = ncol - 1; j >= 0; j--) if (!w[j]) r.removeChild(r.children[j]);
+      r.style.gridTemplateColumns = w.filter(Boolean).map(function (x) { return x + 'ch'; }).join(' ');
+    });
   }
   function citations(z) {
     var a = z.creators.map(function (c) { var p = c.split(','); var last = p[0].trim(), first = (p[1] || '').trim();
@@ -120,6 +131,7 @@
         });
       }
 
+      var jobs = [];
       cards.forEach(function (c) {
         var a = c.querySelector('h3 a'), title = (c.querySelector('h3') || {}).textContent || '';
         if (!c.id) c.id = slug(title);
@@ -131,43 +143,43 @@
 
         var meta = document.createElement('div'); meta.className = 'project-meta';
         var h3 = c.querySelector('h3'); h3.parentNode.insertBefore(meta, h3.nextSibling);
-        var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'details-btn'; btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Details';
-        var det = document.createElement('div'); det.className = 'project-details'; det.hidden = true;
-        c.appendChild(btn); c.appendChild(det);
-        btn.addEventListener('click', function () {
-          det.hidden = !det.hidden; btn.setAttribute('aria-expanded', String(!det.hidden));
-          if (!det.hidden && history.replaceState) history.replaceState(null, '', '#' + c.id);
-        });
 
         if (zen) {
           var id = zen[1], doi = '10.5281/zenodo.' + id;
-          Promise.all([zenodo(id), openalex(doi)]).then(function (r) {
+          jobs.push(Promise.all([zenodo(id), openalex(doi)]).then(function (r) {
             var z = r[0], cited = r[1].cited;
-            meta.innerHTML = [z.date ? 'updated ' + fmtDate(z.date) : '', n(z.views, 'view'), n(z.downloads, 'download'), cited > 0 ? 'cited by ' + cited : '']
-              .filter(Boolean).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('');
+            meta.innerHTML = cells([n(cited, 'citation'), n(z.views, 'view'), n(z.downloads, 'download'), z.version ? 'v' + z.version : '', z.date ? fmtDate(z.date) : '']);
+            var st = meta.children; if (st[4]) st[4].title = 'Latest version published';
+            // Expand: what does not fit on the row
+            var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'details-btn'; btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Expand';
+            var det = document.createElement('div'); det.className = 'project-details'; det.hidden = true;
+            c.appendChild(btn); c.appendChild(det);
+            btn.addEventListener('click', function () {
+              det.hidden = !det.hidden; btn.setAttribute('aria-expanded', String(!det.hidden)); btn.textContent = det.hidden ? 'Expand' : 'Collapse';
+              if (!det.hidden && history.replaceState) history.replaceState(null, '', '#' + c.id);
+            });
             var cit = citations(z);
             det.innerHTML =
-              '<dl>' + (z.version ? '<dt>Version</dt><dd>' + esc(z.version) + '</dd>' : '') +
-              (z.date ? '<dt>Updated</dt><dd>' + esc(fmtDate(z.date)) + '</dd>' : '') +
-              (z.views > 0 ? '<dt>Views</dt><dd>' + z.views.toLocaleString() + ' <small>unique, all versions (Zenodo)</small></dd>' : '') +
-              (z.downloads > 0 ? '<dt>Downloads</dt><dd>' + z.downloads.toLocaleString() + ' <small>unique, all versions (Zenodo)</small></dd>' : '') +
-              (cited > 0 ? '<dt>Cited by</dt><dd>' + cited + ' <small>(OpenAlex)</small></dd>' : '') +
-              '<dt>DOI</dt><dd><a href="https://doi.org/' + esc(z.conceptdoi) + '" target="_blank" rel="noopener">' + esc(z.conceptdoi) + '</a></dd></dl>' +
+              '<dl><dt>DOI</dt><dd><a href="https://doi.org/' + esc(z.conceptdoi) + '" target="_blank" rel="noopener">' + esc(z.conceptdoi) + '</a> <small>(always resolves to the latest version)</small></dd>' +
+              (z.version ? '<dt>Version</dt><dd>' + esc(z.version) + (z.date ? ', published ' + esc(fmtDate(z.date)) : '') + '</dd>' : '') +
+              '<dt>Counts</dt><dd><small>Views and downloads are unique and summed over all versions (Zenodo). Citations come from OpenAlex and are shown once there is at least one.</small></dd></dl>' +
               '<div class="cite"><div class="cite-head"><span>Cite</span><button type="button" data-f="apa">Copy APA</button><button type="button" data-f="bib">Copy BibTeX</button></div>' +
               '<pre class="cite-apa">' + esc(cit.apa) + '</pre><pre class="cite-bib">' + esc(cit.bib) + '</pre></div>';
             det.querySelectorAll('.cite button').forEach(function (b) { b.addEventListener('click', function () { copy(cit[b.dataset.f], b); }); });
-          }).catch(function () { btn.remove(); det.remove(); meta.remove(); });
+          }).catch(function () { meta.remove(); }));
         } else {
-          ghRepos().then(function (all) {
+          jobs.push(ghRepos().then(function (all) {
             var r = all.filter(function (x) { return x.name.toLowerCase() === repoName.toLowerCase(); })[0];
             if (!r) throw new Error('no repo');
-            meta.innerHTML = repoMeta(r);
-            det.innerHTML = '<dl>' + (r.lang ? '<dt>Language</dt><dd>' + esc(r.lang) + '</dd>' : '') +
-              (r.pushed ? '<dt>Updated</dt><dd>' + esc(fmtDate(r.pushed)) + '</dd>' : '') +
-              (r.stars > 0 ? '<dt>Stars</dt><dd>' + r.stars + '</dd>' : '') + (r.forks > 0 ? '<dt>Forks</dt><dd>' + r.forks + '</dd>' : '') +
-              '<dt>Repository</dt><dd><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.url.replace('https://', '')) + '</a></dd></dl>';
-          }).catch(function () { btn.remove(); det.remove(); meta.remove(); });
+            meta.innerHTML = cells(repoCells(r));
+          }).catch(function () { meta.remove(); }));
         }
+      });
+      // writing rows and repo rows have different columns, so each kind is aligned on its own
+      Promise.all(jobs.map(function (p) { return p.catch(function () {}); })).then(function () {
+        var rows = [].slice.call(box.querySelectorAll('.project-meta'));
+        align(rows.filter(function (r) { return r.children.length === 5; }));
+        align(rows.filter(function (r) { return r.children.length === 4; }));
       });
     });
     // deep link: #card-id opens that card
@@ -213,8 +225,9 @@
       root.innerHTML = slice.length ? slice.map(function (r) {
         return '<article class="repo"><h3><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a>' +
 '</h3>' +
-          (r.desc ? '<p>' + esc(r.desc) + '</p>' : '') + '<div class="project-meta">' + repoMeta(r) + '</div></article>';
+          (r.desc ? '<p>' + esc(r.desc) + '</p>' : '') + '<div class="project-meta">' + cells(repoCells(r)) + '</div></article>';
       }).join('') : '<p class="empty">No repositories match.</p>';
+      align([].slice.call(root.querySelectorAll('.project-meta')));
       var pg = $('pager');
       if (last <= 1) { pg.innerHTML = ''; } else {
         var b = function (label, p, dis, cur) { return '<button type="button" data-p="' + p + '"' + (dis ? ' disabled' : '') + (cur ? ' aria-current="page"' : '') + '>' + label + '</button>'; };
