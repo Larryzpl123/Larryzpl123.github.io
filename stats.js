@@ -66,14 +66,29 @@
   // FORK stands for the fork icon inside a cell's text: two characters wide when columns are measured
   var FORK = '\uE000\uE001';
   var FORK_SVG = '<svg class="fork" viewBox="0 0 16 16" role="img" aria-label="forks"><circle cx="4" cy="3" r="1.6"/><circle cx="12" cy="3" r="1.6"/><circle cx="8" cy="13" r="1.6"/><path d="M4 4.6v1.4c0 1.4 1 2.2 2.2 2.2h3.6C11 8.2 12 7.4 12 6V4.6M8 8.2v3.2"/></svg>';
-  function cells(list) { return list.map(function (x) { return '<span class="st">' + esc(x || '').split(FORK).join(FORK_SVG) + '</span>'; }).join(''); }
+  // compact paper rows (used only when the word version does not fit its card): an icon stands for the word,
+  // two characters wide like the fork icon; hovering it names it
+  var CITE = '\uE002\uE003', VIEW = '\uE004\uE005', DOWN = '\uE006\uE007';
+  function icon(name, body) { return '<svg class="fork ico" viewBox="0 0 16 16" role="img" aria-label="' + name + '"><title>' + name + '</title>' + body + '</svg>'; }
+  var ICONS = [[FORK, FORK_SVG],
+    [CITE, icon('citations', '<path d="M3.2 11.8c-.2-3.4 1-5.6 3.6-7M9.2 11.8c-.2-3.4 1-5.6 3.6-7"/><circle cx="4.6" cy="11" r="1.6"/><circle cx="10.6" cy="11" r="1.6"/>')],
+    [VIEW, icon('views', '<path d="M1.5 8S3.9 3.6 8 3.6 14.5 8 14.5 8 12.1 12.4 8 12.4 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/>')],
+    [DOWN, icon('downloads', '<path d="M8 2.2v8M4.6 7 8 10.4 11.4 7M2.6 13.6h10.8"/>')]];
+  function cells(list) {
+    return list.map(function (x) {
+      var h = esc(x || ''); ICONS.forEach(function (p) { h = h.split(p[0]).join(p[1]); });
+      return '<span class="st">' + h + '</span>';
+    }).join('');
+  }
   function repoCells(r) { return [[r.stars > 0 ? r.stars + ' \u2605' : '', r.forks > 0 ? r.forks + ' ' + FORK : ''].filter(Boolean).join('  '), r.pushed ? 'Updated ' + fmtDateFixed(r.pushed) : '', r.lang]; }
   // line columns up across every row in a group: each column gets the width of its longest entry (monospace font),
   // and a column that is empty in every row is dropped
   function widths(table) {         // table = array of rows of strings
     var w = []; table.forEach(function (row) { row.forEach(function (x, j) { w[j] = Math.max(w[j] || 0, (x || '').length); }); }); return w;
   }
-  function align(rows, w) {
+  function align(rows, w, compact) {
+    var w0 = w;
+    rows.forEach(function (r) { if (r.__full) r.__cells = compact ? r.__compact : r.__full; });
     rows.forEach(function (r) { if (r.__cells) r.innerHTML = cells(r.__cells); });   // start from the full set of columns
     rows = rows.filter(function (r) { return r.children.length; });
     if (!rows.length) return;
@@ -109,15 +124,18 @@
       });
     }
     layout(1);
-    // a row wider than its card (the narrower cards of the centred page) goes onto two lines, still aligned,
-    // instead of spilling out of the card; the type stays the same size
+    // a row wider than its card (the narrower cards of the centred page) must not spill out of the card;
+    // the type stays the same size
     var over = rows.some(function (r) {
       var card = r.closest('.project'); if (!card || !r.firstElementChild) return false;
       var cs = getComputedStyle(card), room = card.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       var a = r.firstElementChild.getBoundingClientRect(), b = r.lastElementChild.getBoundingClientRect();
       return b.right - a.left > room + 1;
     });
-    if (over && keep.length > 2) layout(2);
+    if (!over) return;
+    // first the compact row (icons for the words); only if even that does not fit, two lines
+    if (!compact && rows.some(function (r) { return r.__compact; })) return align(rows, w0, true);
+    if (keep.length > 2) layout(2);
   }
   function citations(z) {
     var a = z.creators.map(function (c) { var p = c.split(','); var last = p[0].trim(), first = (p[1] || '').trim();
@@ -198,7 +216,11 @@
           var id = zen[1], doi = '10.5281/zenodo.' + id;
           // with numbers already cached, draw at once (before the first paint), otherwise when they arrive
           var renderZ = function (z, cited) {
-            meta.__cells = [n(cited, 'citation'), n(z.views, 'view'), n(z.downloads, 'download'), z.date ? fmtDateFixed(z.date) : '', z.version ? 'v' + z.version : ''];
+            var date = z.date ? fmtDateFixed(z.date) : '', ver = z.version ? 'v' + z.version : '';
+            var ic = function (k, x) { return x > 0 ? k + ' ' + x.toLocaleString() : ''; };
+            meta.__full = [n(cited, 'citation'), n(z.views, 'view'), n(z.downloads, 'download'), date, ver];
+            meta.__compact = [ic(CITE, cited), ic(VIEW, z.views), ic(DOWN, z.downloads), date, ver];
+            meta.__cells = meta.__full;
             meta.innerHTML = cells(meta.__cells);
             // Expand: what does not fit on the row
             var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'details-btn'; btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Expand';
