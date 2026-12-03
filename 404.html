@@ -14,6 +14,7 @@
     try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') mode = t; } catch (e) {}
     var eff = mode || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     var r = document.documentElement;
+    try { if (localStorage.getItem('rail') === 'off') r.setAttribute('data-rail', 'off'); } catch (e) {}
     r.setAttribute('data-mode', eff);
     if (eff === 'light') r.setAttribute('data-theme', 'light'); else r.removeAttribute('data-theme');
     var l = document.getElementById('favicon'); if (l) l.href = eff === 'light' ? '/favicon-light.svg' : '/favicon-dark.svg';
@@ -22,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,300..700&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="/rail.css" />
 <style>
 
   :root{
@@ -127,6 +129,7 @@
   .nf-deco{display:none}
   @media (min-width:1240px){
     :root{--cr:calc(max(0px,calc((100vw - 1100px) / 2 - 100px)) + 1068px)}
+    :root[data-rail="off"]{--cr:calc((100vw - 1100px) / 2 + 1068px)}
     .nf-deco{display:block;position:fixed;left:calc((var(--cr) + 100vw) / 2);top:50%;transform:translate(-50%,-50%);width:min(200px,calc((100vw - var(--cr)) * .7));height:min(78vh,620px);pointer-events:none}
     .nf-trace{display:block;width:100%;height:100%;overflow:visible}
     .nf-trace .den{fill:none;stroke:var(--accent);stroke-linecap:round;opacity:.5}
@@ -144,6 +147,7 @@
   <nav>
     <a class="brand" href="/">L.Z. &mdash; '27</a>
     <div class="nav-right"><div class="nav-links"><a href="/">Home</a><a href="/lab.html">Explorables</a><a href="/projects.html">Projects</a><a href="/cv.html">CV</a></div>
+      <button class="rail-toggle" type="button" aria-label="Hide section rail" title="Hide section rail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path class="rt-bar" d="M15 4.5v15"/></svg></button>
       <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -177,5 +181,6 @@
     }
   })();
 </script>
+<script src="/rail.js"></script>
 </body>
 </html>

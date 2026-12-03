@@ -60,6 +60,21 @@
   }
   function showButton() { var r = rail(); if (btn && r) btn.hidden = !r.querySelector('a'); }
   window.Rail = { spy: function () { spy(); showButton(); }, fill: fill };
+  // the button beside the theme toggle hides the rail and centres the page, or brings the rail back;
+  // the choice is kept in localStorage, so every page (and every open tab) follows it
+  var tog = document.querySelector('.rail-toggle'), root = document.documentElement;
+  function railLabel() {
+    if (!tog) return;
+    var t = root.getAttribute('data-rail') === 'off' ? 'Show section rail' : 'Hide section rail';
+    tog.title = t; tog.setAttribute('aria-label', t);
+  }
+  function setRail(off) { if (off) root.setAttribute('data-rail', 'off'); else root.removeAttribute('data-rail'); railLabel(); spy(); }
+  if (tog) tog.addEventListener('click', function () {
+    var off = root.getAttribute('data-rail') !== 'off';
+    setRail(off); try { localStorage.setItem('rail', off ? 'off' : 'on'); } catch (e) {}
+  });
+  addEventListener('storage', function (e) { if (e.key === 'rail') setRail(e.newValue === 'off'); });
+  railLabel();
   addEventListener('scroll', spy, { passive: true });
   addEventListener('resize', spy);
   function start() { setupButton(); showButton(); spy(); }
