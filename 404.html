@@ -111,8 +111,6 @@
   .nf .code{font-family:var(--font-display);font-size:clamp(72px,14vw,140px);line-height:1;letter-spacing:-.03em;color:var(--accent)}
   :root[data-theme="light"] .nf .code{font-weight:400;font-variation-settings:"opsz" 144}
   .nf p{font-size:18px;color:var(--ink-soft)}
-  .nf .links{display:flex;gap:20px;font-family:var(--font-mono);font-size:13px}
-  .nf .links a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line)}
   /* same frame and top bar as the home page, so the logo and menu do not move between pages */
   .wrap{max-width:1100px;padding:0 32px 80px}
   nav{padding:28px 0}
@@ -121,9 +119,10 @@
   .brand::before{content:'';display:inline-block;width:6px;height:6px;background:var(--accent);border-radius:50%;margin-right:10px;box-shadow:0 0 10px var(--accent),0 0 4px var(--accent);animation:pulse 2.4s ease-in-out infinite}
   :root[data-theme="light"] .brand::before{display:none}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-  @media (min-width:1240px){ .wrap{margin-left:max(0px,calc((100vw - 1100px) / 2 - 100px));margin-right:auto} }
   @media (max-width:768px){ .wrap{padding:0 24px 80px} nav{padding:22px 0} .nav-links{gap:18px;font-size:11px} }
   @media (max-width:480px){ .brand{white-space:nowrap} .nav-right{gap:10px} .nav-links{gap:10px;font-size:10.5px;letter-spacing:0} .theme-toggle{width:32px;height:32px} } @media (max-width:380px){ .brand{font-size:11px;letter-spacing:0} .brand::before{margin-right:6px} .nav-right{gap:8px} .nav-links{gap:8px;font-size:10px} }
+  /* 404 has no side rail, so the page stays centred and the message sits in the middle */
+  .nf{text-align:center;display:flex;flex-direction:column;align-items:center}
 </style>
 </head>
 <body>
@@ -135,7 +134,6 @@
   <main class="nf">
     <div class="code">404</div>
     <p>This page doesn&rsquo;t exist.</p>
-    <div class="links"><a href="/">Home</a><a href="/lab.html">Explorables</a></div>
   </main>
 </div>
 </body>

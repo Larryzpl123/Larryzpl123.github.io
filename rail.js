@@ -13,8 +13,18 @@
   function spy() {
     var r = rail(); if (!r || !r.hasAttribute('data-spy')) return fill();
     var links = [].slice.call(r.querySelectorAll('a[href^="#"]')); if (!links.length) return;
-    var y = innerHeight * 0.4, cur = 0;
-    links.forEach(function (a, i) { var s = document.getElementById(a.getAttribute('href').slice(1)); if (s && s.getBoundingClientRect().top <= y) cur = i; });
+    // the marker line sits at 40% of the window; over the last screen of scrolling it slides down to the bottom edge,
+    // so sections near the end of the page (which can never reach 40%) still get their turn
+    var max = document.documentElement.scrollHeight - innerHeight, left = max - scrollY, zone = Math.max(1, Math.min(innerHeight * 0.6, max));
+    var y = innerHeight * (0.4 + 0.6 * Math.max(0, Math.min(1, 1 - left / zone))) - 1, cur = 0;
+    var tops = links.map(function (a) { var s = document.getElementById(a.getAttribute('href').slice(1)); return s ? s.getBoundingClientRect().top : null; });
+    var end = document.documentElement.scrollHeight - scrollY;
+    links.forEach(function (a, i) {
+      var top = tops[i]; if (top == null) return;
+      if (top <= y) cur = i;
+      var next = tops.slice(i + 1).filter(function (t) { return t != null; })[0], bottom = next != null ? next : end;
+      a.classList.toggle('inview', top < innerHeight && bottom > 0);   // part of this section is on screen: a shade lighter
+    });
     // at the very bottom the last sections can never reach the 40% line: keep the one that was clicked, if it is on screen
     var atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
     if (atBottom && clicked >= 0) { var t = document.getElementById(links[clicked].getAttribute('href').slice(1)); if (t && t.getBoundingClientRect().top < innerHeight) cur = clicked; }

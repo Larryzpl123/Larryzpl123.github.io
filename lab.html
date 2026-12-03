@@ -637,7 +637,7 @@ const BCI = [["BCI IV 2a",1,0.8379008939208142,0.6944444444444444,0.704187306706
       if (quick) drawTrace(1);              // rapid changes (dragging, Demo): draw at once, no sweep, no flicker
       else { const tick = now => { const p = Math.min(1, (now - start) / 900); drawTrace(p); if (p < 1) anim = requestAnimationFrame(tick); };
              anim = requestAnimationFrame(tick); }
-    }, 60);
+    }, 16);                                  // short wait so quick successive inputs collapse into one run
   }
 
   function update(resim) { if (resim) { $('rhoVal').textContent = rho + ' Hz'; simulate(); } else { readouts(); drawFI(); } }
@@ -905,8 +905,15 @@ document.querySelectorAll('details.caveats').forEach(function (d) {
     // sweep the requested rate up and down on the Type II cell
     surrogate: () => {
       press(document.querySelector('#surrogate .seg button[data-type="II"]'));
-      let v = 0, dir = 1;
-      return setInterval(() => { v += 3 * dir; if (v >= 150 || v <= 0) dir = -dir; setRange($('rho'), Math.max(0, Math.min(150, v))); }, 300);
+      // 1 Hz per step, at most every 100 ms, and never before the previous step is drawn, so no value is skipped
+      let v = 0, dir = 1, last = 0, target = null;
+      return setInterval(() => {
+        const now = performance.now();
+        if (target !== null && parseInt($('oReq').textContent, 10) !== target) return;
+        if (now - last < 100) return;
+        v += dir; if (v >= 150 || v <= 0) dir = -dir; v = Math.max(0, Math.min(150, v));
+        target = v; last = now; setRange($('rho'), v);
+      }, 20);
     },
     // gate on, sweep the cross-session threshold
     bci: () => {

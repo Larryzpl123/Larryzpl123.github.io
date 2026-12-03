@@ -9,6 +9,8 @@
   .rail a b{font-weight:inherit}
   .rail a span{min-width:3.2ch;text-align:right}
   .rail a i{flex:none;width:7px;height:7px;border-radius:50%;border:1px solid var(--muted);background:var(--bg);position:relative;z-index:1;transition:background .2s,border-color .2s,transform .2s}
+  .rail a.inview{color:var(--ink-soft)}
+  .rail a.inview i{border-color:var(--ink-soft)}
   .rail a:hover,.rail a[aria-current]{color:var(--accent)}
   .rail a:hover i{border-color:var(--accent)}
   .rail a[aria-current] i{background:var(--accent);border-color:var(--accent);transform:scale(1.3)}
