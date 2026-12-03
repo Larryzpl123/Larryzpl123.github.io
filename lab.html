@@ -115,6 +115,16 @@
     #fi{aspect-ratio:4/3} #tr{aspect-ratio:16/8} #sc{aspect-ratio:1/1} #ps{aspect-ratio:4/3}
     .readout .v{font-size:18px}
   }
+  /* same frame and top bar as the home page, so the logo and menu do not move between pages */
+  .wrap{max-width:1100px;padding:0 32px 80px}
+  nav{padding:28px 0}
+  .nav-links{gap:28px}
+  .brand{display:flex;align-items:center}
+  .brand::before{content:'';display:inline-block;width:6px;height:6px;background:var(--accent);border-radius:50%;margin-right:10px;box-shadow:0 0 10px var(--accent),0 0 4px var(--accent);animation:pulse 2.4s ease-in-out infinite}
+  :root[data-theme="light"] .brand::before{display:none}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  @media (min-width:1240px){ .wrap{margin-left:max(0px,calc((100vw - 1100px) / 2 - 100px));margin-right:auto} }
+  @media (max-width:768px){ .wrap{padding:0 24px 80px} nav{padding:22px 0} .nav-links{gap:18px;font-size:11px} }
   @media (max-width:480px){ .brand{white-space:nowrap} .nav-right{gap:12px} .nav-links{gap:14px} }
 </style>
 </head>
