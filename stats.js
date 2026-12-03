@@ -59,14 +59,17 @@
   function slug(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48); }
   // a stats row = fixed columns; an empty string keeps its column (so numbers line up across cards) but shows nothing
   function cells(list) { return list.map(function (x) { return '<span class="st">' + esc(x || '') + '</span>'; }).join(''); }
-  function repoCells(r) { return [r.stars > 0 ? '\u2605 ' + r.stars : '', n(r.forks, 'fork'), r.lang, r.pushed ? 'updated ' + fmtDate(r.pushed) : '']; }
+  function repoCells(r) { return [r.stars > 0 ? r.stars + ' \u2605' : '', n(r.forks, 'fork'), r.lang, r.pushed ? 'Updated ' + fmtDate(r.pushed) : '']; }
   // line columns up across every row in a group: each column gets the width of its longest entry (monospace font),
   // and a column that is empty in every row is dropped
-  function align(rows) {
+  function widths(table) {         // table = array of rows of strings
+    var w = []; table.forEach(function (row) { row.forEach(function (x, j) { w[j] = Math.max(w[j] || 0, (x || '').length); }); }); return w;
+  }
+  function align(rows, w) {
     rows = rows.filter(function (r) { return r.children.length; });
     if (!rows.length) return;
-    var ncol = rows[0].children.length, w = [];
-    for (var j = 0; j < ncol; j++) w[j] = Math.max.apply(null, rows.map(function (r) { return (r.children[j].textContent || '').length; }));
+    var ncol = rows[0].children.length;
+    w = w || widths(rows.map(function (r) { return [].map.call(r.children, function (c) { return c.textContent; }); }));
     rows.forEach(function (r) {
       for (var j = ncol - 1; j >= 0; j--) if (!w[j]) r.removeChild(r.children[j]);
       r.style.gridTemplateColumns = w.filter(Boolean).map(function (x) { return x + 'ch'; }).join(' ');
@@ -195,7 +198,7 @@
     var root = document.getElementById('repos'); if (!root) return;
     var PER = 12, state = { q: '', lang: '', sort: 'pushed', page: 1 };
     var $ = function (id) { return document.getElementById(id); };
-    var all = [];
+    var all = [], W = null;
     var hp = (location.hash.match(/p=(\d+)/) || [])[1]; if (hp) state.page = +hp;
 
     function filtered() {
@@ -227,7 +230,7 @@
 '</h3>' +
           (r.desc ? '<p>' + esc(r.desc) + '</p>' : '') + '<div class="project-meta">' + cells(repoCells(r)) + '</div></article>';
       }).join('') : '<p class="empty">No repositories match.</p>';
-      align([].slice.call(root.querySelectorAll('.project-meta')));
+      align([].slice.call(root.querySelectorAll('.project-meta')), W);
       var pg = $('pager');
       if (last <= 1) { pg.innerHTML = ''; } else {
         var b = function (label, p, dis, cur) { return '<button type="button" data-p="' + p + '"' + (dis ? ' disabled' : '') + (cur ? ' aria-current="page"' : '') + '>' + label + '</button>'; };
@@ -246,7 +249,10 @@
 
     ghRepos().then(function (list) {
       all = list;
-      var langs = []; list.forEach(function (r) { if (r.lang && langs.indexOf(r.lang) < 0) langs.push(r.lang); });
+      var own = list.filter(function (r) { return !r.fork; });
+      W = widths(own.map(repoCells));          // one set of column widths for every page, filter and sort
+      // the language menu lists only languages that a shown repo actually has
+      var langs = []; own.forEach(function (r) { if (r.lang && langs.indexOf(r.lang) < 0) langs.push(r.lang); });
       langs.sort().forEach(function (l) { var o = document.createElement('option'); o.value = l; o.textContent = l; $('lang').appendChild(o); });
       draw();
     }).catch(function () {

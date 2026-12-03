@@ -525,14 +525,14 @@ const BCI = [["BCI IV 2a",1,0.8379008939208142,0.6944444444444444,0.704187306706
     // display only: near onset the archive samples every 0.02-0.1 uA/cm^2, which stacks into a spike at
     // this scale. Show points at least 0.5 apart, always keeping the last silent point and the first firing
     // point (the jump itself). The surrogate is fit through the same thinned firing points.
-    const onsetIdx = pts.findIndex(p => p[1] > 0), shown = [];
+    const onsetIdx = pts.findIndex(p => p[1] > 0), thin = [];
     pts.forEach((p, k) => {
-      const keep = k === onsetIdx || k === onsetIdx - 1 || !shown.length || p[0] - shown[shown.length - 1][0] >= 0.5;
-      if (keep) shown.push(p);
+      const keep = k === onsetIdx || k === onsetIdx - 1 || !thin.length || p[0] - thin[thin.length - 1][0] >= 0.5;
+      if (keep) thin.push(p);
     });
-    const lineP = shown.filter(p => p[1] > 0);
+    const lineP = thin.filter(p => p[1] > 0);
     g.beginPath(); lineP.forEach(([I, r], k) => k ? g.lineTo(X(I), Y(r)) : g.moveTo(X(I), Y(r))); g.stroke();
-    for (const [I, r] of shown) { g.beginPath(); g.arc(X(I), Y(r), 2.4, 0, 7); g.fill(); }
+    for (const [I, r] of thin) { g.beginPath(); g.arc(X(I), Y(r), 2.4, 0, 7); g.fill(); }
     // legend
     g.font = mono; g.textAlign = 'left'; g.textBaseline = 'middle';
     const lx = L + pw - 170, ly = Y(0) - 44;
