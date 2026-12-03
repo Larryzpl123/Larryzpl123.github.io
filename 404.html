@@ -26,8 +26,8 @@
 <style>
 
   :root{
-    --bg:#050810;--bg-elev:#0B1426;--ink:#E0E7F4;--ink-soft:#95A4BD;--muted:#6B7A95;--line:#1A2542;
-    --accent:#00B0FF;--real:#FF7A3D;--surr:#4DA8FF;--ok:#2BC48A;--shade:rgba(255,122,61,.13);
+    --bg:#0D1117;--bg-elev:#161B22;--ink:#E6EDF3;--ink-soft:#C9D1D9;--muted:#8B949E;--line:#30363D;
+    --accent:#79A8FF;--real:#F0A35E;--surr:#6CB6FF;--ok:#4FC28B;--shade:rgba(240,163,94,.14);
     --font-display:'IBM Plex Mono',ui-monospace,monospace;--font-body:'IBM Plex Sans',system-ui,sans-serif;--font-mono:'IBM Plex Mono',ui-monospace,monospace;
   }
   :root[data-theme="light"]{
@@ -124,6 +124,15 @@
   @media (max-width:480px){ .brand{white-space:nowrap} .nav-right{gap:10px} .nav-links{gap:10px;font-size:10.5px;letter-spacing:0} .theme-toggle{width:32px;height:32px} } @media (max-width:380px){ .brand{font-size:11px;letter-spacing:0} .brand::before{margin-right:6px} .nav-right{gap:8px} .nav-links{gap:8px;font-size:10px} }
   /* the message sits in the middle between the logo and the menu */
   .nf{text-align:center;display:flex;flex-direction:column;align-items:center}
+  /* decoration where the section rail sits on the other pages (wide screens only) */
+  .nf-deco{display:none}
+  @media (min-width:1240px){
+    .nf-deco{display:block;position:fixed;left:calc(max(0px,calc((100vw - 1100px) / 2 - 100px)) + 1100px + 56px);width:127px;top:50%;transform:translateY(-50%);height:min(72vh,620px);pointer-events:none}
+    .nf-trace{position:absolute;right:-19px;top:0;width:44px;height:100%;overflow:visible}
+    .nf-trace path{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-linejoin:round;opacity:.55;vector-effect:non-scaling-stroke}
+    .nf-trace .flat{stroke:var(--accent);stroke-width:1.4;vector-effect:non-scaling-stroke}
+    .nf-trace circle{fill:var(--bg);stroke:var(--accent);stroke-width:1.2;vector-effect:non-scaling-stroke}
+  }
 </style>
 </head>
 <body>
@@ -137,6 +146,8 @@
       </button>
     </div>
   </nav>
+  <!-- decoration in the place where other pages have the section rail: a recording trace that goes flat -->
+  <div class="nf-deco"><svg class="nf-trace" viewBox="0 0 44 600" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M22.0 0 L22.2 3 L23.2 6 L20.1 9 L23.8 12 L21.8 15 L21.5 18 L21.7 21 L21.1 24 L20.7 27 L18.6 30 L21.2 33 L18.1 36 L22.8 39 L24.9 42 L23.0 45 L21.9 48 L20.7 51 L22.0 54 L25.9 57 L25.3 60 L24.5 63 L20.2 66 L21.5 69 L20.7 72 L18.3 75 L17.7 78 L23.8 81 L26.7 84 L22.3 87 L25.6 90 L25.7 93 L25.7 96 L23.1 99 L28.3 102 L34.5 105 L24.5 108 L22.3 111 L12.7 114 L18.1 117 L17.0 120 L19.7 123 L17.5 126 L16.6 129 L23.7 132 L29.3 135 L23.9 138 L26.6 141 L32.6 144 L26.8 147 L29.0 150 L23.6 153 L24.9 156 L29.2 159 L28.0 162 L19.4 165 L21.3 168 L20.1 171 L18.1 174 L6.2 177 L23.0 180 L19.9 183 L19.7 186 L26.1 189 L18.0 192 L20.7 195 L22.2 198 L19.3 201 L19.8 204 L16.7 207 L17.4 210 L21.5 213 L21.2 216 L20.5 219 L21.3 222 L24.8 225 L23.5 228 L23.5 231 L22.3 234 L21.8 237 L22.0 240 L22.0 243 L22.0 246 L22.0 249 L22.0 252 L22.0 255 L22.0 258 L22.0 261 L22.0 264 L22.0 267 L22.0 270 L22.0 273 L22.0 276 L22.0 279 L22.0 282 L22.0 285 L22.0 288 L22.0 291 L22.0 294 L22.0 297 L22.0 300 L22.0 303 L22.0 306 L22.0 309 L22.0 312 L22.0 315 L22.0 318 L22.0 321 L22.0 324 L22.0 327 L22.0 330 L22.0 333 L22.0 336 L22.0 339 L22.0 342 L22.0 345 L22.0 348 L22.0 351 L22.0 354 L22.0 357 L22.0 360 L21.8 363 L21.7 366 L21.4 369 L20.9 372 L21.3 375 L20.8 378 L17.5 381 L20.2 384 L22.4 387 L21.4 390 L14.0 393 L21.0 396 L21.7 399 L31.2 402 L26.8 405 L31.5 408 L27.9 411 L15.6 414 L25.0 417 L6.7 420 L30.6 423 L19.3 426 L23.9 429 L38.3 432 L29.0 435 L19.9 438 L21.3 441 L20.0 444 L21.6 447 L20.4 450 L24.8 453 L22.0 456 L20.8 459 L25.6 462 L8.4 465 L17.8 468 L16.2 471 L30.2 474 L12.4 477 L23.9 480 L29.2 483 L23.6 486 L26.1 489 L24.3 492 L25.3 495 L22.8 498 L24.1 501 L22.1 504 L21.7 507 L15.9 510 L19.4 513 L13.9 516 L25.3 519 L21.9 522 L27.1 525 L15.4 528 L17.7 531 L21.5 534 L19.2 537 L23.3 540 L28.5 543 L18.7 546 L20.1 549 L24.0 552 L26.6 555 L18.0 558 L19.4 561 L18.2 564 L19.1 567 L18.5 570 L24.4 573 L23.7 576 L21.9 579 L23.6 582 L23.1 585 L23.3 588 L21.4 591 L21.3 594 L21.8 597 L22.0 600"/><line class="flat" x1="22" y1="240" x2="22" y2="360"/><circle cx="22" cy="240" r="3.2"/><circle cx="22" cy="360" r="3.2"/></svg></div>
   <main class="nf">
     <div class="code">404</div>
     <p>This page doesn&rsquo;t exist.</p>

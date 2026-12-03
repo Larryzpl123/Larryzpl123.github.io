@@ -133,13 +133,24 @@ def split_sections(text):
 
 # ---------------------------------------------------------------- blocks
 
+def stats_slot(title, link):
+    """An empty, height-reserving slot for the live stats row that stats.js fills in, so the cards do not jump
+    when the numbers arrive. Same rule as stats.js: Zenodo DOI -> paper row, GitHub repo (or Smart Schedule) ->
+    repo row. Keep in step with statsSlot() in index.html."""
+    if re.search(r"doi\.org/10\.5281/zenodo\.\d+", link):
+        return '<div class="meta-line"><div class="project-meta m-paper"></div></div>'
+    if re.search(r"github\.com/[^/]+/[^/#?]+", link) or "smart schedule" in title.lower():
+        return '<div class="project-meta m-repo"></div>'
+    return ""
+
+
 def project_block(e):
     title = escape_html(e.get("TITLE", ""))
     link = e.get("LINK", "")
     h3 = ('<h3><a href="%s" target="_blank" rel="noopener">%s</a></h3>'
           % (escape_html(link), title)) if link else "<h3>%s</h3>" % title
-    return ('<div class="project"><div class="project-tag">%s</div>%s<p>%s</p></div>'
-            % (escape_html(e.get("TAG", "")), h3,
+    return ('<div class="project"><div class="project-tag">%s</div>%s%s<p>%s</p></div>'
+            % (escape_html(e.get("TAG", "")), h3, stats_slot(e.get("TITLE", ""), link),
                render_inline(e.get("DESCRIPTION", ""))))
 
 

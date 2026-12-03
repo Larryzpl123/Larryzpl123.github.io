@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""render_projects.py: write a snapshot of the public repositories into projects.html.
+
+The Projects page lists the repositories live from the GitHub API in the visitor's browser. Without
+JavaScript (search engines, AI tools that fetch the page) that list would be empty, so the same list is also
+written into the HTML between <!--REPOS--> ... <!--/REPOS--> (and the count and pager the same way).
+In a browser, stats.js then redraws the list from live data, so stars, forks and dates are always current;
+the snapshot only has to be close enough not to make the page jump.
+
+Mirrors stats.js: forks are left out, newest push first, 12 per page, the same row format and columns.
+
+    python3 render_projects.py           fetch and rewrite (run by the pre-commit hook)
+If GitHub cannot be reached, the existing snapshot is kept and the script exits 0 (it never blocks a commit).
+"""
+import datetime as dt
+import html
+import json
+import re
+import sys
+import urllib.request
+from pathlib import Path
+
+USER, PER = "Larryzpl123", 12
+PAGE = Path(__file__).resolve().parent / "projects.html"
+FORK = "\ue000\ue001"   # two characters wide when columns are measured; drawn as the fork icon (same as stats.js)
+FORK_SVG = ('<svg class="fork" viewBox="0 0 16 16" role="img" aria-label="forks"><circle cx="4" cy="3" r="1.6"/>'
+            '<circle cx="12" cy="3" r="1.6"/><circle cx="8" cy="13" r="1.6"/>'
+            '<path d="M4 4.6v1.4c0 1.4 1 2.2 2.2 2.2h3.6C11 8.2 12 7.4 12 6V4.6M8 8.2v3.2"/></svg>')
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def fetch():
+    out, page = [], 1
+    while page <= 10:
+        req = urllib.request.Request("https://api.github.com/users/%s/repos?per_page=100&type=owner&page=%d" % (USER, page),
+                                     headers={"User-Agent": "render_projects.py", "Accept": "application/vnd.github+json"})
+        with urllib.request.urlopen(req, timeout=8) as r:
+            batch = json.load(r)
+        out += batch
+        if len(batch) < 100:
+            break
+        page += 1
+    return [x for x in out if not x.get("fork")]
+
+
+def date_fixed(iso):
+    d = dt.datetime.strptime(iso[:10], "%Y-%m-%d")
+    return "%s %s%d, %d" % (MONTHS[d.month - 1], " " if d.day < 10 else "", d.day, d.year)
+
+
+def row_cells(r):
+    sf = "  ".join(x for x in [("%d ★" % r["stargazers_count"]) if r["stargazers_count"] else "",
+                               ("%d %s" % (r["forks_count"], FORK)) if r["forks_count"] else ""] if x)
+    return [sf, "Updated " + date_fixed(r["pushed_at"]) if r.get("pushed_at") else "", r.get("language") or ""]
+
+
+def meta_html(cells, cols):
+    spans = []
+    for k, x in enumerate(cells):
+        nxt = k + 1 < len(cells) and cells[k + 1]
+        before = any(cells[: k + 1])
+        cls = "st" + ("" if (nxt and before) else " nodot")
+        spans.append('<span class="%s">%s</span>' % (cls, html.escape(x, quote=False).replace(FORK, FORK_SVG)))
+    return '<div class="project-meta" style="grid-template-columns: %s;">%s</div>' % (cols, "".join(spans))
+
+
+def pager_html(last):
+    if last <= 1:
+        return ""
+    def b(label, p, dis=False, cur=False):
+        return '<button type="button" data-p="%s"%s%s>%s</button>' % (p, " disabled" if dis else "", ' aria-current="page"' if cur else "", label)
+    lo, hi = 2, min(last - 1, 3)
+    nums = [1] + (["…"] if lo > 2 else []) + list(range(lo, hi + 1)) + (["…"] if hi < last - 1 else []) + [last]
+    return (b("«", 1, True) + b("‹", 0, True)
+            + "".join('<span class="gap">…</span>' if p == "…" else b(p, p, False, p == 1) for p in nums)
+            + b("›", 2) + b("»", last)
+            + '<label class="jump">Go to page <input type="number" min="1" max="%d" value="1" aria-label="Page number" /></label>' % last)
+
+
+def build(repos):
+    repos = sorted(repos, key=lambda r: r.get("pushed_at") or "", reverse=True)
+    table = [row_cells(r) for r in repos]
+    w = [max(len(row[j]) for row in table) for j in range(3)]
+    cols = " ".join("%dch" % (x + 3 if k < 2 else x) for k, x in enumerate(w))
+    rows = "".join('<article class="repo"><h3><a href="%s" target="_blank" rel="noopener">%s</a></h3>%s%s</article>'
+                   % (html.escape(r["html_url"]), html.escape(r["name"]),
+                      ("<p>%s</p>" % html.escape(r["description"])) if r.get("description") else "",
+                      meta_html(c, cols)) for r, c in zip(repos, table))
+    n = len(repos)
+    return rows, "%d %s" % (n, "repository" if n == 1 else "repositories"), pager_html(max(1, -(-n // PER)))
+
+
+def put(doc, name, body):
+    pat = r"(<!--%s-->).*?(<!--/%s-->)" % (name, name)
+    if not re.search(pat, doc, flags=re.S):
+        raise SystemExit("render_projects.py: <!--%s--> markers missing in projects.html" % name)
+    return re.sub(pat, lambda m: m.group(1) + body + m.group(2), doc, flags=re.S)
+
+
+def main():
+    try:
+        repos = fetch()
+    except Exception as e:  # offline, rate limit, ...: keep the old snapshot
+        print("render_projects.py: GitHub not reachable (%s); snapshot left as it is" % e)
+        return 0
+    rows, count, pager = build(repos)
+    doc = PAGE.read_text(encoding="utf-8")
+    new = put(put(put(doc, "REPOS", rows), "COUNT", count), "PAGER", pager)
+    if new != doc:
+        PAGE.write_text(new, encoding="utf-8")
+        print("updated  projects.html (%s)" % count)
+    else:
+        print("projects.html snapshot already up to date")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

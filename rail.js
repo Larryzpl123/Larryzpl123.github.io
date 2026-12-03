@@ -31,6 +31,14 @@
     links.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     fill();
   }
+  // smooth scroll for clicks on in-page links only; the page itself has no scroll-behavior:smooth, because that
+  // made a reload slide from the top back to where you were
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+    var id = a.getAttribute('href').slice(1), t = id && document.getElementById(id); if (!t) return;
+    e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (history.pushState) history.pushState(null, '', '#' + id);
+  });
   var clicked = -1;
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('.rail a[href^="#"]'); if (!a) return;

@@ -42,8 +42,8 @@
 <link rel="stylesheet" href="rail.css" />
 <style>
   :root{
-    --bg:#050810;--bg-elev:#0B1426;--ink:#E0E7F4;--ink-soft:#95A4BD;--muted:#6B7A95;--line:#1A2542;
-    --accent:#00B0FF;--real:#FF7A3D;--surr:#4DA8FF;--ok:#2BC48A;--shade:rgba(255,122,61,.13);
+    --bg:#0D1117;--bg-elev:#161B22;--ink:#E6EDF3;--ink-soft:#C9D1D9;--muted:#8B949E;--line:#30363D;
+    --accent:#79A8FF;--real:#F0A35E;--surr:#6CB6FF;--ok:#4FC28B;--shade:rgba(240,163,94,.14);
     --font-display:'IBM Plex Mono',ui-monospace,monospace;--font-body:'IBM Plex Sans',system-ui,sans-serif;--font-mono:'IBM Plex Mono',ui-monospace,monospace;
   }
   :root[data-theme="light"]{
@@ -161,7 +161,13 @@
   .cv-btn.primary:hover{color:var(--bg);opacity:.9}
   .cv-pages{display:flex;flex-direction:column;gap:18px;margin-bottom:48px}
   .cv-page{position:relative}
-  .cv-page a{position:absolute;display:block}
+  .cv-page a{position:absolute;display:block;z-index:3}
+  /* pdf.js text layer (from pdf.js's viewer CSS, reduced): transparent text over the page, so it can be selected */
+  .textLayer{position:absolute;inset:0;overflow:hidden;line-height:1;text-align:initial;-webkit-text-size-adjust:none;text-size-adjust:none;transform-origin:0 0;z-index:2}
+  .textLayer span,.textLayer br{color:transparent;position:absolute;white-space:pre;cursor:text;transform-origin:0% 0%}
+  .textLayer ::selection{background:rgba(31,58,95,.28)}
+  /* the CV as plain text, for readers that cannot see the page images (screen readers, crawlers); not shown */
+  .cv-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
   .cv-anchor{position:absolute;left:0;width:1px;height:1px;scroll-margin-top:24px}
   .cv-page a:hover{background:rgba(31,58,95,.08);outline:1px solid rgba(31,58,95,.35)}
   .cv-pages canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);box-shadow:0 2px 14px rgba(0,0,0,.12)}
@@ -205,7 +211,55 @@
       <a class="cv-btn" href="cv.pdf" target="_blank" rel="noopener">Open in new tab</a>
     </div>
   </div>
-  <div class="cv-pages" id="cvPages" aria-label="CV of Peilin (Larry) Zhong"><div class="cv-ph" aria-hidden="true"></div></div>
+  <div class="cv-pages" id="cvPages" aria-hidden="true"><div class="cv-ph"></div></div>
+  <section class="cv-text" aria-label="CV text">
+<!--CVTEXT-->
+<p>Peilin (Larry) Zhong</p>
+<p>27zhongp@shadysideacademy.org | larryzpl123.github.io</p>
+<h2>Education</h2>
+<p>Shady Side Academy, Pittsburgh, PA · 2024–Present</p>
+<p>Relevant coursework: Advanced Biology, Linear Algebra, Psychology, US History, Robotics, Organic Chemistry</p>
+<p>Keystone Academy (IB MYP), Beijing · 2023–2024</p>
+<p>Canadian International School of Beijing · 2017–2023</p>
+<p>Summers: Northwestern CTD (2025), HKU Summer Institute (2024)</p>
+<h2>Research and Writing</h2>
+<p>Full texts and code at larryzpl123.github.io/#writing</p>
+<p>Screens Reject, Only Mechanism Confirms: Recovering Emergent Gamma in a Reduced Hippocampal CA1 Microcircuit</p>
+<p>(Preprint 2026)</p>
+<ul><li>Built a conductance-based spiking microcircuit in Brian2 (Python); showed the standard spectral criterion is blind to genuine gamma on a theta-driven network and engineered a comb-notch statistic (5% false-positive rate, 100% power on ground truth) to recover it.</li><li>Pre-registered PING test (slope +0.760, p = 0.0005); reproduced on two machines. DOI: 10.5281/zenodo.21272958</li></ul>
+<p>Diagnosing Motor-Imagery BCI Failure: A Three-Step Diagnostic Framework</p>
+<p>(Preprint 2026)</p>
+<ul><li>Analyzed EEG from three public cohorts (BCI IV 2a, BNCI2015-001, Lee2019; 75 subjects) in Python; proposed a three-step diagnostic on classDis (Lotte &amp; Jeunet, 2018; r = .66) to separate recoverable method failure from transfer failure. DOI: 10.5281/zenodo.21538627</li></ul>
+<p>Smooth Surrogate Models Approve Impossible Firing Patterns: A Hidden Flaw in Writing Brain Codes</p>
+<p>(Preprint 2026)</p>
+<ul><li>Showed that a smooth surrogate of a neuron&#x27;s rate-current curve certifies firing rates the real cell cannot produce, and added a feasibility screen that catches it. DOI: 10.5281/zenodo.21645655</li></ul>
+<p>McCarthyism&#x27;s Effects on Academic Freedom and Higher Education · 2026</p>
+<ul><li>US History research paper (HI300, Mr. Weiss), 4,506 words with 31 sources, on how the Second Red Scare reshaped academia through loyalty oaths, congressional investigations, and administrative complicity; grounded in Ellen Schrecker&#x27;s historiography and the Lazarsfeld–Thielens survey of 2,451 faculty.</li></ul>
+<h2>Technical Projects</h2>
+<p>SSA CS Platform (https://ssacs.pythonanywhere.com/problem-solving/) · 2026–Present</p>
+<ul><li>Built a platform where students taking CS courses run and simulate code (Karel the Robot, graphics problems) on multiple test worlds; the CS chair put it on the department agenda for review.</li></ul>
+<p>Smart Schedule (https://smartschedule.pythonanywhere.com/) · 2024–Present</p>
+<ul><li>App for checking classes, events, and homework, with online and local modes; built for Shady Side&#x27;s cycle-day schedule. Front-end and back-end built by me.</li></ul>
+<p>E-Dining, Dining-Hall Ordering Platform (https://ssaedining.pythonanywhere.com/) · 2025–Present</p>
+<ul><li>Full-stack web app (Python/Flask, SQLite, Jinja2) for meal pre-ordering, completed, awaiting implementation; auth, admin dashboard, vision-LLM for calorie estimates.</li></ul>
+<p>Foosball Elo Rating &amp; Ranking System · 2025</p>
+<ul><li>Elo engine (Python backend with a live web scoreboard) with separate offense/defense ratings, a custom Fibonacci rating-protection schedule, and an 11-tier rank ladder; iterated across 19 versions.</li></ul>
+<p>Also: Civilization VI mods (self-taught Lua/SQL/XML, Steam Workshop) · The Cruelest Years WWII strategy board game</p>
+<h2>Leadership and Activities</h2>
+<p>Founder &amp; Co-President, Computing Club · President, Neuroscience Club · President, Foosball Club · Leader, Go Club</p>
+<p>CS Department Associate (2026–Present): peer tutor Wed 8–9:30, monthly department meetings</p>
+<p>Admissions Ambassador (2025–Present) · Participant, Stanford Neuroscience Journal Club, remote (2025–Present)</p>
+<p>International Youth Neuroscience Association · Ambassador, John Locke Prediction Programme</p>
+<h2>Honors and Awards</h2>
+<p>John Locke Global Essay Competition, History Shortlist (2025); History &amp; Psychology Commendation (2026)</p>
+<p>Brain Bee Regional Runner-Up (2025) · Math League National Qualifier (2024–26) · Shady Hacks Compute Award, Victor (2025)</p>
+<p>Stanford Math Tournament Calculus 5th Place (2025) · Berkeley Math Tournament Distinguished HM (2024)</p>
+<p>Caribou Senior Coding Contest 1st Place (2024) · AP Scholar with Distinction (2026) · National Recognition Program (2026)</p>
+<h2>Skills</h2>
+<p>Programming: Python, C++, Java, C#, SQL, Lua · Scientific &amp; ML: Brian2, Jaxley, MNE, pyriemann, scikit-learn, NumPy, pandas.</p>
+<p>Web &amp; tools: Flask, SQLite, Node.js, Git, LaTeX, Arduino, ESP32, EEG hardware. Languages: Chinese, English, French.</p>
+<!--/CVTEXT-->
+  </section>
   <noscript><div class="cv-frame"><iframe src="cv.pdf" title="CV of Peilin (Larry) Zhong (PDF)"></iframe></div></noscript>
 </div>
 <script>
@@ -247,6 +301,13 @@
           var c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
           c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'CV page ' + (i + 1));
           wrap.appendChild(c); frag.appendChild(wrap);
+          // selectable text: pdf.js lays the page's text, invisible, exactly over the drawn page
+          var css = pg.getViewport({ scale: w / v.width });
+          var tl = document.createElement('div'); tl.className = 'textLayer';
+          tl.style.setProperty('--scale-factor', css.scale); wrap.appendChild(tl);
+          var tlp = pg.getTextContent().then(function (tc) {
+            return pdfjsLib.renderTextLayer({ textContentSource: tc, container: tl, viewport: css, textDivs: [] }).promise;
+          }).catch(function () {});
           // keep the PDF's links clickable: one transparent link over each link area, placed in % of the page
           pg.getAnnotations().then(function (anns) {
             anns.forEach(function (a) {
@@ -272,7 +333,7 @@
               heads.push({ id: id, label: s.split(' ')[0].charAt(0) + s.split(' ')[0].slice(1).toLowerCase(), page: i, top: top });
             });
           });
-          return Promise.all([pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise, hp]);
+          return Promise.all([pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise, hp, tlp]);
         })).then(function () {
           box.innerHTML = ''; box.appendChild(frag);
           var rail = document.querySelector('.rail'), R = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];

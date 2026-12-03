@@ -63,8 +63,11 @@
   function n(x, word) { return x > 0 ? x.toLocaleString() + ' ' + word + (x === 1 || /s$/.test(word) ? '' : 's') : ''; }
   function slug(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48); }
   // a stats row = fixed columns; an empty string keeps its column (so numbers line up across cards) but shows nothing
-  function cells(list) { return list.map(function (x) { return '<span class="st">' + esc(x || '') + '</span>'; }).join(''); }
-  function repoCells(r) { return [r.stars > 0 ? r.stars + ' \u2605' : '', n(r.forks, 'fork'), r.pushed ? 'Updated ' + fmtDateFixed(r.pushed) : '', r.lang]; }
+  // FORK stands for the fork icon inside a cell's text: two characters wide when columns are measured
+  var FORK = '\uE000\uE001';
+  var FORK_SVG = '<svg class="fork" viewBox="0 0 16 16" role="img" aria-label="forks"><circle cx="4" cy="3" r="1.6"/><circle cx="12" cy="3" r="1.6"/><circle cx="8" cy="13" r="1.6"/><path d="M4 4.6v1.4c0 1.4 1 2.2 2.2 2.2h3.6C11 8.2 12 7.4 12 6V4.6M8 8.2v3.2"/></svg>';
+  function cells(list) { return list.map(function (x) { return '<span class="st">' + esc(x || '').split(FORK).join(FORK_SVG) + '</span>'; }).join(''); }
+  function repoCells(r) { return [[r.stars > 0 ? r.stars + ' \u2605' : '', r.forks > 0 ? r.forks + ' ' + FORK : ''].filter(Boolean).join('  '), r.pushed ? 'Updated ' + fmtDateFixed(r.pushed) : '', r.lang]; }
   // line columns up across every row in a group: each column gets the width of its longest entry (monospace font),
   // and a column that is empty in every row is dropped
   function widths(table) {         // table = array of rows of strings
@@ -75,7 +78,7 @@
     rows = rows.filter(function (r) { return r.children.length; });
     if (!rows.length) return;
     var ncol = rows[0].children.length;
-    var table = rows.map(function (r) { return [].map.call(r.children, function (c) { return c.textContent; }); });
+    var table = rows.map(function (r) { return r.__cells ? r.__cells.slice() : [].map.call(r.children, function (c) { return c.textContent; }); });
     if (w) w = w.slice();
     else {
       w = widths(table);
@@ -167,8 +170,10 @@
         var repoName = gh ? gh[2] : REPO_FOR_TITLE[Object.keys(REPO_FOR_TITLE).filter(function (k) { return title.toLowerCase().indexOf(k) >= 0; })[0]];
         if (!zen && !repoName) return;                       // nothing to show for this card
 
-        var meta = document.createElement('div'); meta.className = 'project-meta ' + (zen ? 'm-paper' : 'm-repo');
-        var h3 = c.querySelector('h3'); h3.parentNode.insertBefore(meta, h3.nextSibling);
+        // use the empty slot the page was rendered with (it already holds the row's height); make one if missing
+        var meta = c.querySelector('.project-meta');
+        if (!meta) { meta = document.createElement('div'); var h3 = c.querySelector('h3'); h3.parentNode.insertBefore(meta, h3.nextSibling); }
+        meta.className = 'project-meta ' + (zen ? 'm-paper' : 'm-repo');
 
         if (zen) {
           var id = zen[1], doi = '10.5281/zenodo.' + id;
@@ -179,8 +184,9 @@
             // Expand: what does not fit on the row
             var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'details-btn'; btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Expand';
             var det = document.createElement('div'); det.className = 'project-details'; det.hidden = true;
-            var line = document.createElement('div'); line.className = 'meta-line';
-            meta.parentNode.insertBefore(line, meta); line.appendChild(meta); line.appendChild(btn);
+            var line = meta.parentNode.classList.contains('meta-line') ? meta.parentNode : null;
+            if (!line) { line = document.createElement('div'); line.className = 'meta-line'; meta.parentNode.insertBefore(line, meta); line.appendChild(meta); }
+            line.appendChild(btn);
             c.appendChild(det);
             btn.addEventListener('click', function () {
               det.hidden = !det.hidden; btn.setAttribute('aria-expanded', String(!det.hidden)); btn.textContent = det.hidden ? 'Expand' : 'Collapse';
@@ -197,7 +203,7 @@
           };
           var zc = cacheGet('stats-zen-v1-' + id), oc = cacheGet('stats-oa-v1-' + doi);
           if (zc && oc) renderZ(zc, oc.cited);
-          else jobs.push(Promise.all([zenodo(id), openalex(doi)]).then(function (r) { renderZ(r[0], r[1].cited); }).catch(function () { meta.remove(); }));
+          else jobs.push(Promise.all([zenodo(id), openalex(doi)]).then(function (r) { renderZ(r[0], r[1].cited); }).catch(function () { (meta.closest('.meta-line') || meta).remove(); }));
         } else {
           var renderR = function (all) {
             var r = all.filter(function (x) { return x.name.toLowerCase() === repoName.toLowerCase(); })[0];
@@ -265,6 +271,7 @@
           (r.desc ? '<p>' + esc(r.desc) + '</p>' : '') + '<div class="project-meta">' + cells(repoCells(r)) + '</div></article>';
       }).join('') : '<p class="empty">No repositories match.</p>';
       align([].slice.call(root.querySelectorAll('.project-meta')), W);
+      root.classList.add('live');
       var pg = $('pager');
       if (last <= 1) { pg.innerHTML = ''; } else {
         var b = function (label, p, dis, cur) { return '<button type="button" data-p="' + p + '"' + (dis ? ' disabled' : '') + (cur ? ' aria-current="page"' : '') + '>' + label + '</button>'; };
