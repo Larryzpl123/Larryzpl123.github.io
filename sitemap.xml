@@ -4,9 +4,8 @@
   <url><loc>https://larryzpl123.github.io/lab.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://larryzpl123.github.io/projects.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://larryzpl123.github.io/cv.html</loc><priority>0.6</priority></url>
-  <url><loc>https://larryzpl123.github.io/cv.pdf</loc><priority>0.6</priority></url>
-  <url><loc>https://larryzpl123.github.io/works/us-history-research-paper.pdf</loc><priority>0.6</priority></url>
-  <url><loc>https://larryzpl123.github.io/works/history-2025.pdf</loc><priority>0.6</priority></url>
-  <url><loc>https://larryzpl123.github.io/works/history-2026.pdf</loc><priority>0.6</priority></url>
-  <url><loc>https://larryzpl123.github.io/works/psych-2026.pdf</loc><priority>0.6</priority></url>
+  <url><loc>https://larryzpl123.github.io/works/us-history-research-paper.html</loc><priority>0.6</priority></url>
+  <url><loc>https://larryzpl123.github.io/works/history-2025.html</loc><priority>0.6</priority></url>
+  <url><loc>https://larryzpl123.github.io/works/history-2026.html</loc><priority>0.6</priority></url>
+  <url><loc>https://larryzpl123.github.io/works/psych-2026.html</loc><priority>0.6</priority></url>
 </urlset>
