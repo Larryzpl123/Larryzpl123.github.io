@@ -16,3 +16,18 @@
 @media (min-width:1240px) and (max-width:1319px){ .rail a b{display:none} }
 @media (min-width:1240px) and (max-width:1319px){ .rail.needs-labels{display:none} }
 .rail a{cursor:pointer}
+/* narrow screens: the rail is hidden; a small button bottom-right opens the same links as a panel */
+.rail-btn{display:none}
+@media (max-width:1239px){
+  .rail-btn{display:inline-flex;align-items:center;gap:8px;position:fixed;right:16px;bottom:16px;z-index:21;font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:var(--ink-soft);background:var(--bg-elev);border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+  .rail-btn[hidden]{display:none}
+  .rail-btn:hover,.rail-btn[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
+  .rail.open{display:flex;flex-direction:column;align-items:stretch;gap:2px;position:fixed;right:16px;bottom:62px;z-index:21;max-height:70vh;overflow:auto;min-width:200px;padding:10px 6px;border:1px solid var(--line);border-radius:10px;background:var(--bg-elev);box-shadow:0 8px 28px rgba(0,0,0,.18);font-family:var(--font-mono);font-size:13px}
+  .rail.open .rail-track{display:none}
+  .rail.open a{display:flex;justify-content:space-between;gap:18px;padding:9px 12px;border-radius:6px;color:var(--ink-soft);text-decoration:none}
+  .rail.open a b{font-weight:inherit}
+  .rail.open a i{display:none}
+  .rail.open a span{color:var(--muted)}
+  .rail.open a[aria-current]{color:var(--accent)}
+  .rail.open a:hover{background:var(--bg)}
+}

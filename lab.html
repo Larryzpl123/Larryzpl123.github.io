@@ -6,12 +6,23 @@
 <title>Lab · Peilin (Larry) Zhong</title>
 <meta name="description" content="Interactive demos of Peilin (Larry) Zhong's computational neuroscience research, simulated live in the browser." />
 <link rel="canonical" href="https://larryzpl123.github.io/lab.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Peilin (Larry) Zhong" />
+<meta property="og:title" content="Lab · Peilin (Larry) Zhong" />
+<meta property="og:description" content="Interactive demos of Peilin (Larry) Zhong's computational neuroscience research, simulated live in the browser." />
+<meta property="og:url" content="https://larryzpl123.github.io/lab.html" />
+<meta property="og:image" content="https://larryzpl123.github.io/portrait.jpg" />
+<meta property="og:image:alt" content="Portrait of Peilin (Larry) Zhong" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Lab · Peilin (Larry) Zhong" />
+<meta name="twitter:description" content="Interactive demos of Peilin (Larry) Zhong's computational neuroscience research, simulated live in the browser." />
+<meta name="twitter:image" content="https://larryzpl123.github.io/portrait.jpg" />
 <link rel="icon" href="favicon.ico" sizes="32x32" />
   <link id="favicon" rel="icon" type="image/svg+xml" href="favicon-dark.svg" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <script>
   (function () {
-    var mode = 'light';
+    var mode = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';   // first visit: follow the system
     try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark' || t === 'auto') mode = t; } catch (e) {}
     var h = new Date().getHours();
     var eff = mode === 'auto' ? ((h >= 9 && h < 21) ? 'light' : 'dark') : mode;
@@ -930,6 +941,55 @@ document.querySelectorAll('details.caveats').forEach(function (d) {
   });
 })();
 
+</script>
+<script>
+// ===================== the address bar remembers each demo's settings =====================
+// e.g. lab.html#surrogate?type=I&rho=117&screen=1 opens demo 1 with exactly those settings.
+// Only a visitor's own changes are written; the Demo buttons' automatic moves are not.
+(function () {
+  const $ = id => document.getElementById(id);
+  const setRange = (el, v) => { if (v == null || isNaN(+v)) return; el.value = v; el.dispatchEvent(new Event('input')); };
+  const setCheck = (el, v) => { if (v == null) return; const on = v === '1'; if (el.checked !== on) { el.checked = on; el.dispatchEvent(new Event('change')); } };
+  const pressed = sel => (document.querySelector(sel + ' button[aria-pressed="true"]') || {}).dataset || {};
+  const DEMOS = {
+    surrogate: {
+      read: () => ({ type: pressed('#surrogate .seg').type, rho: $('rho').value, screen: $('screen').checked ? 1 : 0 }),
+      apply: q => { const b = document.querySelector('#surrogate .seg button[data-type="' + q.get('type') + '"]'); if (b) b.click();
+                    setRange($('rho'), q.get('rho')); setCheck($('screen'), q.get('screen')); }
+    },
+    bci: {
+      read: () => ({ gate: $('gate').checked ? 1 : 0, within: $('gWithin').value, cross: $('gCross').value }),
+      apply: q => { setCheck($('gate'), q.get('gate')); setRange($('gWithin'), q.get('within')); setRange($('gCross'), q.get('cross')); }
+    },
+    comb: {
+      read: () => ({ gamma: $('cOn').checked ? 1 : 0, hz: $('cHz').value, jitter: $('cJit').value, stat: pressed('#cStat').n }),
+      apply: q => { setCheck($('cOn'), q.get('gamma')); setRange($('cHz'), q.get('hz')); setRange($('cJit'), q.get('jitter'));
+                    const b = document.querySelector('#cStat button[data-n="' + q.get('stat') + '"]'); if (b) b.click(); }
+    }
+  };
+  // open a shared link
+  function fromHash() {
+    const m = location.hash.match(/^#(\w+)\?(.*)$/);
+    if (!m || !DEMOS[m[1]]) return;
+    DEMOS[m[1]].apply(new URLSearchParams(m[2]));
+    const sec = $(m[1]); if (sec) setTimeout(() => sec.scrollIntoView({ block: 'start' }), 50);
+  }
+  fromHash();
+  addEventListener('hashchange', fromHash);     // a link pasted while the page is already open
+  // write the visitor's own changes
+  Object.keys(DEMOS).forEach(key => {
+    const sec = $(key); if (!sec) return;
+    const write = e => {
+      if (!e.isTrusted || e.target.closest('details') || e.target.closest('.demo-btn')) return;
+      setTimeout(() => {
+        const q = new URLSearchParams(); const v = DEMOS[key].read();
+        Object.keys(v).forEach(k => { if (v[k] != null && v[k] !== '') q.set(k, v[k]); });
+        if (history.replaceState) history.replaceState(null, '', '#' + key + '?' + q.toString());
+      }, 0);
+    };
+    ['input', 'change', 'click'].forEach(ev => sec.addEventListener(ev, write, true));
+  });
+})();
 </script>
 <script src="rail.js"></script>
 </body>

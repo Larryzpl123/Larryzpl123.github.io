@@ -6,12 +6,23 @@
 <title>CV · Peilin (Larry) Zhong</title>
 <meta name="description" content="CV of Peilin (Larry) Zhong." />
 <link rel="canonical" href="https://larryzpl123.github.io/cv.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Peilin (Larry) Zhong" />
+<meta property="og:title" content="CV · Peilin (Larry) Zhong" />
+<meta property="og:description" content="CV of Peilin (Larry) Zhong." />
+<meta property="og:url" content="https://larryzpl123.github.io/cv.html" />
+<meta property="og:image" content="https://larryzpl123.github.io/portrait.jpg" />
+<meta property="og:image:alt" content="Portrait of Peilin (Larry) Zhong" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="CV · Peilin (Larry) Zhong" />
+<meta name="twitter:description" content="CV of Peilin (Larry) Zhong." />
+<meta name="twitter:image" content="https://larryzpl123.github.io/portrait.jpg" />
 <link rel="icon" href="favicon.ico" sizes="32x32" />
   <link id="favicon" rel="icon" type="image/svg+xml" href="favicon-dark.svg" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <script>
   (function () {
-    var mode = 'light';
+    var mode = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';   // first visit: follow the system
     try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark' || t === 'auto') mode = t; } catch (e) {}
     var h = new Date().getHours();
     var eff = mode === 'auto' ? ((h >= 9 && h < 21) ? 'light' : 'dark') : mode;

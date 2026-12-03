@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <script>
   (function () {
-    var mode = 'light';
+    var mode = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';   // first visit: follow the system
     try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark' || t === 'auto') mode = t; } catch (e) {}
     var h = new Date().getHours();
     var eff = mode === 'auto' ? ((h >= 9 && h < 21) ? 'light' : 'dark') : mode;

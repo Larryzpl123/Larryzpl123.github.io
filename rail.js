@@ -27,8 +27,23 @@
     clicked = [].indexOf.call(document.querySelectorAll('.rail a[href^="#"]'), a);
   });
   ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { addEventListener(ev, function () { clicked = -1; }, { passive: true }); });
-  window.Rail = { spy: spy, fill: fill };
+  // narrow screens: one button opens the rail as a panel; picking a link (or tapping elsewhere) closes it
+  var btn = null;
+  function setupButton() {
+    var r = rail(); if (!r || btn) return;
+    btn = document.createElement('button'); btn.type = 'button'; btn.className = 'rail-btn';
+    btn.setAttribute('aria-expanded', 'false'); btn.innerHTML = '&#9776; ' + (r.getAttribute('aria-label') || 'Sections');
+    document.body.appendChild(btn);
+    function close() { r.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); var on = !r.classList.contains('open'); r.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); });
+    r.addEventListener('click', function (e) { if (e.target.closest('a')) setTimeout(close, 0); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.rail') && e.target !== btn) close(); });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  }
+  function showButton() { var r = rail(); if (btn && r) btn.hidden = !r.querySelector('a'); }
+  window.Rail = { spy: function () { spy(); showButton(); }, fill: fill };
   addEventListener('scroll', spy, { passive: true });
   addEventListener('resize', spy);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', spy); else spy();
+  function start() { setupButton(); showButton(); spy(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

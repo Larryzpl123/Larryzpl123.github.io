@@ -55,11 +55,16 @@
   // ---------------------------------------------------------------- helpers
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function fmtDate(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }); }
+  function fmtDateFixed(iso) {
+    var d = new Date(iso); if (isNaN(d)) return '';
+    var m = d.toLocaleDateString('en-US', { month: 'short' }), day = d.getDate();
+    return m + ' ' + (day < 10 ? '\u2007' : '') + day + ', ' + d.getFullYear();
+  }
   function n(x, word) { return x > 0 ? x.toLocaleString() + ' ' + word + (x === 1 || /s$/.test(word) ? '' : 's') : ''; }
   function slug(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48); }
   // a stats row = fixed columns; an empty string keeps its column (so numbers line up across cards) but shows nothing
   function cells(list) { return list.map(function (x) { return '<span class="st">' + esc(x || '') + '</span>'; }).join(''); }
-  function repoCells(r) { return [r.stars > 0 ? r.stars + ' \u2605' : '', n(r.forks, 'fork'), r.lang, r.pushed ? 'Updated ' + fmtDate(r.pushed) : '']; }
+  function repoCells(r) { return [r.stars > 0 ? r.stars + ' \u2605' : '', n(r.forks, 'fork'), r.pushed ? 'Updated ' + fmtDateFixed(r.pushed) : '', r.lang]; }
   // line columns up across every row in a group: each column gets the width of its longest entry (monospace font),
   // and a column that is empty in every row is dropped
   function widths(table) {         // table = array of rows of strings
@@ -72,7 +77,7 @@
     w = w || widths(rows.map(function (r) { return [].map.call(r.children, function (c) { return c.textContent; }); }));
     var keep = w.filter(Boolean);
     // every column but the last also holds the separator: text, then the dot centred in the space left over
-    var cols = keep.map(function (x, k) { return (k < keep.length - 1 ? x + 3 : x) + 'ch'; }).join(' ');
+    var cols = keep.map(function (x, k) { return (k < keep.length - 1 ? x + 3 : x) + 'ch'; }).join(' ');   // + 3ch: the dot's own slot
     rows.forEach(function (r) {
       for (var j = ncol - 1; j >= 0; j--) if (!w[j]) r.removeChild(r.children[j]);
       r.style.gridTemplateColumns = cols;
@@ -159,8 +164,8 @@
           var id = zen[1], doi = '10.5281/zenodo.' + id;
           jobs.push(Promise.all([zenodo(id), openalex(doi)]).then(function (r) {
             var z = r[0], cited = r[1].cited;
-            meta.innerHTML = cells([n(cited, 'citation'), n(z.views, 'view'), n(z.downloads, 'download'), z.version ? 'v' + z.version : '', z.date ? fmtDate(z.date) : '']);
-            var st = meta.children; if (st[4]) st[4].title = 'Latest version published';
+            meta.innerHTML = cells([n(cited, 'citation'), n(z.views, 'view'), n(z.downloads, 'download'), z.date ? fmtDateFixed(z.date) : '', z.version ? 'v' + z.version : '']);
+            var st = meta.children; if (st[3]) st[3].title = 'Latest version published';
             // Expand: what does not fit on the row
             var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'details-btn'; btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Expand';
             var det = document.createElement('div'); det.className = 'project-details'; det.hidden = true;
@@ -274,6 +279,7 @@
         rail.insertAdjacentHTML('beforeend', [''].concat(langs).map(function (l) {
           return '<a data-lang="' + esc(l) + '"><b>' + esc(l || 'All') + '</b><span>' + count(l) + '</span><i></i></a>';
         }).join(''));
+        if (window.Rail) Rail.spy();
         rail.addEventListener('click', function (e) {
           var a = e.target.closest('a[data-lang]'); if (!a) return;
           state.lang = a.dataset.lang; $('lang').value = state.lang; state.page = 1; draw();
@@ -286,7 +292,17 @@
   }
 
   // ---------------------------------------------------------------- start
-  function start() { enhanceHome(); projectsPage(); }
+  // ---------------------------------------------------------------- contact: copy the e-mail address in one click
+  function enhanceContact() {
+    document.querySelectorAll('[data-content="contacts"] a[href^="mailto:"]').forEach(function (a) {
+      if (a.parentNode.querySelector('.copy-btn')) return;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'copy-btn'; b.textContent = 'Copy';
+      b.setAttribute('aria-label', 'Copy e-mail address');
+      b.addEventListener('click', function () { copy(a.getAttribute('href').replace(/^mailto:/, ''), b); });
+      a.parentNode.appendChild(b);
+    });
+  }
+  function start() { enhanceHome(); enhanceContact(); projectsPage(); }
   if (window.__contentReady || !document.querySelector('[data-content="works"]')) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   } else document.addEventListener('content-ready', start, { once: true });

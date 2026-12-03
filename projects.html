@@ -6,12 +6,23 @@
 <title>Projects · Peilin (Larry) Zhong</title>
 <meta name="description" content="All public software repositories of Peilin (Larry) Zhong, with live GitHub data." />
 <link rel="canonical" href="https://larryzpl123.github.io/projects.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Peilin (Larry) Zhong" />
+<meta property="og:title" content="Projects · Peilin (Larry) Zhong" />
+<meta property="og:description" content="All public software repositories of Peilin (Larry) Zhong, with live GitHub data." />
+<meta property="og:url" content="https://larryzpl123.github.io/projects.html" />
+<meta property="og:image" content="https://larryzpl123.github.io/portrait.jpg" />
+<meta property="og:image:alt" content="Portrait of Peilin (Larry) Zhong" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Projects · Peilin (Larry) Zhong" />
+<meta name="twitter:description" content="All public software repositories of Peilin (Larry) Zhong, with live GitHub data." />
+<meta name="twitter:image" content="https://larryzpl123.github.io/portrait.jpg" />
 <link rel="icon" href="favicon.ico" sizes="32x32" />
   <link id="favicon" rel="icon" type="image/svg+xml" href="favicon-dark.svg" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <script>
   (function () {
-    var mode = 'light';
+    var mode = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';   // first visit: follow the system
     try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark' || t === 'auto') mode = t; } catch (e) {}
     var h = new Date().getHours();
     var eff = mode === 'auto' ? ((h >= 9 && h < 21) ? 'light' : 'dark') : mode;
@@ -130,10 +141,11 @@
   .repo h3 a{color:var(--ink);text-decoration:none} .repo h3 a:hover{color:var(--accent)}
   .repo p{font-size:15px;color:var(--ink-soft);margin-bottom:6px}
   .project-meta{display:grid;grid-auto-flow:column;justify-content:start;font-family:var(--font-mono);font-size:11.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-  .project-meta .st{display:flex;align-items:baseline}
-  .project-meta .st::after{content:'\00B7';flex:1;text-align:center;min-width:3ch}
+  .project-meta .st{position:relative;padding-right:3ch}
+  .project-meta .st::after{content:'\00B7';position:absolute;right:0;top:0;width:3ch;text-align:center}
   .project-meta .st:last-child::after,.project-meta .st.nodot::after{content:none}
-  @media (max-width:768px){ .project-meta{display:flex;flex-wrap:wrap;gap:2px 0;white-space:normal} .project-meta .st:empty{display:none} .project-meta .st::after{flex:none;min-width:0;padding:0 .9ch} }
+  .project-meta .st:last-child{padding-right:0}
+  @media (max-width:768px){ .project-meta{display:flex;flex-wrap:wrap;gap:2px 0;white-space:normal} .project-meta .st:empty{display:none} .project-meta .st{padding-right:0} .project-meta .st::after{position:static;display:inline-block;width:auto;padding:0 .9ch} }
   .empty{font-family:var(--font-mono);font-size:13px;color:var(--muted);padding:24px 0}
   .empty a{color:var(--accent)}
   #pager{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:13px}
