@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Lab · Peilin (Larry) Zhong</title>
+<title>Explorables · Peilin (Larry) Zhong</title>
 <meta name="description" content="Interactive demos of Peilin (Larry) Zhong's computational neuroscience research, simulated live in the browser." />
 <link rel="canonical" href="https://larryzpl123.github.io/lab.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Peilin (Larry) Zhong" />
-<meta property="og:title" content="Lab · Peilin (Larry) Zhong" />
+<meta property="og:title" content="Explorables · Peilin (Larry) Zhong" />
 <meta property="og:description" content="Interactive demos of Peilin (Larry) Zhong's computational neuroscience research, simulated live in the browser." />
 <meta property="og:url" content="https://larryzpl123.github.io/lab.html" />
 <meta property="og:image" content="https://larryzpl123.github.io/portrait.jpg" />
 <meta property="og:image:alt" content="Portrait of Peilin (Larry) Zhong" />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="Lab · Peilin (Larry) Zhong" />
+<meta name="twitter:title" content="Explorables · Peilin (Larry) Zhong" />
 <meta name="twitter:description" content="Interactive demos of Peilin (Larry) Zhong's computational neuroscience research, simulated live in the browser." />
 <meta name="twitter:image" content="https://larryzpl123.github.io/portrait.jpg" />
 <link rel="icon" href="favicon.ico" sizes="32x32" />
@@ -137,7 +137,8 @@
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
   @media (min-width:1240px){ .wrap{margin-left:max(0px,calc((100vw - 1100px) / 2 - 100px));margin-right:auto} }
   @media (max-width:768px){ .wrap{padding:0 24px 80px} nav{padding:22px 0} .nav-links{gap:18px;font-size:11px} }
-  @media (max-width:480px){ .brand{white-space:nowrap} .nav-right{gap:12px} .nav-links{gap:14px} }
+  @media (max-width:480px){ .brand{white-space:nowrap} .nav-right{gap:10px} .nav-links{gap:10px;font-size:10.5px;letter-spacing:0} .theme-toggle{width:32px;height:32px} } @media (max-width:380px){ .brand{font-size:11px;letter-spacing:0} .brand::before{margin-right:6px} .nav-right{gap:8px} .nav-links{gap:8px;font-size:10px} }
+  .lede{font-family:var(--font-mono);font-size:12.5px;color:var(--muted);margin:-6px 0 22px}
 </style>
 </head>
 <body>
@@ -152,7 +153,7 @@
   <nav>
     <a class="brand" href="./">L.Z. &mdash; '27</a>
     <div class="nav-right">
-      <div class="nav-links"><a href="./">Home</a><a href="lab.html" aria-current="page">Lab</a><a href="projects.html">Projects</a><a href="cv.html">CV</a></div>
+      <div class="nav-links"><a href="./">Home</a><a href="lab.html" aria-current="page">Explorables</a><a href="projects.html">Projects</a><a href="cv.html">CV</a></div>
       <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -160,7 +161,8 @@
     </div>
   </nav>
 
-  <h1>Lab</h1>
+  <h1>Explorables</h1>
+  <p class="lede">Interactive demos of my computational neuroscience research, simulated live in your browser.</p>
   <ol class="toc">
     <li><a href="#surrogate">Write side: ask a neuron for a firing rate</a></li>
     <li><a href="#bci">Read side: 75 subjects, three cohorts</a></li>
