@@ -1,0 +1,247 @@
+/* stats.js: live numbers for the home page cards and the Projects page.
+   Every number is fetched in the visitor's browser from a public API and cached for 6 hours:
+     GitHub    api.github.com    language, last push, stars, forks
+     Zenodo    zenodo.org/api    version, date, unique views, unique downloads (all versions)
+     OpenAlex  api.openalex.org  cited-by count
+   A number that is 0 or missing is not shown. If an API fails, the card simply shows less. */
+(function () {
+  'use strict';
+  var USER = 'Larryzpl123';
+  var TTL = 6 * 3600 * 1000;
+
+  // ---------------------------------------------------------------- data
+  function cacheGet(k) { try { var v = JSON.parse(localStorage.getItem(k)); if (v && Date.now() - v.t < TTL) return v.d; } catch (e) {} return null; }
+  function cacheSet(k, d) { try { localStorage.setItem(k, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {} }
+  var inflight = {};
+  function cached(k, fn) {
+    var c = cacheGet(k); if (c) return Promise.resolve(c);
+    if (!inflight[k]) inflight[k] = fn().then(function (d) { cacheSet(k, d); return d; }).finally(function () { delete inflight[k]; });
+    return inflight[k];
+  }
+  function getJSON(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+
+  function ghRepos() {
+    return cached('stats-gh-v1', function () {
+      var out = [];
+      function page(p) {
+        return getJSON('https://api.github.com/users/' + USER + '/repos?per_page=100&type=owner&page=' + p).then(function (a) {
+          a.forEach(function (x) {
+            out.push({ name: x.name, url: x.html_url, desc: x.description || '', lang: x.language || '', pushed: x.pushed_at,
+                       stars: x.stargazers_count || 0, forks: x.forks_count || 0, fork: !!x.fork });
+          });
+          return a.length === 100 && p < 10 ? page(p + 1) : out;
+        });
+      }
+      return page(1);
+    });
+  }
+  function zenodo(id) {
+    return cached('stats-zen-v1-' + id, function () {
+      return getJSON('https://zenodo.org/api/records/' + id).then(function (j) {
+        var s = j.stats || {};
+        return { title: j.metadata.title, creators: (j.metadata.creators || []).map(function (c) { return c.name; }),
+                 date: j.metadata.publication_date, version: j.metadata.version || '', conceptdoi: j.conceptdoi || j.doi,
+                 views: s.unique_views || 0, downloads: s.unique_downloads || 0, html: (j.links && j.links.self_html) || '' };
+      });
+    });
+  }
+  function openalex(doi) {
+    return cached('stats-oa-v1-' + doi, function () {
+      return getJSON('https://api.openalex.org/works/doi:' + doi).then(function (j) { return { cited: j.cited_by_count || 0 }; },
+                                                                       function () { return { cited: 0 }; });
+    });
+  }
+
+  // ---------------------------------------------------------------- helpers
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function fmtDate(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }); }
+  function n(x, word) { return x > 0 ? x.toLocaleString() + ' ' + word + (x === 1 || /s$/.test(word) ? '' : 's') : ''; }
+  function slug(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48); }
+  function repoMeta(r) {
+    return [r.lang, r.pushed ? 'updated ' + fmtDate(r.pushed) : '', r.stars > 0 ? '★ ' + r.stars : '', n(r.forks, 'fork')]
+      .filter(Boolean).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('');
+  }
+  function citations(z) {
+    var a = z.creators.map(function (c) { var p = c.split(','); var last = p[0].trim(), first = (p[1] || '').trim();
+      return { last: last, first: first, init: first.split(/\s+/).filter(Boolean).map(function (w) { return w[0] + '.'; }).join(' ') }; });
+    var year = (z.date || '').slice(0, 4), doi = z.conceptdoi;
+    var apa = a.map(function (x) { return x.last + ', ' + x.init; }).join(', ') + ' (' + year + '). ' + z.title +
+              (z.version ? ' (Version ' + z.version + ')' : '') + ' [Preprint]. Zenodo. https://doi.org/' + doi;
+    var word = (z.title.match(/[A-Za-z]{4,}/) || ['paper'])[0].toLowerCase();
+    var bib = '@misc{' + (a[0] ? a[0].last.toLowerCase() : 'anon') + year + word + ',\n' +
+      '  author    = {' + a.map(function (x) { return x.last + ', ' + x.first; }).join(' and ') + '},\n' +
+      '  title     = {' + z.title + '},\n  year      = {' + year + '},\n  publisher = {Zenodo},\n' +
+      (z.version ? '  version   = {' + z.version + '},\n' : '') +
+      '  doi       = {' + doi + '},\n  url       = {https://doi.org/' + doi + '},\n  note      = {Preprint}\n}';
+    return { apa: apa, bib: bib };
+  }
+  function copy(text, btn) {
+    var done = function () { var t = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = t; }, 1200); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () {});
+  }
+
+  // repos that a home card links somewhere other than GitHub
+  var REPO_FOR_TITLE = { 'e-dining': 'ssa_e-dining', 'smart schedule': 'smart-schedule' };
+
+  // ---------------------------------------------------------------- home page cards
+  function enhanceHome() {
+    ['works', 'selected-work'].forEach(function (key) {
+      var box = document.querySelector('[data-content="' + key + '"]');
+      if (!box || box.dataset.enhanced) return;
+      box.dataset.enhanced = '1';
+      var cards = Array.prototype.slice.call(box.querySelectorAll('.project'));
+      if (!cards.length) return;
+
+      // tag chips: the part of the tag before " · "
+      var tags = [];
+      cards.forEach(function (c) {
+        var t = (c.querySelector('.project-tag') || {}).textContent || '';
+        c.dataset.cat = t.split('·')[0].trim();
+        if (c.dataset.cat && tags.indexOf(c.dataset.cat) < 0) tags.push(c.dataset.cat);
+      });
+      if (tags.length > 1) {
+        var bar = document.createElement('div'); bar.className = 'chipbar';
+        bar.innerHTML = ['All'].concat(tags).map(function (t, i) { return '<button type="button" class="chip-f" aria-pressed="' + (i ? 'false' : 'true') + '">' + esc(t) + '</button>'; }).join('') +
+          (key === 'selected-work' ? '<a class="chip-link" href="projects.html">All repositories →</a>' : '');
+        box.parentNode.insertBefore(bar, box);
+        bar.addEventListener('click', function (e) {
+          var b = e.target.closest('.chip-f'); if (!b) return;
+          bar.querySelectorAll('.chip-f').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+          var t = b.textContent;
+          var k = 0;                         // the grid styles columns by nth-child, which hidden cards still count
+          cards.forEach(function (c) {
+            var on = t === 'All' || c.dataset.cat === t;
+            c.style.display = on ? '' : 'none';
+            c.classList.remove('pos-l', 'pos-r'); if (on) c.classList.add(k++ % 2 ? 'pos-r' : 'pos-l');
+          });
+          box.classList.toggle('filtered', t !== 'All');
+        });
+      }
+
+      cards.forEach(function (c) {
+        var a = c.querySelector('h3 a'), title = (c.querySelector('h3') || {}).textContent || '';
+        if (!c.id) c.id = slug(title);
+        var href = a ? a.getAttribute('href') : '';
+        var zen = href.match(/doi\.org\/10\.5281\/zenodo\.(\d+)/);
+        var gh = href.match(/github\.com\/([^\/]+)\/([^\/#?]+)/);
+        var repoName = gh ? gh[2] : REPO_FOR_TITLE[Object.keys(REPO_FOR_TITLE).filter(function (k) { return title.toLowerCase().indexOf(k) >= 0; })[0]];
+        if (!zen && !repoName) return;                       // nothing to show for this card
+
+        var meta = document.createElement('div'); meta.className = 'project-meta';
+        var h3 = c.querySelector('h3'); h3.parentNode.insertBefore(meta, h3.nextSibling);
+        var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'details-btn'; btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Details';
+        var det = document.createElement('div'); det.className = 'project-details'; det.hidden = true;
+        c.appendChild(btn); c.appendChild(det);
+        btn.addEventListener('click', function () {
+          det.hidden = !det.hidden; btn.setAttribute('aria-expanded', String(!det.hidden));
+          if (!det.hidden && history.replaceState) history.replaceState(null, '', '#' + c.id);
+        });
+
+        if (zen) {
+          var id = zen[1], doi = '10.5281/zenodo.' + id;
+          Promise.all([zenodo(id), openalex(doi)]).then(function (r) {
+            var z = r[0], cited = r[1].cited;
+            meta.innerHTML = [z.date ? 'updated ' + fmtDate(z.date) : '', n(z.views, 'view'), n(z.downloads, 'download'), cited > 0 ? 'cited by ' + cited : '']
+              .filter(Boolean).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('');
+            var cit = citations(z);
+            det.innerHTML =
+              '<dl>' + (z.version ? '<dt>Version</dt><dd>' + esc(z.version) + '</dd>' : '') +
+              (z.date ? '<dt>Updated</dt><dd>' + esc(fmtDate(z.date)) + '</dd>' : '') +
+              (z.views > 0 ? '<dt>Views</dt><dd>' + z.views.toLocaleString() + ' <small>unique, all versions (Zenodo)</small></dd>' : '') +
+              (z.downloads > 0 ? '<dt>Downloads</dt><dd>' + z.downloads.toLocaleString() + ' <small>unique, all versions (Zenodo)</small></dd>' : '') +
+              (cited > 0 ? '<dt>Cited by</dt><dd>' + cited + ' <small>(OpenAlex)</small></dd>' : '') +
+              '<dt>DOI</dt><dd><a href="https://doi.org/' + esc(z.conceptdoi) + '" target="_blank" rel="noopener">' + esc(z.conceptdoi) + '</a></dd></dl>' +
+              '<div class="cite"><div class="cite-head"><span>Cite</span><button type="button" data-f="apa">Copy APA</button><button type="button" data-f="bib">Copy BibTeX</button></div>' +
+              '<pre class="cite-apa">' + esc(cit.apa) + '</pre><pre class="cite-bib">' + esc(cit.bib) + '</pre></div>';
+            det.querySelectorAll('.cite button').forEach(function (b) { b.addEventListener('click', function () { copy(cit[b.dataset.f], b); }); });
+          }).catch(function () { btn.remove(); det.remove(); meta.remove(); });
+        } else {
+          ghRepos().then(function (all) {
+            var r = all.filter(function (x) { return x.name.toLowerCase() === repoName.toLowerCase(); })[0];
+            if (!r) throw new Error('no repo');
+            meta.innerHTML = repoMeta(r);
+            det.innerHTML = '<dl>' + (r.lang ? '<dt>Language</dt><dd>' + esc(r.lang) + '</dd>' : '') +
+              (r.pushed ? '<dt>Updated</dt><dd>' + esc(fmtDate(r.pushed)) + '</dd>' : '') +
+              (r.stars > 0 ? '<dt>Stars</dt><dd>' + r.stars + '</dd>' : '') + (r.forks > 0 ? '<dt>Forks</dt><dd>' + r.forks + '</dd>' : '') +
+              '<dt>Repository</dt><dd><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.url.replace('https://', '')) + '</a></dd></dl>';
+          }).catch(function () { btn.remove(); det.remove(); meta.remove(); });
+        }
+      });
+    });
+    // deep link: #card-id opens that card
+    var h = location.hash.slice(1), t = h && document.getElementById(h);
+    if (t && t.classList.contains('project')) {
+      var open = function () { var b = t.querySelector('.details-btn'); if (b && t.querySelector('.project-details').hidden) b.click(); t.scrollIntoView({ block: 'start' }); };
+      setTimeout(open, 600);
+    }
+  }
+
+  // ---------------------------------------------------------------- projects page
+  function projectsPage() {
+    var root = document.getElementById('repos'); if (!root) return;
+    var PER = 12, state = { q: '', lang: '', sort: 'pushed', page: 1 };
+    var $ = function (id) { return document.getElementById(id); };
+    var all = [];
+    var hp = (location.hash.match(/p=(\d+)/) || [])[1]; if (hp) state.page = +hp;
+
+    function filtered() {
+      var q = state.q.toLowerCase();
+      var list = all.filter(function (r) {
+        if (r.fork) return false;                       // forks are copies kept for reference, not my work
+        if (state.lang && r.lang !== state.lang) return false;
+        return !q || (r.name + ' ' + r.desc).toLowerCase().indexOf(q) >= 0;
+      });
+      var by = { pushed: function (a, b) { return b.pushed.localeCompare(a.pushed); },
+                 stars: function (a, b) { return b.stars - a.stars || b.pushed.localeCompare(a.pushed); },
+                 name: function (a, b) { return a.name.toLowerCase().localeCompare(b.name.toLowerCase()); } };
+      return list.sort(by[state.sort]);
+    }
+    function pages(cur, last) {               // 1 … cur-2 … cur+2 … last
+      var out = [], lo = Math.max(2, cur - 2), hi = Math.min(last - 1, cur + 2);
+      out.push(1); if (lo > 2) out.push('…');
+      for (var i = lo; i <= hi; i++) out.push(i);
+      if (hi < last - 1) out.push('…'); if (last > 1) out.push(last);
+      return out;
+    }
+    function draw() {
+      var list = filtered(), last = Math.max(1, Math.ceil(list.length / PER));
+      state.page = Math.min(Math.max(1, state.page), last);
+      $('count').textContent = list.length + (list.length === 1 ? ' repository' : ' repositories');
+      var slice = list.slice((state.page - 1) * PER, state.page * PER);
+      root.innerHTML = slice.length ? slice.map(function (r) {
+        return '<article class="repo"><h3><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a>' +
+'</h3>' +
+          (r.desc ? '<p>' + esc(r.desc) + '</p>' : '') + '<div class="project-meta">' + repoMeta(r) + '</div></article>';
+      }).join('') : '<p class="empty">No repositories match.</p>';
+      var pg = $('pager');
+      if (last <= 1) { pg.innerHTML = ''; } else {
+        var b = function (label, p, dis, cur) { return '<button type="button" data-p="' + p + '"' + (dis ? ' disabled' : '') + (cur ? ' aria-current="page"' : '') + '>' + label + '</button>'; };
+        pg.innerHTML = b('«', 1, state.page === 1) + b('‹', state.page - 1, state.page === 1) +
+          pages(state.page, last).map(function (p) { return p === '…' ? '<span class="gap">…</span>' : b(p, p, false, p === state.page); }).join('') +
+          b('›', state.page + 1, state.page === last) + b('»', last, state.page === last) +
+          '<label class="jump">Go to page <input type="number" min="1" max="' + last + '" value="' + state.page + '" aria-label="Page number" /></label>';
+      }
+      if (history.replaceState) history.replaceState(null, '', state.page > 1 ? '#p=' + state.page : location.pathname);
+    }
+    $('pager').addEventListener('click', function (e) { var b = e.target.closest('button[data-p]'); if (!b || b.disabled) return; state.page = +b.dataset.p; draw(); window.scrollTo({ top: root.offsetTop - 120 }); });
+    $('pager').addEventListener('change', function (e) { if (e.target.matches('.jump input')) { state.page = +e.target.value || 1; draw(); } });
+    $('q').addEventListener('input', function (e) { state.q = e.target.value; state.page = 1; draw(); });
+    $('lang').addEventListener('change', function (e) { state.lang = e.target.value; state.page = 1; draw(); });
+    $('sort').addEventListener('change', function (e) { state.sort = e.target.value; state.page = 1; draw(); });
+
+    ghRepos().then(function (list) {
+      all = list;
+      var langs = []; list.forEach(function (r) { if (r.lang && langs.indexOf(r.lang) < 0) langs.push(r.lang); });
+      langs.sort().forEach(function (l) { var o = document.createElement('option'); o.value = l; o.textContent = l; $('lang').appendChild(o); });
+      draw();
+    }).catch(function () {
+      root.innerHTML = '<p class="empty">Couldn’t reach GitHub right now. <a href="https://github.com/' + USER + '?tab=repositories">See the repositories on GitHub</a>.</p>';
+    });
+  }
+
+  // ---------------------------------------------------------------- start
+  function start() { enhanceHome(); projectsPage(); }
+  if (window.__contentReady || !document.querySelector('[data-content="works"]')) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  } else document.addEventListener('content-ready', start, { once: true });
+})();

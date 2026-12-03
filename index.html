@@ -142,6 +142,26 @@
     .project h3 a:hover{color:var(--accent);text-shadow:var(--accent-text-glow)}
     .project p{font-size:14.5px;color:var(--ink-soft);line-height:1.6}
     :root[data-theme="light"] .project p{font-size:15px}
+    .chipbar{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 0 18px}
+    .projects.filtered .project.pos-l{padding-left:0;padding-right:32px;border-right:1px solid var(--line)}
+    .projects.filtered .project.pos-r{padding-left:32px;padding-right:0;border-right:none}
+    .chip-f{font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink-soft);padding:4px 11px;cursor:pointer}
+    .chip-f:hover{border-color:var(--accent);color:var(--accent)}
+    .chip-f[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--toggle-hover-bg)}
+    .chip-link{margin-left:auto;font-family:var(--font-mono);font-size:11px;color:var(--accent);text-decoration:none}
+    .project-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:var(--font-mono);font-size:11px;color:var(--muted);margin:-4px 0 10px}
+    .project-meta:empty{display:none}
+    .details-btn{margin-top:10px;font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;background:transparent;border:0;padding:0;color:var(--accent);cursor:pointer}
+    .details-btn::after{content:' \25BE'} .details-btn[aria-expanded="true"]::after{content:' \25B4'}
+    .project-details{margin-top:12px;padding:14px 16px;border:1px solid var(--line);background:var(--bg-elev);font-size:14px}
+    .project-details dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft)}
+    .project-details dt{color:var(--muted)} .project-details dd small{color:var(--muted)}
+    .project-details a{color:var(--accent);word-break:break-all}
+    .cite{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+    .cite-head{display:flex;gap:10px;align-items:center;font-family:var(--font-mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+    .cite-head button{font-family:var(--font-mono);font-size:11px;text-transform:none;letter-spacing:0;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--ink-soft);padding:3px 9px;cursor:pointer}
+    .cite-head button:hover{border-color:var(--accent);color:var(--accent)}
+    .cite pre{white-space:pre-wrap;word-break:break-word;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft);background:var(--bg);border:1px solid var(--line-soft);padding:8px 10px;margin:0 0 8px}
     .awards{list-style:none;grid-column:2}
     .awards li{display:grid;grid-template-columns:100px 1fr auto;gap:24px;padding:16px 0;border-bottom:1px solid var(--line-soft);align-items:baseline;transition:background .25s,padding .25s}
     .awards li:first-child{border-top:1px solid var(--line-soft)}
@@ -182,6 +202,7 @@
       section{padding:56px 0}.section-header,.content{grid-template-columns:1fr;gap:14px}.section-num{padding-top:0}.section-title{font-size:28px}
       .content-body,.projects,.awards,.contact-grid,.waveform-wrap{grid-column:1}
       .projects{grid-template-columns:1fr}.project:nth-child(odd){padding-right:0;border-right:none}.project:nth-child(even){padding-left:0}
+      .chipbar{grid-column:1}.projects.filtered .project.pos-l,.projects.filtered .project.pos-r{padding-left:0;padding-right:0;border-right:none}
       .contact-grid{grid-template-columns:1fr}
       .awards li{grid-template-columns:80px 1fr;gap:12px}.award-detail{grid-column:2;text-align:left;margin-top:2px}
     }
@@ -240,6 +261,7 @@
           <a href="#projects">Work</a>
           <a href="#contact">Contact</a>
           <a href="lab.html">Lab</a>
+          <a href="projects.html">Projects</a>
           <a href="cv.pdf">CV</a>
         </div>
         <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
@@ -417,21 +439,24 @@
         .forEach((sec, i) => { const n = sec.querySelector('.section-num'); if (n) n.textContent = romans[i] || ''; });
     };
 
+    // stats.js waits for this before decorating the cards
+    const ready = () => { window.__contentReady = true; document.dispatchEvent(new Event('content-ready')); };
     (async () => {
       const pre = document.documentElement.getAttribute('data-content-hash') || '';
       let text = null;
       try { const res = await fetch('content.txt', { cache: 'no-cache' }); if (res.ok) text = await res.text(); } catch (e) {}
-      if (text === null) { fadeIn(); return; }          // offline / file:// — pre-render stands
+      if (text === null) { fadeIn(); ready(); return; }          // offline / file:// — pre-render stands
 
       let live = '';
       try { live = await sha256hex(text); } catch (e) {} // no crypto.subtle (insecure origin)
 
-      if (live && live === pre) { fadeIn(); return; }    // in sync — nothing to do
+      if (live && live === pre) { fadeIn(); ready(); return; }    // in sync — nothing to do
 
       renderLive(splitSections(text));                   // content.txt always wins
       if (live) staleBanner(pre, live);
-      fadeIn();
+      fadeIn(); ready();
     })();
   </script>
+  <script src="stats.js" defer></script>
 </body>
 </html>
