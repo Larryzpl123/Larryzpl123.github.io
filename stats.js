@@ -219,6 +219,7 @@
       var alignBox = function () {
         align([].slice.call(box.querySelectorAll('.m-paper')));
         align([].slice.call(box.querySelectorAll('.m-repo')));
+        fitGrids();
       };
       alignBox();
       if (jobs.length) Promise.all(jobs.map(function (p) { return p.catch(function () {}); })).then(function () {
@@ -316,6 +317,18 @@
       root.innerHTML = '<p class="empty">Couldn’t reach GitHub right now. <a href="https://github.com/' + USER + '?tab=repositories">See the repositories on GitHub</a>.</p>';
     });
   }
+
+  // a two-column card grid whose stats row no longer fits its card (only possible on the centred page, where the
+  // sections are narrower) shows its cards in one column instead, so the aligned row never breaks or spills
+  function fitGrids() {
+    document.querySelectorAll('.projects').forEach(function (g) {
+      g.classList.remove('one-col');
+      var over = [].some.call(g.querySelectorAll('.meta-line, .project-meta'), function (e) { return e.scrollWidth > e.clientWidth + 1; });
+      if (over) g.classList.add('one-col');
+    });
+  }
+  var fitT; addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fitGrids, 150); });
+  new MutationObserver(fitGrids).observe(document.documentElement, { attributes: true, attributeFilter: ['data-rail'] });
 
   // ---------------------------------------------------------------- start
   // ---------------------------------------------------------------- contact: copy the e-mail address in one click
