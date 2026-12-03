@@ -86,19 +86,38 @@
       for (var j = 0; j < ncol; j++) if (table.every(function (row) { return !row[j]; })) w[j] = 0;
     }
     var keep = w.filter(Boolean);
-    // every column but the last also holds the separator: text, then the dot centred in the space left over
-    var cols = keep.map(function (x, k) { return (k < keep.length - 1 ? x + 3 : x) + 'ch'; }).join(' ');   // + 3ch: the dot's own slot
-    rows.forEach(function (r) {
-      for (var j = ncol - 1; j >= 0; j--) if (!w[j]) r.removeChild(r.children[j]);
-      r.style.gridTemplateColumns = cols;
-      var c = [].slice.call(r.children);
-      // the dot between two columns is drawn only if the next column has text and something before it does too;
-      // an empty cell keeps its slot, so the dot before the next item stays in line with the other rows
-      c.forEach(function (x, k) {
-        var next = c[k + 1] && c[k + 1].textContent, before = c.slice(0, k + 1).some(function (y) { return y.textContent; });
-        x.classList.toggle('nodot', !(next && before));
+    rows.forEach(function (r) { for (var j = ncol - 1; j >= 0; j--) if (!w[j]) r.removeChild(r.children[j]); });
+    // lay the cells out on `lines` lines of `per` columns; a column is as wide as its longest entry on any line,
+    // and every column but the last on a line also holds the separator: text, then the dot centred in its 3ch slot
+    function layout(lines) {
+      var per = Math.ceil(keep.length / lines), cw = [];
+      keep.forEach(function (x, k) { var j = k % per; cw[j] = Math.max(cw[j] || 0, x); });
+      var cols = cw.map(function (x, j) { return (j < per - 1 ? x + 3 : x) + 'ch'; }).join(' ');
+      rows.forEach(function (r) {
+        r.style.gridTemplateColumns = cols;
+        r.style.gridAutoFlow = lines > 1 ? 'row' : '';
+        r.classList.toggle('two-line', lines > 1);
+        var c = [].slice.call(r.children);
+        // the dot after a cell is drawn only if the next cell on the same line has text and something before it on
+        // that line does too; an empty cell keeps its slot, so the next dot stays in line with the other rows
+        c.forEach(function (x, k) {
+          var start = k - k % per, lineEnd = k % per === per - 1;
+          var next = !lineEnd && c[k + 1] && c[k + 1].textContent;
+          var before = c.slice(start, k + 1).some(function (y) { return y.textContent; });
+          x.classList.toggle('nodot', !(next && before));
+        });
       });
+    }
+    layout(1);
+    // a row wider than its card (the narrower cards of the centred page) goes onto two lines, still aligned,
+    // instead of spilling out of the card; the type stays the same size
+    var over = rows.some(function (r) {
+      var card = r.closest('.project'); if (!card || !r.firstElementChild) return false;
+      var cs = getComputedStyle(card), room = card.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var a = r.firstElementChild.getBoundingClientRect(), b = r.lastElementChild.getBoundingClientRect();
+      return b.right - a.left > room + 1;
     });
+    if (over && keep.length > 2) layout(2);
   }
   function citations(z) {
     var a = z.creators.map(function (c) { var p = c.split(','); var last = p[0].trim(), first = (p[1] || '').trim();
@@ -219,7 +238,6 @@
       var alignBox = function () {
         align([].slice.call(box.querySelectorAll('.m-paper')));
         align([].slice.call(box.querySelectorAll('.m-repo')));
-        fitGrids();
       };
       alignBox();
       if (jobs.length) Promise.all(jobs.map(function (p) { return p.catch(function () {}); })).then(function () {
@@ -318,17 +336,19 @@
     });
   }
 
-  // a two-column card grid whose stats row no longer fits its card (only possible on the centred page, where the
-  // sections are narrower) shows its cards in one column instead, so the aligned row never breaks or spills
-  function fitGrids() {
-    document.querySelectorAll('.projects').forEach(function (g) {
-      g.classList.remove('one-col');
-      var over = [].some.call(g.querySelectorAll('.meta-line, .project-meta'), function (e) { return e.scrollWidth > e.clientWidth + 1; });
-      if (over) g.classList.add('one-col');
-    });
+  // the cards change width when the window is resized or the section rail is turned off or on: align again
+  var realignT;
+  function realign() {
+    clearTimeout(realignT);
+    realignT = setTimeout(function () {
+      document.querySelectorAll('.projects').forEach(function (box) {
+        align([].slice.call(box.querySelectorAll('.m-paper')));
+        align([].slice.call(box.querySelectorAll('.m-repo')));
+      });
+    }, 120);
   }
-  var fitT; addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fitGrids, 150); });
-  new MutationObserver(fitGrids).observe(document.documentElement, { attributes: true, attributeFilter: ['data-rail'] });
+  addEventListener('resize', realign);
+  new MutationObserver(realign).observe(document.documentElement, { attributes: true, attributeFilter: ['data-rail'] });
 
   // ---------------------------------------------------------------- start
   // ---------------------------------------------------------------- contact: copy the e-mail address in one click

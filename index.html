@@ -159,6 +159,7 @@
     .project-meta .st::after{content:'\00B7';position:absolute;right:0;top:0;width:3ch;text-align:center}
     .project-meta .st:last-child::after,.project-meta .st.nodot::after{content:none}
     .project-meta .st:last-child{padding-right:0}
+    .project-meta.two-line{row-gap:2px}
     @media (max-width:768px){ .project-meta{display:flex;flex-wrap:wrap;gap:2px 0;white-space:normal} .project-meta .st:empty{display:none} .project-meta .st.nodot:not(:last-child){margin-right:2ch} .project-meta .st{padding-right:0} .project-meta .st::after{position:static;display:inline-block;width:auto;padding:0 .9ch} }
     .meta-line{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin:6px 0 12px}
     .meta-line .details-btn{margin-top:0;flex:none}
@@ -200,8 +201,6 @@
        middle; the top bar and the hero keep the full width, and the section rules still run edge to edge */
     @media (min-width:1240px){ :root[data-rail="off"] section .section-header,:root[data-rail="off"] section .content{max-width:832px;margin-left:auto;margin-right:auto} }
     @media (min-width:1240px){ :root[data-rail="off"] .projects{grid-template-columns:repeat(2,minmax(0,1fr))} }
-    .projects.one-col{grid-template-columns:minmax(0,1fr) !important}
-    .projects.one-col .project{padding-left:0;padding-right:0;border-right:none}
     .contact-item{padding:24px;background:var(--bg-elev);border:1px solid var(--line);transition:transform .25s,border-color .25s,box-shadow .25s,background-color .35s}
     .contact-item:hover{border-color:var(--accent-deep);transform:translateY(-2px);box-shadow:0 8px 32px rgba(121,168,255,.12),0 0 0 1px var(--accent-deep)}
     :root[data-theme="light"] .contact-item:hover{border-color:var(--accent);box-shadow:none}
