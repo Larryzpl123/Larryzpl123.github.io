@@ -55,5 +55,11 @@
   addEventListener('scroll', spy, { passive: true });
   addEventListener('resize', spy);
   function start() { setupButton(); showButton(); spy(); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  // this script sits at the end of <body>, so the rail already exists: mark it now, before the first paint,
+  // with transitions off; mark it again once the browser has restored the scroll position on reload
+  var r0 = rail(); if (r0) r0.classList.add('rail-init');
+  start();
+  function settle() { spy(); requestAnimationFrame(function () { requestAnimationFrame(function () { var r = rail(); if (r) r.classList.remove('rail-init'); }); }); }
+  addEventListener('load', settle);
+  addEventListener('pageshow', spy);
 })();

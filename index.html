@@ -30,7 +30,7 @@
           async src="//gc.zgo.at/count.js"></script>
   <script>
     (function () {
-      var mode = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';   // first visit: follow the system
+      var mode = 'light';   // default light; follow the system again once the dark theme is fixed (todo.md)
       try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark' || t === 'auto') mode = t; } catch (e) {}
       var h = new Date().getHours();
       var eff = mode === 'auto' ? ((h >= 9 && h < 21) ? 'light' : 'dark') : mode;
@@ -47,7 +47,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,300..700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,300..700&display=block" rel="stylesheet" />
   <link rel="stylesheet" href="rail.css" />
   <style>
     :root{
@@ -157,6 +157,8 @@
     .project-meta .st{position:relative;padding-right:3ch}
     .project-meta .st::after{content:'\00B7';position:absolute;right:0;top:0;width:3ch;text-align:center}
     .project-meta .st:last-child::after,.project-meta .st.nodot::after{content:none}
+    .project-meta .st.zero{color:color-mix(in srgb,var(--muted) 50%,transparent)}
+    .project-meta .st.zero::after{color:var(--muted)}
     .project-meta .st:last-child{padding-right:0}
     @media (max-width:768px){ .project-meta{display:flex;flex-wrap:wrap;gap:2px 0;white-space:normal} .project-meta .st:empty{display:none} .project-meta .st{padding-right:0} .project-meta .st::after{position:static;display:inline-block;width:auto;padding:0 .9ch} }
     .meta-line{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin:6px 0 12px}
@@ -173,7 +175,7 @@
     .cite-head{display:flex;gap:10px;align-items:center;font-family:var(--font-mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
     .cite-head button{font-family:var(--font-mono);font-size:11px;text-transform:none;letter-spacing:0;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--ink-soft);padding:3px 9px;cursor:pointer}
     .cite-head button:hover{border-color:var(--accent);color:var(--accent)}
-    .copy-btn{margin-left:10px;font-family:var(--font-mono);font-size:11px;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--ink-soft);padding:2px 8px;cursor:pointer;vertical-align:middle}
+    .copy-btn{display:block;margin:10px 0 0;font-family:var(--font-mono);font-size:11px;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--ink-soft);padding:2px 8px;cursor:pointer;vertical-align:middle}
     .copy-btn:hover{border-color:var(--accent);color:var(--accent)}
     .cite pre{white-space:pre-wrap;word-break:break-word;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft);background:var(--bg);border:1px solid var(--line-soft);padding:8px 10px;margin:0 0 8px}
     .awards{list-style:none;grid-column:2}
@@ -297,7 +299,7 @@
         <p class="tagline" data-content="intro"><!--R:intro-->Class of 2027 at Shady Side Academy, boarding from Beijing. I build things at the intersection of <strong>computational neuroscience</strong>, <strong>brain-computer interfaces</strong>, and <strong>history</strong>. I can't leave something <em>broken or missing</em> without building a fix.<!--/R--></p>
       </div>
       <div class="photo-frame" aria-label="Portrait">
-        <img src="portrait.jpg" alt="Peilin (Larry) Zhong" width="1080" height="1080" fetchpriority="high" decoding="async" />
+        <img src="portrait.jpg" alt="Peilin (Larry) Zhong" width="1080" height="1080" fetchpriority="high" decoding="sync" />
       </div>
     </header>
 

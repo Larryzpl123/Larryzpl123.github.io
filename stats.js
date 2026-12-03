@@ -63,18 +63,26 @@
   function n(x, word) { return x > 0 ? x.toLocaleString() + ' ' + word + (x === 1 || /s$/.test(word) ? '' : 's') : ''; }
   function slug(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48); }
   // a stats row = fixed columns; an empty string keeps its column (so numbers line up across cards) but shows nothing
-  function cells(list) { return list.map(function (x) { return '<span class="st">' + esc(x || '') + '</span>'; }).join(''); }
-  function repoCells(r) { return [r.stars > 0 ? r.stars + ' \u2605' : '', n(r.forks, 'fork'), r.pushed ? 'Updated ' + fmtDateFixed(r.pushed) : '', r.lang]; }
+  function cells(list) { return list.map(function (x) { return '<span class="st' + (/^0 /.test(x || '') ? ' zero' : '') + '">' + esc(x || '') + '</span>'; }).join(''); }
+  function nz(x, word) { return (x || 0).toLocaleString() + ' ' + word + (x === 1 || /s$/.test(word) ? '' : 's'); }
+  function repoCells(r) { return [(r.stars || 0) + ' \u2605', nz(r.forks, 'fork'), r.pushed ? 'Updated ' + fmtDateFixed(r.pushed) : '', r.lang]; }
   // line columns up across every row in a group: each column gets the width of its longest entry (monospace font),
   // and a column that is empty in every row is dropped
   function widths(table) {         // table = array of rows of strings
     var w = []; table.forEach(function (row) { row.forEach(function (x, j) { w[j] = Math.max(w[j] || 0, (x || '').length); }); }); return w;
   }
   function align(rows, w) {
+    rows.forEach(function (r) { if (r.__cells) r.innerHTML = cells(r.__cells); });   // start from the full set of columns
     rows = rows.filter(function (r) { return r.children.length; });
     if (!rows.length) return;
     var ncol = rows[0].children.length;
-    w = w || widths(rows.map(function (r) { return [].map.call(r.children, function (c) { return c.textContent; }); }));
+    var table = rows.map(function (r) { return [].map.call(r.children, function (c) { return c.textContent; }); });
+    if (w) w = w.slice();
+    else {
+      w = widths(table);
+      // drop a column that is empty or zero in every row
+      for (var j = 0; j < ncol; j++) if (table.every(function (row) { return !row[j] || /^0 /.test(row[j]); })) w[j] = 0;
+    }
     var keep = w.filter(Boolean);
     // every column but the last also holds the separator: text, then the dot centred in the space left over
     var cols = keep.map(function (x, k) { return (k < keep.length - 1 ? x + 3 : x) + 'ch'; }).join(' ');   // + 3ch: the dot's own slot
@@ -114,10 +122,11 @@
   function enhanceHome() {
     ['works', 'selected-work'].forEach(function (key) {
       var box = document.querySelector('[data-content="' + key + '"]');
-      if (!box || box.dataset.enhanced) return;
-      box.dataset.enhanced = '1';
+      if (!box) return;
       var cards = Array.prototype.slice.call(box.querySelectorAll('.project'));
-      if (!cards.length) return;
+      if (!cards.length || cards[0].__enh) return;     // already done for these cards (a live re-render brings new ones)
+      cards[0].__enh = true;
+      var oldBar = box.previousElementSibling; if (oldBar && oldBar.classList.contains('chipbar')) oldBar.remove();
 
       // tag chips: the part of the tag before " · "
       var tags = [];
@@ -157,15 +166,15 @@
         var repoName = gh ? gh[2] : REPO_FOR_TITLE[Object.keys(REPO_FOR_TITLE).filter(function (k) { return title.toLowerCase().indexOf(k) >= 0; })[0]];
         if (!zen && !repoName) return;                       // nothing to show for this card
 
-        var meta = document.createElement('div'); meta.className = 'project-meta';
+        var meta = document.createElement('div'); meta.className = 'project-meta ' + (zen ? 'm-paper' : 'm-repo');
         var h3 = c.querySelector('h3'); h3.parentNode.insertBefore(meta, h3.nextSibling);
 
         if (zen) {
           var id = zen[1], doi = '10.5281/zenodo.' + id;
-          jobs.push(Promise.all([zenodo(id), openalex(doi)]).then(function (r) {
-            var z = r[0], cited = r[1].cited;
-            meta.innerHTML = cells([n(cited, 'citation'), n(z.views, 'view'), n(z.downloads, 'download'), z.date ? fmtDateFixed(z.date) : '', z.version ? 'v' + z.version : '']);
-            var st = meta.children; if (st[3]) st[3].title = 'Latest version published';
+          // with numbers already cached, draw at once (before the first paint), otherwise when they arrive
+          var renderZ = function (z, cited) {
+            meta.__cells = [nz(cited, 'citation'), nz(z.views, 'view'), nz(z.downloads, 'download'), z.date ? fmtDateFixed(z.date) : '', z.version ? 'v' + z.version : ''];
+            meta.innerHTML = cells(meta.__cells);
             // Expand: what does not fit on the row
             var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'details-btn'; btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Expand';
             var det = document.createElement('div'); det.className = 'project-details'; det.hidden = true;
@@ -184,20 +193,29 @@
               '<div class="cite"><div class="cite-head"><span>Cite</span><button type="button" data-f="apa">Copy APA</button><button type="button" data-f="bib">Copy BibTeX</button></div>' +
               '<pre class="cite-apa">' + esc(cit.apa) + '</pre><pre class="cite-bib">' + esc(cit.bib) + '</pre></div>';
             det.querySelectorAll('.cite button').forEach(function (b) { b.addEventListener('click', function () { copy(cit[b.dataset.f], b); }); });
-          }).catch(function () { meta.remove(); }));
+          };
+          var zc = cacheGet('stats-zen-v1-' + id), oc = cacheGet('stats-oa-v1-' + doi);
+          if (zc && oc) renderZ(zc, oc.cited);
+          else jobs.push(Promise.all([zenodo(id), openalex(doi)]).then(function (r) { renderZ(r[0], r[1].cited); }).catch(function () { meta.remove(); }));
         } else {
-          jobs.push(ghRepos().then(function (all) {
+          var renderR = function (all) {
             var r = all.filter(function (x) { return x.name.toLowerCase() === repoName.toLowerCase(); })[0];
             if (!r) throw new Error('no repo');
-            meta.innerHTML = cells(repoCells(r));
-          }).catch(function () { meta.remove(); }));
+            meta.__cells = repoCells(r); meta.innerHTML = cells(meta.__cells);
+          };
+          var gc = cacheGet('stats-gh-v1');
+          if (gc) { try { renderR(gc); } catch (e) { meta.remove(); } }
+          else jobs.push(ghRepos().then(renderR).catch(function () { meta.remove(); }));
         }
       });
       // writing rows and repo rows have different columns, so each kind is aligned on its own
-      Promise.all(jobs.map(function (p) { return p.catch(function () {}); })).then(function () {
-        var rows = [].slice.call(box.querySelectorAll('.project-meta'));
-        align(rows.filter(function (r) { return r.children.length === 5; }));
-        align(rows.filter(function (r) { return r.children.length === 4; }));
+      var alignBox = function () {
+        align([].slice.call(box.querySelectorAll('.m-paper')));
+        align([].slice.call(box.querySelectorAll('.m-repo')));
+      };
+      alignBox();
+      if (jobs.length) Promise.all(jobs.map(function (p) { return p.catch(function () {}); })).then(function () {
+        alignBox();
       });
     });
     // deep link: #card-id opens that card
@@ -302,8 +320,9 @@
       a.parentNode.appendChild(b);
     });
   }
+  // run on the pre-rendered page straight away (no jump after the first paint); if the content loader
+  // re-renders the cards from content.txt, it fires content-ready and the new cards get the same treatment
   function start() { enhanceHome(); enhanceContact(); projectsPage(); }
-  if (window.__contentReady || !document.querySelector('[data-content="works"]')) {
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  } else document.addEventListener('content-ready', start, { once: true });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  document.addEventListener('content-ready', function () { enhanceHome(); enhanceContact(); });
 })();

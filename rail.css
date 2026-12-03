@@ -33,3 +33,4 @@
   .rail.open a[aria-current]{color:var(--accent)}
   .rail.open a:hover{background:var(--bg)}
 }
+.rail-init,.rail-init *{transition:none !important}

@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <script>
   (function () {
-    var mode = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';   // first visit: follow the system
+    var mode = 'light';   // default light; follow the system again once the dark theme is fixed (todo.md)
     try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark' || t === 'auto') mode = t; } catch (e) {}
     var h = new Date().getHours();
     var eff = mode === 'auto' ? ((h >= 9 && h < 21) ? 'light' : 'dark') : mode;
@@ -38,7 +38,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,300..700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,300..700&display=block" rel="stylesheet" />
 <link rel="stylesheet" href="rail.css" />
 <style>
   :root{
@@ -165,6 +165,7 @@
   .cv-anchor{position:absolute;left:0;width:1px;height:1px;scroll-margin-top:24px}
   .cv-page a:hover{background:rgba(31,58,95,.08);outline:1px solid rgba(31,58,95,.35)}
   .cv-pages canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);box-shadow:0 2px 14px rgba(0,0,0,.12)}
+  .cv-ph{aspect-ratio:8.5/11;background:#fff;border:1px solid var(--line);box-shadow:0 2px 14px rgba(0,0,0,.12)}
   .cv-loading{font-family:var(--font-mono);font-size:12px;color:var(--muted);padding:40px 0}
   .cv-frame{border:1px solid var(--line);background:var(--bg-elev);margin-bottom:48px}
   .cv-frame iframe{display:block;width:100%;aspect-ratio:8.5/11;border:0;background:#fff}
@@ -204,7 +205,7 @@
       <a class="cv-btn" href="cv.pdf" target="_blank" rel="noopener">Open in new tab</a>
     </div>
   </div>
-  <div class="cv-pages" id="cvPages" aria-label="CV of Peilin (Larry) Zhong"><p class="cv-loading">Loading&hellip;</p></div>
+  <div class="cv-pages" id="cvPages" aria-label="CV of Peilin (Larry) Zhong"><div class="cv-ph" aria-hidden="true"></div></div>
   <noscript><div class="cv-frame"><iframe src="cv.pdf" title="CV of Peilin (Larry) Zhong (PDF)"></iframe></div></noscript>
 </div>
 <script>
