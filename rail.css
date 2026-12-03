@@ -39,6 +39,7 @@
 @media (min-width:1240px){
   .rail-toggle{width:36px;height:36px;border:1px solid var(--line);background:transparent;color:var(--ink-soft);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:border-color .2s,color .2s}
   nav .nav-right{gap:28px}
+  .rail-toggle{margin-left:-16px}
   .rail-toggle:hover{border-color:var(--accent);color:var(--accent)}
   .rail-toggle svg{width:16px;height:16px;display:block}
   :root[data-rail="off"] .rail-toggle .rt-bar{display:none}
