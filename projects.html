@@ -128,11 +128,11 @@
   :root[data-theme="light"] .repo h3{font-weight:450}
   .repo h3 a{color:var(--ink);text-decoration:none} .repo h3 a:hover{color:var(--accent)}
   .repo p{font-size:15px;color:var(--ink-soft);margin-bottom:6px}
-  .project-meta{display:grid;grid-auto-flow:column;justify-content:start;column-gap:3ch;font-family:var(--font-mono);font-size:11.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-    .project-meta .st{position:relative}
-  .project-meta .st+.st::before{content:'\00B7';position:absolute;left:-2ch;width:1ch;text-align:center}
-  .project-meta .st:empty::before,.project-meta .st:empty+.st::before{content:none}
-    @media (max-width:768px){ .project-meta{display:flex;flex-wrap:wrap;gap:2px 14px;white-space:normal} .project-meta .st:empty{display:none} .project-meta .st::before{display:none} }
+  .project-meta{display:grid;grid-auto-flow:column;justify-content:start;font-family:var(--font-mono);font-size:11.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .project-meta .st{display:flex;align-items:baseline}
+  .project-meta .st::after{content:'\00B7';flex:1;text-align:center;min-width:3ch}
+  .project-meta .st:last-child::after,.project-meta .st.nodot::after{content:none}
+  @media (max-width:768px){ .project-meta{display:flex;flex-wrap:wrap;gap:2px 0;white-space:normal} .project-meta .st:empty{display:none} .project-meta .st::after{flex:none;min-width:0;padding:0 .9ch} }
   .empty{font-family:var(--font-mono);font-size:13px;color:var(--muted);padding:24px 0}
   .empty a{color:var(--accent)}
   #pager{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:13px}

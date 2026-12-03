@@ -70,9 +70,17 @@
     if (!rows.length) return;
     var ncol = rows[0].children.length;
     w = w || widths(rows.map(function (r) { return [].map.call(r.children, function (c) { return c.textContent; }); }));
+    var keep = w.filter(Boolean);
+    // every column but the last also holds the separator: text, then the dot centred in the space left over
+    var cols = keep.map(function (x, k) { return (k < keep.length - 1 ? x + 3 : x) + 'ch'; }).join(' ');
     rows.forEach(function (r) {
       for (var j = ncol - 1; j >= 0; j--) if (!w[j]) r.removeChild(r.children[j]);
-      r.style.gridTemplateColumns = w.filter(Boolean).map(function (x) { return x + 'ch'; }).join(' ');
+      r.style.gridTemplateColumns = cols;
+      var c = [].slice.call(r.children);
+      c.forEach(function (x, k) {              // no dot after an empty cell or after the last filled one
+        var later = c.slice(k + 1).some(function (y) { return y.textContent; });
+        x.classList.toggle('nodot', !x.textContent || !later);
+      });
     });
   }
   function citations(z) {
@@ -156,7 +164,9 @@
             // Expand: what does not fit on the row
             var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'details-btn'; btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Expand';
             var det = document.createElement('div'); det.className = 'project-details'; det.hidden = true;
-            c.appendChild(btn); c.appendChild(det);
+            var line = document.createElement('div'); line.className = 'meta-line';
+            meta.parentNode.insertBefore(line, meta); line.appendChild(meta); line.appendChild(btn);
+            c.appendChild(det);
             btn.addEventListener('click', function () {
               det.hidden = !det.hidden; btn.setAttribute('aria-expanded', String(!det.hidden)); btn.textContent = det.hidden ? 'Expand' : 'Collapse';
               if (!det.hidden && history.replaceState) history.replaceState(null, '', '#' + c.id);
