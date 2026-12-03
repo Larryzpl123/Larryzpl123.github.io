@@ -81,7 +81,7 @@
   }
 
   // repos that a home card links somewhere other than GitHub
-  var REPO_FOR_TITLE = { 'e-dining': 'ssa_e-dining', 'smart schedule': 'smart-schedule' };
+  var REPO_FOR_TITLE = { 'smart schedule': 'smart-schedule' };
 
   // ---------------------------------------------------------------- home page cards
   function enhanceHome() {
@@ -112,8 +112,10 @@
           cards.forEach(function (c) {
             var on = t === 'All' || c.dataset.cat === t;
             c.style.display = on ? '' : 'none';
-            c.classList.remove('pos-l', 'pos-r'); if (on) c.classList.add(k++ % 2 ? 'pos-r' : 'pos-l');
+            c.classList.remove('pos-l', 'pos-r', 'solo'); if (on) c.classList.add(k++ % 2 ? 'pos-r' : 'pos-l');
           });
+          var vis = cards.filter(function (c) { return c.style.display !== 'none'; }), last = vis[vis.length - 1];
+          if (last && vis.length % 2) last.classList.add('solo');   // a lone last card: no divider beside it
           box.classList.toggle('filtered', t !== 'All');
         });
       }

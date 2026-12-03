@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CV · Peilin (Larry) Zhong</title>
+<meta name="description" content="CV of Peilin (Larry) Zhong." />
+<link rel="canonical" href="https://larryzpl123.github.io/cv.html" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+  <link id="favicon" rel="icon" type="image/svg+xml" href="favicon-dark.svg" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<script>
+  (function () {
+    var mode = 'light';
+    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark' || t === 'auto') mode = t; } catch (e) {}
+    var h = new Date().getHours();
+    var eff = mode === 'auto' ? ((h >= 9 && h < 21) ? 'light' : 'dark') : mode;
+    var r = document.documentElement;
+    r.setAttribute('data-mode', mode);
+    if (eff === 'light') r.setAttribute('data-theme', 'light'); else r.removeAttribute('data-theme');
+    var FAV_DARK = "favicon-dark.svg";
+    var FAV_LIGHT = "favicon-light.svg";
+    function fav() { var l = document.getElementById('favicon'); if (l) l.href = r.getAttribute('data-theme') === 'light' ? FAV_LIGHT : FAV_DARK; }
+    fav();
+    new MutationObserver(fav).observe(r, { attributes: true, attributeFilter: ['data-theme'] });
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,300..700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#050810;--bg-elev:#0B1426;--ink:#E0E7F4;--ink-soft:#95A4BD;--muted:#6B7A95;--line:#1A2542;
+    --accent:#00B0FF;--real:#FF7A3D;--surr:#4DA8FF;--ok:#2BC48A;--shade:rgba(255,122,61,.13);
+    --font-display:'IBM Plex Mono',ui-monospace,monospace;--font-body:'IBM Plex Sans',system-ui,sans-serif;--font-mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  :root[data-theme="light"]{
+    --bg:#F7F8FA;--bg-elev:#EEF1F5;--ink:#14181F;--ink-soft:#262D38;--muted:#535B68;--line:#D5DAE1;
+    --accent:#1F3A5F;--real:#D55E00;--surr:#0072B2;--ok:#009E73;--shade:rgba(213,94,0,.10);
+    --font-display:'Fraunces',Georgia,serif;--font-body:'Source Serif 4',Georgia,serif;--font-mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  :root[data-theme="light"] body{font-weight:430}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px 80px}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+  .brand{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;text-decoration:none}
+  :root[data-theme="light"] .brand{color:var(--ink)}
+  .nav-right{display:flex;align-items:center;gap:20px}
+  .nav-links{display:flex;gap:24px;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  :root[data-theme="light"] .nav-links{text-transform:none;letter-spacing:.04em}
+  .nav-links a{color:var(--ink-soft);text-decoration:none} .nav-links a:hover,.nav-links a[aria-current]{color:var(--accent)}
+  .theme-toggle{width:36px;height:36px;border:1px solid var(--line);background:transparent;color:var(--ink-soft);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+  .theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+  .theme-toggle svg{width:16px;height:16px;display:block}
+  .theme-toggle svg.icon-sun,.theme-toggle svg.icon-moon{display:none}
+  :root[data-mode="dark"] .theme-toggle svg.icon-sun{display:block}:root[data-mode="light"] .theme-toggle svg.icon-moon{display:block}:root[data-mode="auto"] .theme-toggle{gap:2px}:root[data-mode="auto"] .theme-toggle svg.icon-sun,:root[data-mode="auto"] .theme-toggle svg.icon-moon{display:block;width:12px;height:12px}
+  .caveats{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-soft)}
+  .caveats .k{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .caveats ul{margin-left:20px}
+  details.caveats summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;user-select:none}
+  details.caveats summary::-webkit-details-marker{display:none}
+  details.caveats summary::before{content:'\25B8';font-size:10px;transition:transform .15s}
+  details.caveats[open] summary::before{transform:rotate(90deg)}
+  details.caveats[open] summary{margin-bottom:6px}
+  button.plain.demo-btn{margin:2px 0 4px;font-family:var(--font-mono);font-size:12px;padding:5px 11px}
+  .demo-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+  .toc{list-style:decimal;margin:0 0 10px 22px;font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+  .toc a{color:var(--ink-soft);text-decoration:none} .toc a:hover{color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font:inherit;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:transparent;color:var(--ink-soft);cursor:pointer}
+  .chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .chip[aria-pressed="false"]{opacity:.45}
+  button.plain{font:inherit;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink-soft);padding:7px 12px;cursor:pointer}
+  button.plain:hover{border-color:var(--accent);color:var(--accent)}
+  .tip{position:fixed;pointer-events:none;z-index:10;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft);line-height:1.5;display:none;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+  #sc{aspect-ratio:16/10} #ps{aspect-ratio:16/8}
+  table.rtab{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:12.5px;margin-top:12px}
+  table.rtab td,table.rtab th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+  table.rtab th{font-weight:500;color:var(--muted);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+  table.rtab td.num{text-align:right}
+  h1{font-family:var(--font-display);font-weight:500;font-size:clamp(40px,7vw,68px);letter-spacing:-.02em;line-height:1;margin:48px 0 18px}
+  :root[data-theme="light"] h1{font-weight:400;font-variation-settings:"opsz" 144}
+  h2{font-family:var(--font-display);font-weight:500;font-size:26px;line-height:1.2;margin:0 0 6px}
+  :root[data-theme="light"] h2{font-weight:450;font-variation-settings:"opsz" 60}
+  .kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
+  .kicker a{color:inherit}
+  .demo{border:1px solid var(--line);background:var(--bg-elev);border-radius:10px;padding:22px;margin:30px 0}
+  .controls{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:center;margin:16px 0 18px;font-family:var(--font-mono);font-size:13px;color:var(--ink-soft)}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .seg button{font:inherit;background:transparent;color:var(--ink-soft);border:0;padding:7px 12px;cursor:pointer}
+  .seg button+button{border-left:1px solid var(--line)}
+  .seg button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+  .slider{display:flex;align-items:center;gap:12px}
+  input[type=range]{flex:1;accent-color:var(--accent)}
+  .val{min-width:64px;text-align:right;color:var(--ink);font-weight:600}
+  label.chk{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+  input[type=checkbox]{accent-color:var(--ok);width:16px;height:16px}
+  canvas{display:block;width:100%;border-radius:6px}
+  #fi{aspect-ratio:16/9} #tr{aspect-ratio:16/4.2;margin-top:10px}
+  .readout{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:14px 0 4px}
+  .readout div{background:var(--bg);padding:10px 12px}
+  .readout .k{font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+  .readout .v{font-family:var(--font-mono);font-size:22px;font-weight:600;line-height:1.3}
+  .readout .s{font-family:var(--font-mono);font-size:11.5px;color:var(--muted)}
+  .c-surr{color:var(--surr)} .c-real{color:var(--real)} .c-ok{color:var(--ok)}
+  .verdict{font-family:var(--font-mono);font-size:13px;min-height:22px;margin:8px 0 0}
+  .meta{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);margin-top:6px}
+  footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+  footer a{color:var(--ink-soft)}
+  @media (max-width:640px){
+    .controls{grid-template-columns:1fr}
+    .readout{grid-template-columns:repeat(2,1fr)}
+    .demo{padding:14px}
+    #fi{aspect-ratio:4/3} #tr{aspect-ratio:16/8} #sc{aspect-ratio:1/1} #ps{aspect-ratio:4/3}
+    .readout .v{font-size:18px}
+  }
+
+  .lede{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin:-6px 0 22px}
+  .rc{display:grid;grid-template-columns:1fr auto auto;gap:10px 12px;align-items:center;margin-bottom:12px}
+  .rc input[type=search],.rc select{font:inherit;font-family:var(--font-mono);font-size:13px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+  .rc select{-webkit-appearance:none;appearance:none;padding-right:36px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2395A4BD' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:10px 6px}
+  :root[data-theme="light"] .rc select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23535B68' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  .rc input[type=search]:focus,.rc select:focus{outline:none;border-color:var(--accent)}
+  #count{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin:10px 0 4px}
+  .repo{padding:18px 0;border-top:1px solid var(--line)}
+  .repo h3{font-family:var(--font-display);font-size:19px;font-weight:500;line-height:1.3;margin-bottom:6px}
+  :root[data-theme="light"] .repo h3{font-weight:450}
+  .repo h3 a{color:var(--ink);text-decoration:none} .repo h3 a:hover{color:var(--accent)}
+  .repo p{font-size:15px;color:var(--ink-soft);margin-bottom:6px}
+  .project-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:var(--font-mono);font-size:11.5px;color:var(--muted)}
+  .empty{font-family:var(--font-mono);font-size:13px;color:var(--muted);padding:24px 0}
+  .empty a{color:var(--accent)}
+  #pager{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:13px}
+  #pager button{font:inherit;min-width:34px;height:32px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink-soft);cursor:pointer}
+  #pager button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+  #pager button[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+  #pager button:disabled{opacity:.35;cursor:default}
+  #pager .gap{color:var(--muted);padding:0 2px}
+  #pager .jump{margin-left:auto;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
+  #pager .jump input{font:inherit;width:64px;height:32px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+  @media (max-width:640px){ .rc{grid-template-columns:1fr} #pager .jump{margin-left:0} }
+  @media (max-width:480px){ .brand{white-space:nowrap} .nav-right{gap:12px} .nav-links{gap:14px} }
+  .cv-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+  .cv-head h1{margin-bottom:0}
+  .cv-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .cv-btn{font-family:var(--font-mono);font-size:12.5px;text-decoration:none;color:var(--ink-soft);border:1px solid var(--line);border-radius:6px;padding:9px 14px;transition:border-color .2s,color .2s}
+  .cv-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .cv-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+  .cv-btn.primary:hover{color:var(--bg);opacity:.9}
+  .cv-pages{display:flex;flex-direction:column;gap:18px;margin-bottom:48px}
+  .cv-page{position:relative}
+  .cv-page a{position:absolute;display:block}
+  .cv-page a:hover{background:rgba(31,58,95,.08);outline:1px solid rgba(31,58,95,.35)}
+  .cv-pages canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);box-shadow:0 2px 14px rgba(0,0,0,.12)}
+  .cv-loading{font-family:var(--font-mono);font-size:12px;color:var(--muted);padding:40px 0}
+  .cv-frame{border:1px solid var(--line);background:var(--bg-elev);margin-bottom:48px}
+  .cv-frame iframe{display:block;width:100%;aspect-ratio:8.5/11;border:0;background:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="./">L.Z. &mdash; '27</a>
+    <div class="nav-right">
+      <div class="nav-links"><a href="./">Home</a><a href="lab.html">Lab</a><a href="projects.html">Projects</a><a href="cv.html" aria-current="page">CV</a></div>
+      <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="cv-head">
+    <h1>CV</h1>
+    <div class="cv-actions">
+      <a class="cv-btn primary" href="cv.pdf" download="Peilin_Zhong_CV.pdf">Download PDF</a>
+      <a class="cv-btn" href="cv.pdf" target="_blank" rel="noopener">Open in new tab</a>
+    </div>
+  </div>
+  <div class="cv-pages" id="cvPages" aria-label="CV of Peilin (Larry) Zhong"><p class="cv-loading">Loading&hellip;</p></div>
+  <noscript><div class="cv-frame"><iframe src="cv.pdf" title="CV of Peilin (Larry) Zhong (PDF)"></iframe></div></noscript>
+</div>
+<script>
+  (function () {
+    const root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    const NEXT = { light: 'dark', dark: 'auto', auto: 'light' };
+    const LABEL = { light: 'Theme: light (click for dark)', dark: 'Theme: dark (click for auto)', auto: 'Theme: auto, light 9:00-21:00 (click for light)' };
+    function apply(mode) {
+      const h = new Date().getHours();
+      const eff = mode === 'auto' ? ((h >= 9 && h < 21) ? 'light' : 'dark') : mode;
+      root.setAttribute('data-mode', mode);
+      if (eff === 'light') root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+      btn.setAttribute('title', LABEL[mode]); btn.setAttribute('aria-label', LABEL[mode]);
+    }
+    let mode = root.getAttribute('data-mode') || 'light';
+    apply(mode);
+    btn.addEventListener('click', function () { mode = NEXT[mode] || 'light'; apply(mode); try { localStorage.setItem('theme', mode); } catch (e) {} });
+    setInterval(function () { if (mode === 'auto') apply('auto'); }, 60000);
+  })();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+  // draw each page of cv.pdf as an image at the width of the column (works on phones too, where an
+  // embedded PDF often shows nothing). If pdf.js cannot load, fall back to the browser's own PDF viewer.
+  (function () {
+    var box = document.getElementById('cvPages'), doc = null, lastW = 0;
+    function fallback() { box.innerHTML = '<div class="cv-frame"><iframe src="cv.pdf" title="CV of Peilin (Larry) Zhong (PDF)"></iframe></div>'; }
+    if (!window.pdfjsLib) return fallback();
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    function draw() {
+      var w = box.clientWidth; if (!doc || Math.abs(w - lastW) < 2) return; lastW = w;
+      var dpr = Math.min(window.devicePixelRatio || 1, 3), jobs = [];
+      for (var n = 1; n <= doc.numPages; n++) jobs.push(doc.getPage(n));
+      Promise.all(jobs).then(function (pages) {
+        var frag = document.createDocumentFragment();
+        return Promise.all(pages.map(function (pg, i) {
+          var v = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: w / v.width * dpr });
+          var wrap = document.createElement('div'); wrap.className = 'cv-page';
+          var c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+          c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'CV page ' + (i + 1));
+          wrap.appendChild(c); frag.appendChild(wrap);
+          // keep the PDF's links clickable: one transparent link over each link area, placed in % of the page
+          pg.getAnnotations().then(function (anns) {
+            anns.forEach(function (a) {
+              if (a.subtype !== 'Link' || !a.url) return;
+              var r = v.convertToViewportRectangle(a.rect), x = Math.min(r[0], r[2]), y = Math.min(r[1], r[3]);
+              var l = document.createElement('a'); l.href = a.url; l.target = '_blank'; l.rel = 'noopener'; l.title = a.url;
+              l.style.left = 100 * x / v.width + '%'; l.style.top = 100 * y / v.height + '%';
+              l.style.width = 100 * Math.abs(r[2] - r[0]) / v.width + '%'; l.style.height = 100 * Math.abs(r[3] - r[1]) / v.height + '%';
+              wrap.appendChild(l);
+            });
+          });
+          return pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+        })).then(function () { box.innerHTML = ''; box.appendChild(frag); });
+      }).catch(fallback);
+    }
+    pdfjsLib.getDocument('cv.pdf').promise.then(function (d) { doc = d; draw(); }).catch(fallback);
+    var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(draw, 200); });
+  })();
+</script>
+</body>
+</html>

@@ -123,7 +123,7 @@
   <nav>
     <a class="brand" href="./">L.Z. &mdash; '27</a>
     <div class="nav-right">
-      <div class="nav-links"><a href="./">Home</a><a href="lab.html" aria-current="page">Lab</a><a href="projects.html">Projects</a><a href="cv.pdf">CV</a></div>
+      <div class="nav-links"><a href="./">Home</a><a href="lab.html" aria-current="page">Lab</a><a href="projects.html">Projects</a><a href="cv.html">CV</a></div>
       <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -476,7 +476,9 @@ const BCI = [["BCI IV 2a",1,0.8379008939208142,0.6944444444444444,0.704187306706
   const sims = { I: makeCS('I'), II: makeCS('II') };
   const DT = 0.01, EVERY = 10, T = 1000;             // archive protocol: 1000 ms from rest, 0.1 ms samples
   const IMAX = 40, RMAX = 250;
-  let type = 'II', rho = 30, screen = false, live = null, simToken = 0, anim = null, lastSim = 0, shownToken = 0;
+  // shown = the request the chart and readouts display. It changes only when that request's simulation is done,
+  // so the dashed line, the blue dot, the red ring and the trace always move together.
+  let type = 'II', rho = 30, shown = { type: 'II', rho: 30 }, screen = false, live = null, simToken = 0, anim = null, lastSim = 0, shownToken = 0;
 
   const $ = id => document.getElementById(id);
   const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -493,7 +495,7 @@ const BCI = [["BCI IV 2a",1,0.8379008939208142,0.6944444444444444,0.704187306706
 
   function drawFI() {
     const { g, w, h } = setupCanvas($('fi'));
-    const cell = cells[type], L = 52, R = 14, Tm = 14, B = 40, pw = w - L - R, ph = h - Tm - B;
+    const cell = cells[shown.type], L = 52, R = 14, Tm = 14, B = 40, pw = w - L - R, ph = h - Tm - B;
     const X = I => L + pw * I / IMAX, Y = r => Tm + ph * (1 - r / RMAX);
     const ink = css('--ink-soft'), muted = css('--muted'), line = css('--line'), real = css('--real'), surr = css('--surr'), ok = css('--ok');
     const mono = '11px ' + (css('--font-mono') || 'monospace');
@@ -540,12 +542,12 @@ const BCI = [["BCI IV 2a",1,0.8379008939208142,0.6944444444444444,0.704187306706
     g.fillStyle = real; g.beginPath(); g.arc(lx + 9, ly + 18, 2.8, 0, 7); g.fill();
     g.fillStyle = ink; g.fillText('measured neuron', lx + 24, ly + 18);
     // the request
-    const I = cell.invert(rho), sv = interp(I, Array.from(cell.Ig), Array.from(cell.smon), 0, 0);
+    const rq = shown.rho, I = cell.invert(rq), sv = interp(I, Array.from(cell.Ig), Array.from(cell.smon), 0, 0);
     g.setLineDash([4, 4]); g.strokeStyle = muted; g.lineWidth = 1;
-    g.beginPath(); g.moveTo(L, Y(rho)); g.lineTo(X(I), Y(rho)); g.lineTo(X(I), Y(0)); g.stroke(); g.setLineDash([]);
+    g.beginPath(); g.moveTo(L, Y(rq)); g.lineTo(X(I), Y(rq)); g.lineTo(X(I), Y(0)); g.stroke(); g.setLineDash([]);
     g.fillStyle = surr; g.beginPath(); g.arc(X(I), Y(sv), 5, 0, 7); g.fill();
     // ring = last simulated result, drawn at the current it was simulated at; it stays put while the next one runs
-    if (live && live.type === type) {
+    if (live && live.type === shown.type) {
       g.strokeStyle = real; g.lineWidth = 2.4; g.beginPath(); g.arc(X(live.I), Y(live.rate), 6.5, 0, 7); g.stroke();
     }
   }
@@ -571,24 +573,24 @@ const BCI = [["BCI IV 2a",1,0.8379008939208142,0.6944444444444444,0.704187306706
   }
 
   function readouts() {
-    const cell = cells[type], I = cell.invert(rho), sv = interp(I, Array.from(cell.Ig), Array.from(cell.smon), 0, 0);
-    $('rhoVal').textContent = rho + ' Hz'; $('oReq').textContent = rho + ' Hz';
+    const cell = cells[shown.type], rq = shown.rho, I = cell.invert(rq), sv = interp(I, Array.from(cell.Ig), Array.from(cell.smon), 0, 0);
+    $('rhoVal').textContent = rho + ' Hz'; $('oReq').textContent = rq + ' Hz';
     $('oI').textContent = fmt(I, 2);
-    $('oS').textContent = fmt(sv) + ' Hz'; $('oSe').textContent = 'claims error ' + fmt(Math.abs(sv - rho)) + ' Hz';
-    if (live && live.type === type) {
+    $('oS').textContent = fmt(sv) + ' Hz'; $('oSe').textContent = 'claims error ' + fmt(Math.abs(sv - rq)) + ' Hz';
+    if (live && live.type === shown.type) {
       if (Math.abs(live.I - I) < 1e-9) {
         $('oR').textContent = fmt(live.rate) + ' Hz';
-        const e = live.rate - rho; $('oRe').textContent = 'actual error ' + (e > 0 ? '+' : '') + fmt(e) + ' Hz';
+        const e = live.rate - rq; $('oRe').textContent = 'actual error ' + (e > 0 ? '+' : '') + fmt(e) + ' Hz';
       }                                   // otherwise keep the previous numbers until the new run finishes
     } else { $('oR').textContent = '…'; $('oRe').textContent = 'simulating'; }
     const v = $('verdict');
     if (!screen) { v.innerHTML = '&nbsp;'; return; }
-    if (feasible(cell, rho)) { v.className = 'verdict c-ok'; v.textContent = '✓ screen: ' + rho + ' Hz is on the real curve, request passes'; }
-    else { v.className = 'verdict c-real'; v.textContent = '✗ screen: no constant current gives ' + rho + ' Hz on this neuron, request refused before stimulating'; }
+    if (feasible(cell, rq)) { v.className = 'verdict c-ok'; v.textContent = '✓ screen: ' + rq + ' Hz is on the real curve, request passes'; }
+    else { v.className = 'verdict c-real'; v.textContent = '✗ screen: no constant current gives ' + rq + ' Hz on this neuron, request refused before stimulating'; }
   }
 
   function simulate() {
-    const token = ++simToken, t = type, I = cells[t].invert(rho);
+    const token = ++simToken, t = type, r = rho, I = cells[t].invert(r);
     if (anim) cancelAnimationFrame(anim);
     setTimeout(() => {
       if (token !== simToken) return;
@@ -596,7 +598,7 @@ const BCI = [["BCI IV 2a",1,0.8379008939208142,0.6944444444444444,0.704187306706
       const V = sims[t].run(I, T, DT, EVERY);
       const ms = performance.now() - t1;
       if (token < shownToken) return;     // a finished run is real data for its own current: keep it unless a newer one is already shown
-      shownToken = token;
+      shownToken = token; shown = { type: t, rho: r };
       live = { type: t, I, V, rate: archiveRate(V, DT * EVERY, T, 700) };
       $('meta').textContent = 'Simulated just now in your browser: ' + (Math.round(T / DT)).toLocaleString() + ' RK4 steps from rest at I = ' + fmt(I, 2) + ' µA/cm² (' + Math.round(ms) + ' ms). Rate = spikes crossing 0 mV in the last 700 ms.';
       readouts(); drawFI();
@@ -607,7 +609,7 @@ const BCI = [["BCI IV 2a",1,0.8379008939208142,0.6944444444444444,0.704187306706
     }, 60);
   }
 
-  function update(resim) { readouts(); drawFI(); if (resim) simulate(); }
+  function update(resim) { if (resim) { $('rhoVal').textContent = rho + ' Hz'; simulate(); } else { readouts(); drawFI(); } }
 
   document.querySelectorAll('#surrogate .seg button').forEach(b => b.addEventListener('click', () => {
     type = b.dataset.type; document.querySelectorAll('#surrogate .seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
