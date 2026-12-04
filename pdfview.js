@@ -64,14 +64,13 @@
     });
   }
 
-  // Page colours. In the dark theme the pages are drawn in the site's colours (light text on the raised background)
-  // instead of as a white sheet; the button beside "Open in new tab" switches the pages alone between the two, for
-  // readers who want a white page in the dark theme (or the reverse). That choice is kept in localStorage.
+  // Page colours. The pages are white sheets by default, in either theme; the button beside "Open in new tab" draws
+  // them in the site's dark colours instead (light text on the raised background), or back. The choice is kept in
+  // localStorage, so every PDF page follows it.
   var KEY = 'pdf-theme', modeBtn = document.querySelector('.pdf-mode'), shownMode = null;
   function pdfMode() {
     var s = null; try { s = localStorage.getItem(KEY); } catch (e) {}
-    if (s === 'light' || s === 'dark') return s;
-    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    return s === 'dark' ? 'dark' : 'light';
   }
   function applyMode() {
     var m = pdfMode();
@@ -82,11 +81,8 @@
     }
     return m;
   }
-  function pageColors() {
-    if (pdfMode() !== 'dark') return null;
-    var cs = getComputedStyle(document.documentElement);
-    return { background: cs.getPropertyValue('--bg-elev').trim() || '#161B22', foreground: cs.getPropertyValue('--ink').trim() || '#E6EDF3' };
-  }
+  // dark pages use the dark theme's colours whichever theme is on
+  function pageColors() { return pdfMode() === 'dark' ? { background: '#161B22', foreground: '#E6EDF3' } : null; }
   // pdf.js recolours images too, so in dark colours each picture is copied back from a normal rendering of the page:
   // its place on the page is found by following the drawing operations' transforms up to each image.
   function imageRects(ol, vp) {
@@ -194,10 +190,8 @@
   }
   pdfjsLib.getDocument(src).promise.then(function (d) { doc = d; draw(); }).catch(fallback);
   var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(draw, 200); });
-  // redraw when the page colours change: the site theme switched (and no choice of the pages' own), the pages' button,
-  // or the choice made in another tab
+  // redraw when the page colours change: the button, or the choice made in another tab
   function recolour() { if (pdfMode() !== shownMode) { lastW = 0; draw(); } }
-  new MutationObserver(recolour).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   addEventListener('storage', function (e) { if (e.key === KEY) recolour(); });
   if (modeBtn) modeBtn.addEventListener('click', function () {
     try { localStorage.setItem(KEY, pdfMode() === 'dark' ? 'light' : 'dark'); } catch (e) {}
