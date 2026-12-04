@@ -88,7 +88,9 @@
   .tip{position:fixed;pointer-events:none;z-index:10;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft);line-height:1.5;display:none;box-shadow:0 4px 14px rgba(0,0,0,.12)}
   #sc{aspect-ratio:16/10} #ps{aspect-ratio:16/8} #fsc{aspect-ratio:16/10} #fsp{aspect-ratio:16/5}
   .meta a{color:var(--ink-soft)} .meta a:hover{color:var(--accent)}
-  .embed{display:block;width:100%;height:min(82vh,780px);border:1px solid var(--line);border-radius:8px;background:var(--bg);margin-top:14px}
+  /* embedded site: laid out at the visitor's own window size, then scaled down to the column (see the script at the end) */
+  .embed-box{position:relative;width:100%;height:min(82vh,780px);overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin-top:14px}
+  .embed-box .embed{position:absolute;top:0;left:0;width:100%;height:100%;border:0;transform-origin:0 0}
   table.rtab{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:12.5px;margin-top:12px}
   table.rtab td,table.rtab th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
   table.rtab th{font-weight:500;color:var(--muted);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
@@ -180,7 +182,7 @@
   <section class="demo" id="rdimc">
     <div class="kicker">1 &middot; Dynamics &middot; with Ryan Gong &middot; <a href="/RDIMC/">site</a> &middot; <a href="https://github.com/Larryzpl123/RDIMC">repo</a></div>
     <h2>Rotational dynamics in motor cortex</h2>
-    <iframe class="embed" src="/RDIMC/" title="Rotational dynamics in motor cortex (the project's site)" loading="lazy"></iframe>
+    <div class="embed-box"><iframe class="embed" src="/RDIMC/" title="Rotational dynamics in motor cortex (the project's site)" loading="lazy"></iframe></div>
     <div class="meta"><a href="/RDIMC/" target="_blank" rel="noopener">Open the full site &#8599;</a></div>
   </section>
 
@@ -1185,6 +1187,22 @@ document.querySelectorAll('details.caveats').forEach(function (d) {
     };
     ['input', 'change', 'click'].forEach(ev => sec.addEventListener(ev, write, true));
   });
+})();
+</script>
+<script>
+// embedded sites look as they do in a full tab: each is laid out at the size of the visitor's own window
+// (any width and height) and scaled down to fit the column, so nothing that fits on the visitor's screen is cut off
+(function () {
+  const boxes = document.querySelectorAll('.embed-box');
+  function fit() {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    boxes.forEach(box => {
+      const f = box.querySelector('iframe'), s = Math.min(1, box.clientWidth / vw);
+      f.style.width = vw + 'px'; f.style.height = vh + 'px'; f.style.transform = 'scale(' + s + ')';
+      box.style.height = Math.round(vh * s) + 'px';
+    });
+  }
+  fit(); addEventListener('resize', fit);
 })();
 </script>
 <script src="rail.js"></script>
