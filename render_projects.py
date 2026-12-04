@@ -7,7 +7,12 @@ written into the HTML between <!--REPOS--> ... <!--/REPOS--> (and the count, pag
 In a browser, stats.js then redraws the list from live data, so stars, forks and dates are always current;
 the snapshot only has to be close enough not to make the page jump.
 
-Mirrors stats.js: forks are left out, newest push first, 12 per page, the same row format and columns.
+Mirrors stats.js: forks are left out, newest update first, 12 per page, the same row format and columns.
+
+"Updated" is the date of the newest commit that is not one of this site's own automatic commits (the daily
+workflow adds a 404 page and the theme settings to every project site, which would otherwise make every repo look
+freshly updated). Those dates are written to repo-dates.json, which stats.js reads; a repo whose last push is newer
+than its entry there is looked up again in the browser.
 
     python3 render_projects.py           fetch and rewrite (run by the pre-commit hook)
 If GitHub cannot be reached, the existing snapshot is kept and the script exits 0 (it never blocks a commit).
@@ -15,13 +20,20 @@ If GitHub cannot be reached, the existing snapshot is kept and the script exits 
 import datetime as dt
 import html
 import json
+import os
 import re
+import subprocess
 import sys
 import urllib.request
 from pathlib import Path
 
 USER, PER = "Larryzpl123", 12
 PAGE = Path(__file__).resolve().parent / "projects.html"
+DATES = Path(__file__).resolve().parent / "repo-dates.json"
+# Repositories that are plumbing for this site, not projects. Keep in step with HIDE in stats.js.
+HIDE = {"site-theme"}
+# Commit messages of this site's automatic commits (.github/workflows/project-404.yml). Keep in step with stats.js.
+BOT_MESSAGES = {"Show the site's 404 page", "Use the main site's look for this page", "Update the site theme"}
 FORK = "\ue000\ue001"   # two characters wide when columns are measured; drawn as the fork icon (same as stats.js)
 FORK_SVG = ('<svg class="fork" viewBox="0 0 16 16" role="img" aria-label="forks"><circle cx="4" cy="3" r="1.6"/>'
             '<circle cx="12" cy="3" r="1.6"/><circle cx="8" cy="13" r="1.6"/>'
@@ -29,18 +41,59 @@ FORK_SVG = ('<svg class="fork" viewBox="0 0 16 16" role="img" aria-label="forks"
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
+def token():
+    """A GitHub token if one is at hand (raises the API limit from 60 to 5000 an hour); none is needed."""
+    t = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if t:
+        return t
+    try:
+        return subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, timeout=5).stdout.strip() or None
+    except Exception:
+        return None
+
+
+TOKEN = token()
+
+
+def gh_get(url):
+    headers = {"User-Agent": "render_projects.py", "Accept": "application/vnd.github+json"}
+    if TOKEN:
+        headers["Authorization"] = "Bearer " + TOKEN
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=8) as r:
+        return json.load(r)
+
+
 def fetch():
     out, page = [], 1
     while page <= 10:
-        req = urllib.request.Request("https://api.github.com/users/%s/repos?per_page=100&type=owner&page=%d" % (USER, page),
-                                     headers={"User-Agent": "render_projects.py", "Accept": "application/vnd.github+json"})
-        with urllib.request.urlopen(req, timeout=8) as r:
-            batch = json.load(r)
+        batch = gh_get("https://api.github.com/users/%s/repos?per_page=100&type=owner&page=%d" % (USER, page))
         out += batch
         if len(batch) < 100:
             break
         page += 1
-    return [x for x in out if not x.get("fork")]
+    return [x for x in out if not x.get("fork") and x["name"] not in HIDE]
+
+
+def real_updates(repos):
+    """name -> {"pushed": pushed_at, "updated": date of the newest commit that is not an automatic one}.
+    Entries whose pushed_at has not changed are reused, so a commit costs one API call per repo pushed since."""
+    try:
+        old = json.loads(DATES.read_text(encoding="utf-8"))
+    except Exception:
+        old = {}
+    out = {}
+    for r in repos:
+        o = old.get(r["name"])
+        if o and o.get("pushed") == r["pushed_at"]:
+            out[r["name"]] = o
+            continue
+        try:
+            commits = gh_get("https://api.github.com/repos/%s/%s/commits?per_page=30" % (USER, r["name"]))
+        except Exception:
+            continue   # empty repo or no network: stats.js and build() fall back to pushed_at
+        mine = next((c for c in commits if c["commit"]["message"].split("\n")[0].strip() not in BOT_MESSAGES), None)
+        out[r["name"]] = {"pushed": r["pushed_at"], "updated": mine["commit"]["committer"]["date"] if mine else r["pushed_at"]}
+    return out
 
 
 def date_fixed(iso):
@@ -51,7 +104,8 @@ def date_fixed(iso):
 def row_cells(r):
     sf = "  ".join(x for x in [("%d ★" % r["stargazers_count"]) if r["stargazers_count"] else "",
                                ("%d %s" % (r["forks_count"], FORK)) if r["forks_count"] else ""] if x)
-    return [sf, "Updated " + date_fixed(r["pushed_at"]) if r.get("pushed_at") else "", r.get("language") or ""]
+    when = r.get("updated") or r.get("pushed_at")
+    return [sf, "Updated " + date_fixed(when) if when else "", r.get("language") or ""]
 
 
 def meta_html(cells, cols):
@@ -88,12 +142,12 @@ def title_html(r):
     site = site_url(r)
     if not site:
         return '<a href="%s" target="_blank" rel="noopener">%s</a>' % (html.escape(r["html_url"]), html.escape(r["name"]))
-    return ('<a href="%s">%s</a><a class="code" href="%s" target="_blank" rel="noopener" title="Code on GitHub">Code</a>'
+    return ('<a href="%s">%s</a><a class="code" href="%s" target="_blank" rel="noopener" title="Repository on GitHub">Repo</a>'
             % (html.escape(site), html.escape(r["name"]), html.escape(r["html_url"])))
 
 
 def build(repos):
-    repos = sorted(repos, key=lambda r: r.get("pushed_at") or "", reverse=True)
+    repos = sorted(repos, key=lambda r: r.get("updated") or r.get("pushed_at") or "", reverse=True)
     table = [row_cells(r) for r in repos]
     w = [max(len(row[j]) for row in table) for j in range(3)]
     cols = " ".join("%dch" % (x + 3 if k < 2 else x) for k, x in enumerate(w))
@@ -138,6 +192,13 @@ def main():
     except Exception as e:  # offline, rate limit, ...: keep the old snapshot
         print("render_projects.py: GitHub not reachable (%s); snapshot left as it is" % e)
         return 0
+    dates = real_updates(repos)
+    for r in repos:
+        r["updated"] = (dates.get(r["name"]) or {}).get("updated")
+    text = json.dumps(dates, indent=1, sort_keys=True) + "\n"
+    if not DATES.exists() or DATES.read_text(encoding="utf-8") != text:
+        DATES.write_text(text, encoding="utf-8")
+        print("updated  repo-dates.json")
     rows, count, pager = build(repos)
     doc = PAGE.read_text(encoding="utf-8")
     new = put(put(put(put(doc, "REPOS", rows), "COUNT", count), "PAGER", pager), "TOPICS", topics_html(repos))

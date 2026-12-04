@@ -20,19 +20,41 @@
   }
   function getJSON(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
 
+  // Repositories that are plumbing for this site, not projects; and the messages of the site's own automatic commits
+  // (.github/workflows/project-404.yml), which must not count as updates. Keep both in step with render_projects.py.
+  var HIDE = ['site-theme'];
+  var BOT_MESSAGES = ["Show the site's 404 page", "Use the main site's look for this page", "Update the site theme"];
+  var GH_KEY = 'stats-gh-v4';
+  // "Updated" = the newest commit that is not an automatic one. repo-dates.json (written by render_projects.py) has it
+  // for every repo as of the last site build; a repo pushed since then is looked up here (one request, cached).
+  function realDates(list) {
+    return fetch('/repo-dates.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (known) {
+      return Promise.all(list.map(function (r) {
+        var k = known[r.name];
+        if (k && k.pushed === r.pushed) { r.updated = k.updated; return; }
+        return cached('stats-upd-v1-' + r.name + '-' + r.pushed, function () {
+          return getJSON('https://api.github.com/repos/' + USER + '/' + r.name + '/commits?per_page=30').then(function (cs) {
+            var mine = cs.filter(function (c) { return BOT_MESSAGES.indexOf(c.commit.message.split('\n')[0].trim()) < 0; })[0];
+            return mine ? mine.commit.committer.date : r.pushed;
+          });
+        }).then(function (d) { r.updated = d; }, function () { r.updated = r.pushed; });
+      })).then(function () { return list; });
+    });
+  }
   function ghRepos() {
-    return cached('stats-gh-v3', function () {
+    return cached(GH_KEY, function () {
       var out = [];
       function page(p) {
         return getJSON('https://api.github.com/users/' + USER + '/repos?per_page=100&type=owner&page=' + p).then(function (a) {
           a.forEach(function (x) {
+            if (HIDE.indexOf(x.name) >= 0) return;
             out.push({ name: x.name, url: x.html_url, pages: !!x.has_pages, desc: x.description || '', lang: x.language || '', pushed: x.pushed_at,
                        stars: x.stargazers_count || 0, forks: x.forks_count || 0, fork: !!x.fork, topics: x.topics || [] });
           });
           return a.length === 100 && p < 10 ? page(p + 1) : out;
         });
       }
-      return page(1);
+      return page(1).then(realDates);
     });
   }
   function zenodo(id) {
@@ -80,7 +102,7 @@
       return '<span class="st">' + h + '</span>';
     }).join('');
   }
-  function repoCells(r) { return [[r.stars > 0 ? r.stars + ' \u2605' : '', r.forks > 0 ? r.forks + ' ' + FORK : ''].filter(Boolean).join('  '), r.pushed ? 'Updated ' + fmtDateFixed(r.pushed) : '', r.lang]; }
+  function repoCells(r) { return [[r.stars > 0 ? r.stars + ' \u2605' : '', r.forks > 0 ? r.forks + ' ' + FORK : ''].filter(Boolean).join('  '), (r.updated || r.pushed) ? 'Updated ' + fmtDateFixed(r.updated || r.pushed) : '', r.lang]; }
   // line columns up across every row in a group: each column gets the width of its longest entry (monospace font),
   // and a column that is empty in every row is dropped
   function widths(table) {         // table = array of rows of strings
@@ -255,7 +277,7 @@
             if (!r) throw new Error('no repo');
             meta.__cells = repoCells(r); meta.innerHTML = cells(meta.__cells);
           };
-          var gc = cacheGet('stats-gh-v2');
+          var gc = cacheGet(GH_KEY);
           if (gc) { try { renderR(gc); } catch (e) { meta.remove(); } }
           else jobs.push(ghRepos().then(renderR).catch(function () { meta.remove(); }));
         }
@@ -315,8 +337,9 @@
         var topics = (r.topics || []).join(' ');
         return !q || (r.name + ' ' + r.desc + ' ' + topics + ' ' + topics.replace(/-/g, ' ')).toLowerCase().indexOf(q) >= 0;
       });
-      var by = { pushed: function (a, b) { return b.pushed.localeCompare(a.pushed); },
-                 stars: function (a, b) { return b.stars - a.stars || b.pushed.localeCompare(a.pushed); },
+      var when = function (r) { return r.updated || r.pushed || ''; };
+      var by = { pushed: function (a, b) { return when(b).localeCompare(when(a)); },
+                 stars: function (a, b) { return b.stars - a.stars || when(b).localeCompare(when(a)); },
                  name: function (a, b) { return a.name.toLowerCase().localeCompare(b.name.toLowerCase()); } };
       return list.sort(by[state.sort]);
     }
@@ -333,11 +356,11 @@
       $('count').textContent = list.length + (list.length === 1 ? ' repository' : ' repositories');
       var slice = list.slice((state.page - 1) * PER, state.page * PER);
       root.innerHTML = slice.length ? slice.map(function (r) {
-        // a repo with its own Pages site opens that site (its README page or its own index); a small Code button keeps the repo
+        // a repo with its own Pages site opens that site (its README page or its own index); a small Repo button keeps the repo
         // one click away. Same rule as render_projects.py.
         var site = r.pages ? (r.name.toLowerCase() === 'larryzpl123.github.io' ? 'https://larryzpl123.github.io/' : 'https://larryzpl123.github.io/' + r.name + '/') : '';
         return '<article class="repo"><h3>' + (site
-            ? '<a href="' + esc(site) + '">' + esc(r.name) + '</a><a class="code" href="' + esc(r.url) + '" target="_blank" rel="noopener" title="Code on GitHub">Code</a>'
+            ? '<a href="' + esc(site) + '">' + esc(r.name) + '</a><a class="code" href="' + esc(r.url) + '" target="_blank" rel="noopener" title="Repository on GitHub">Repo</a>'
             : '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a>') +
 '</h3>' +
           (r.desc ? '<p>' + esc(r.desc) + '</p>' : '') + '<div class="project-meta">' + cells(repoCells(r)) + '</div></article>';
