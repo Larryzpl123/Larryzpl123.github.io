@@ -129,6 +129,9 @@
     var over = rows.some(function (r) {
       var card = r.closest('.project'); if (!card || !r.firstElementChild) return false;
       var cs = getComputedStyle(card), room = card.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      // a paper row shares its line with the Expand button: the row has to leave room for it
+      var line = r.parentElement, btn = line && line.classList.contains('meta-line') && line.querySelector('.details-btn');
+      if (btn) room -= btn.getBoundingClientRect().width + (parseFloat(getComputedStyle(line).columnGap) || 0);
       var a = r.firstElementChild.getBoundingClientRect(), b = r.lastElementChild.getBoundingClientRect();
       return b.right - a.left > room + 1;
     });
@@ -219,7 +222,8 @@
             var date = z.date ? fmtDateFixed(z.date) : '', ver = z.version ? 'v' + z.version : '';
             var ic = function (k, x) { return x > 0 ? k + ' ' + x.toLocaleString() : ''; };
             meta.__full = [n(cited, 'citation'), n(z.views, 'view'), n(z.downloads, 'download'), date, ver];
-            meta.__compact = [ic(CITE, cited), ic(VIEW, z.views), ic(DOWN, z.downloads), date, ver];
+            // the compact row also leaves out the version (still in the citation under Expand), so Expand fits beside it
+            meta.__compact = [ic(CITE, cited), ic(VIEW, z.views), ic(DOWN, z.downloads), date];
             meta.__cells = meta.__full;
             meta.innerHTML = cells(meta.__cells);
             // Expand: what does not fit on the row
