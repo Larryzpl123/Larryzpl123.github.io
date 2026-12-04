@@ -177,6 +177,11 @@ PAGE = """<!DOCTYPE html>
   .pdf-mode[hidden]{{display:none}}
   .pdf-mode svg{{width:16px;height:16px;display:none}}
   .pdf-mode[data-mode="dark"] svg.icon-moon,.pdf-mode[data-mode="light"] svg.icon-sun{{display:block}}
+  /* the button takes the colours of the page it sits on: a white page gets a light button, a dark page a dark one */
+  .pdf-mode[data-mode="light"]{{background:#fff;border-color:#D5DAE1;color:#535B68}}
+  .pdf-mode[data-mode="light"]:hover{{border-color:#1F3A5F;color:#1F3A5F}}
+  .pdf-mode[data-mode="dark"]{{background:#161B22;border-color:#30363D;color:#C9D1D9}}
+  .pdf-mode[data-mode="dark"]:hover{{border-color:#79A8FF;color:#79A8FF}}
   .pdf-pages{{display:flex;flex-direction:column;gap:18px;margin-bottom:48px}}
   .pdf-page{{position:relative}}
   .pdf-page a{{position:absolute;display:block;z-index:3}}
