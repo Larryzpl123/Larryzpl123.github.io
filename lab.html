@@ -86,7 +86,9 @@
   button.plain{font:inherit;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink-soft);padding:7px 12px;cursor:pointer}
   button.plain:hover{border-color:var(--accent);color:var(--accent)}
   .tip{position:fixed;pointer-events:none;z-index:10;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft);line-height:1.5;display:none;box-shadow:0 4px 14px rgba(0,0,0,.12)}
-  #sc{aspect-ratio:16/10} #ps{aspect-ratio:16/8}
+  #sc{aspect-ratio:16/10} #ps{aspect-ratio:16/8} #fsc{aspect-ratio:16/10} #fsp{aspect-ratio:16/5}
+  .meta a{color:var(--ink-soft)} .meta a:hover{color:var(--accent)}
+  .embed{display:block;width:100%;height:min(82vh,780px);border:1px solid var(--line);border-radius:8px;background:var(--bg);margin-top:14px}
   table.rtab{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:12.5px;margin-top:12px}
   table.rtab td,table.rtab th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
   table.rtab th{font-weight:500;color:var(--muted);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
@@ -124,7 +126,7 @@
     .controls{grid-template-columns:1fr}
     .readout{grid-template-columns:repeat(2,1fr)}
     .demo{padding:14px}
-    #fi{aspect-ratio:4/3} #tr{aspect-ratio:16/8} #sc{aspect-ratio:1/1} #ps{aspect-ratio:4/3}
+    #fi{aspect-ratio:4/3} #tr{aspect-ratio:16/8} #sc{aspect-ratio:1/1} #ps{aspect-ratio:4/3} #fsc{aspect-ratio:1/1} #fsp{aspect-ratio:4/3}
     .readout .v{font-size:18px}
   }
   /* same frame and top bar as the home page, so the logo and menu do not move between pages */
@@ -142,11 +144,13 @@
 </style>
 </head>
 <body>
-  <nav class="rail" aria-label="Demos" data-spy style="--n:3">
+  <nav class="rail" aria-label="Demos" data-spy style="--n:5">
     <span class="rail-track" aria-hidden="true"><span class="rail-fill"></span></span>
-    <a href="#surrogate"><b>Write side</b><span>I</span><i></i></a>
-    <a href="#bci"><b>Read side</b><span>II</span><i></i></a>
-    <a href="#comb"><b>Rhythm</b><span>III</span><i></i></a>
+    <a href="#rdimc"><b>Dynamics</b><span>I</span><i></i></a>
+    <a href="#flyvis"><b>Ground truth</b><span>II</span><i></i></a>
+    <a href="#surrogate"><b>Write side</b><span>III</span><i></i></a>
+    <a href="#bci"><b>Read side</b><span>IV</span><i></i></a>
+    <a href="#comb"><b>Rhythm</b><span>V</span><i></i></a>
   </nav>
 
 <div class="wrap">
@@ -165,14 +169,45 @@
   <h1>Explorables</h1>
   <p class="lede">Interactive demos of my computational neuroscience research, simulated live in your browser.</p>
   <ol class="toc">
+    <li><a href="#rdimc">Dynamics: rotational dynamics in motor cortex</a></li>
+    <li><a href="#flyvis">Ground truth: does a classifier-free separability index track real decodability?</a></li>
     <li><a href="#surrogate">Write side: ask a neuron for a firing rate</a></li>
     <li><a href="#bci">Read side: 75 subjects, three cohorts</a></li>
     <li><a href="#comb">Rhythm: a gamma peak under a theta comb</a></li>
   </ol>
   
 
+  <section class="demo" id="rdimc">
+    <div class="kicker">1 &middot; Dynamics &middot; with Ryan Gong &middot; <a href="/RDIMC/">site</a> &middot; <a href="https://github.com/Larryzpl123/RDIMC">repo</a></div>
+    <h2>Rotational dynamics in motor cortex</h2>
+    <iframe class="embed" src="/RDIMC/" title="Rotational dynamics in motor cortex (the project's site)" loading="lazy"></iframe>
+    <div class="meta"><a href="/RDIMC/" target="_blank" rel="noopener">Open the full site &#8599;</a></div>
+  </section>
+
+  <section class="demo" id="flyvis">
+    <div class="kicker">2 &middot; Ground truth &middot; <a href="https://github.com/Larryzpl123/flyvis-separability">repo</a></div>
+    <h2>Does a classifier-free separability index track real decodability?</h2>
+    <div class="controls">
+      <span>Networks</span>
+      <div class="chips" id="fNets"></div>
+    </div>
+    <canvas id="fsc" aria-label="Separability index against decoding kappa for 45 lesions in three flyvis networks"></canvas>
+    <table class="rtab" id="ftab"></table>
+    <div class="controls" style="margin-top:26px">
+      <span>Targeted cut</span>
+      <div class="chips" id="fSet"></div>
+      <span>Network</span>
+      <div class="seg" role="group" aria-label="Network" id="fNet" style="justify-self:start">
+        <button type="button" data-net="000" aria-pressed="false">000</button>
+        <button type="button" data-net="001" aria-pressed="true">001</button>
+      </div>
+    </div>
+    <canvas id="fsp" aria-label="A targeted lesion against three random lesions of the same size"></canvas>
+    <div class="verdict" id="fOut">&nbsp;</div>
+  </section>
+
   <section class="demo" id="surrogate">
-    <div class="kicker">1 · Write side · <a href="https://doi.org/10.5281/zenodo.21645655">preprint</a></div>
+    <div class="kicker">3 &middot; Write side &middot; <a href="https://doi.org/10.5281/zenodo.21645655">preprint</a></div>
     <h2>Ask a neuron for a firing rate</h2>
     <button type="button" class="plain demo-btn" data-demo="surrogate" aria-pressed="false">&#9654; Demo</button>
     
@@ -210,7 +245,7 @@
   </section>
 
   <section class="demo" id="bci">
-    <div class="kicker">2 &middot; Read side &middot; <a href="https://doi.org/10.5281/zenodo.21538627">preprint</a></div>
+    <div class="kicker">4 &middot; Read side &middot; <a href="https://doi.org/10.5281/zenodo.21538627">preprint</a></div>
     <h2>75 subjects, three cohorts</h2>
     <button type="button" class="plain demo-btn" data-demo="bci" aria-pressed="false">&#9654; Demo</button>
     <div class="controls">
@@ -234,7 +269,7 @@
   </section>
 
   <section class="demo" id="comb">
-    <div class="kicker">3 &middot; Rhythm &middot; <a href="https://doi.org/10.5281/zenodo.21272958">preprint</a></div>
+    <div class="kicker">5 &middot; Rhythm &middot; <a href="https://doi.org/10.5281/zenodo.21272958">preprint</a></div>
     <h2>A gamma peak under a theta comb</h2>
     <button type="button" class="plain demo-btn" data-demo="comb" aria-pressed="false">&#9654; Demo</button>
     <div class="controls">
@@ -265,7 +300,7 @@
       </ul></details>
   </section>
 
-  <footer>1: Connor-Stevens neuron, kinetics from Fehrman &amp; Meliza (2024), RK4 at 0.01 ms in your browser; measured curve from the preprint&rsquo;s code release (<a href="https://doi.org/10.5281/zenodo.21645655">10.5281/zenodo.21645655</a>). 2: per-subject values from the analysis archive (<a href="https://doi.org/10.5281/zenodo.21537476">10.5281/zenodo.21537476</a>); correlations and intervals recomputed live. 3: spike generator, Welch spectrum, prominence statistics and Poisson surrogates ported from the CA1 archive (<a href="https://doi.org/10.5281/zenodo.21265445">10.5281/zenodo.21265445</a>).</footer>
+  <footer>1: the project&rsquo;s own site, a linear-algebra class project with Ryan Gong (<a href="https://github.com/Larryzpl123/RDIMC">github.com/Larryzpl123/RDIMC</a>). 2: per-lesion values from the repository&rsquo;s results (step5_all_models.csv, step6_both_models.csv; <a href="https://github.com/Larryzpl123/flyvis-separability">github.com/Larryzpl123/flyvis-separability</a>), each lesion averaged over its three noise draws; correlations recomputed live. 3: Connor-Stevens neuron, kinetics from Fehrman &amp; Meliza (2024), RK4 at 0.01 ms in your browser; measured curve from the preprint&rsquo;s code release (<a href="https://doi.org/10.5281/zenodo.21645655">10.5281/zenodo.21645655</a>). 4: per-subject values from the analysis archive (<a href="https://doi.org/10.5281/zenodo.21537476">10.5281/zenodo.21537476</a>); correlations and intervals recomputed live. 5: spike generator, Welch spectrum, prominence statistics and Poisson surrogates ported from the CA1 archive (<a href="https://doi.org/10.5281/zenodo.21265445">10.5281/zenodo.21265445</a>).</footer>
 <div class="tip" id="tip"></div>
 </div>
 
@@ -501,6 +536,7 @@ const CA1 = (function () {
 
 
 const FI = {"CSI": [[0.0, 0.0], [2.0, 0.0], [4.0, 0.0], [6.0, 0.0], [8.0, 0.0], [8.1, 0.0], [8.2, 2.86], [8.3, 4.29], [8.4, 5.71], [8.5, 7.14], [8.6, 8.57], [8.7, 10.0], [8.8, 11.43], [8.9, 12.86], [9.0, 14.29], [9.1, 15.71], [10.0, 27.14], [12.0, 50.0], [14.0, 68.57], [16.0, 87.14], [18.0, 102.86], [20.0, 117.14], [22.0, 132.86], [24.0, 145.71], [26.0, 157.14], [28.0, 168.57], [30.0, 180.0], [32.0, 188.57], [34.0, 198.57], [36.0, 207.14], [38.0, 215.71], [40.0, 222.86]], "CSII": [[0.0, 0.0], [2.0, 0.0], [4.0, 0.0], [6.0, 0.0], [7.1, 0.0], [7.12, 0.0], [7.14, 0.0], [7.16, 67.14], [7.18, 70.0], [7.2, 72.86], [7.22, 74.29], [7.24, 75.71], [7.26, 77.14], [7.28, 78.57], [7.3, 77.14], [8.0, 94.29], [10.0, 115.71], [12.0, 131.43], [14.0, 144.29], [16.0, 155.71], [18.0, 165.71], [20.0, 175.71], [22.0, 184.29], [24.0, 191.43], [26.0, 198.57], [28.0, 205.71], [30.0, 211.43], [32.0, 218.57], [34.0, 222.86], [36.0, 230.0], [38.0, 235.71], [40.0, 240.0]]};
+const FLY = {"les":[["000",0.05,0,1.0335,0.6444],["000",0.05,1,1.0278,0.7407],["000",0.05,2,0.5958,0.0444],["000",0.1,0,1.2348,0.8],["000",0.1,1,0.8148,0.3259],["000",0.1,2,0.6587,0.163],["000",0.15,0,0.7253,0.4074],["000",0.15,1,0.4516,0.1185],["000",0.15,2,0.6333,0.1926],["000",0.2,0,0.8275,0.6],["000",0.2,1,0.4306,0.0296],["000",0.2,2,0.9525,0.4444],["000",0.25,0,0.8326,0.3926],["000",0.25,1,0.5595,0.2148],["000",0.25,2,0.451,0.0222],["001",0.05,0,1.5802,0.9852],["001",0.05,1,1.6912,1.0],["001",0.05,2,1.3374,0.963],["001",0.1,0,1.5711,0.9556],["001",0.1,1,0.4708,0.0593],["001",0.1,2,0.6958,0.2296],["001",0.15,0,0.7825,0.5333],["001",0.15,1,0.72,0.363],["001",0.15,2,1.2642,0.7111],["001",0.2,0,1.3363,0.9111],["001",0.2,1,0.442,0.0148],["001",0.2,2,0.738,0.4593],["001",0.25,0,1.3384,0.9556],["001",0.25,1,0.5828,0.1926],["001",0.25,2,0.614,0.363],["002",0.05,0,1.2832,0.8],["002",0.05,1,0.4515,0.0741],["002",0.05,2,0.8232,0.6148],["002",0.1,0,0.4053,0.0296],["002",0.1,1,0.9877,0.6889],["002",0.1,2,0.3723,-0.0074],["002",0.15,0,0.7609,0.437],["002",0.15,1,0.3885,0.0074],["002",0.15,2,0.8251,0.5926],["002",0.2,0,0.8498,0.6815],["002",0.2,1,0.5072,0.0667],["002",0.2,2,0.3777,0.0296],["002",0.25,0,0.7685,0.4148],["002",0.25,1,0.4728,0.0296],["002",0.25,2,0.3698,-0.0074]],"intact":[["000",1.101,0.7704],["001",1.7569,0.9926],["002",1.1736,0.8]],"spec":[["000","T4_canonical_input",16,16,0.7507,0.2815],["000","from_photoreceptor",44,44,0.4774,0.0296],["000","intact",0,0,1.101,0.7704],["000","onto_T4",44,44,0.7476,0.2593],["000","onto_T4_and_T5",79,79,0.4703,0.1481],["000","onto_T5",35,35,0.8863,0.6074],["000","random_match_T4_canonical_input_s0",16,16,1.0402,0.6889],["000","random_match_T4_canonical_input_s1",16,16,0.6354,0.2741],["000","random_match_T4_canonical_input_s2",16,16,1.0884,0.7481],["000","random_match_from_photoreceptor_s0",44,44,0.9006,0.363],["000","random_match_from_photoreceptor_s1",44,44,0.7025,0.2593],["000","random_match_from_photoreceptor_s2",44,44,0.9164,0.7778],["000","random_match_onto_T4_and_T5_s0",79,79,0.7839,0.4667],["000","random_match_onto_T4_and_T5_s1",79,79,1.3874,0.8444],["000","random_match_onto_T4_and_T5_s2",79,79,0.8564,0.3556],["000","random_match_onto_T4_s0",44,44,0.9006,0.363],["000","random_match_onto_T4_s1",44,44,0.7025,0.2593],["000","random_match_onto_T4_s2",44,44,0.9164,0.7778],["000","random_match_onto_T5_s0",35,35,1.0733,0.6148],["000","random_match_onto_T5_s1",35,35,1.0639,0.7556],["000","random_match_onto_T5_s2",35,35,0.9146,0.6148],["001","T4_canonical_input",16,16,0.8192,0.4741],["001","from_photoreceptor",44,44,0.4778,0.0296],["001","intact",0,0,1.7569,0.9926],["001","onto_T4",44,44,0.7296,0.3852],["001","onto_T4_and_T5",79,79,0.7372,0.363],["001","onto_T5",35,35,1.7601,0.9926],["001","random_match_T4_canonical_input_s0",16,16,1.5799,0.9852],["001","random_match_T4_canonical_input_s1",16,16,1.4883,0.9259],["001","random_match_T4_canonical_input_s2",16,16,1.4355,0.9852],["001","random_match_from_photoreceptor_s0",44,44,0.8965,0.7556],["001","random_match_from_photoreceptor_s1",44,44,1.5055,0.9704],["001","random_match_from_photoreceptor_s2",44,44,0.8863,0.7111],["001","random_match_onto_T4_and_T5_s0",79,79,1.2743,0.9333],["001","random_match_onto_T4_and_T5_s1",79,79,1.5511,0.963],["001","random_match_onto_T4_and_T5_s2",79,79,0.7961,0.5778],["001","random_match_onto_T4_s0",44,44,0.8965,0.7556],["001","random_match_onto_T4_s1",44,44,1.5055,0.9704],["001","random_match_onto_T4_s2",44,44,0.8863,0.7111],["001","random_match_onto_T5_s0",35,35,1.0921,0.8889],["001","random_match_onto_T5_s1",35,35,1.9121,1.0],["001","random_match_onto_T5_s2",35,35,1.1827,0.8667]]};
 const BCI = [["BCI IV 2a",1,0.8379008939208142,0.6944444444444444,0.7041873067065589],["BCI IV 2a",2,0.2887956176298421,0.2731481481481481,0.3462718614362614],["BCI IV 2a",3,0.6677999882875578,0.662037037037037,0.8151194508444697],["BCI IV 2a",4,0.32945224704243475,0.3935185185185185,0.351470563039501],["BCI IV 2a",5,0.26088456080686284,0.2824074074074074,0.17081176943611182],["BCI IV 2a",6,0.28161538575494993,0.2685185185185185,0.24983879970708128],["BCI IV 2a",7,0.5004408350016901,0.5787037037037037,0.6817041534360909],["BCI IV 2a",8,0.7164573273357966,0.7037037037037037,0.7499359245149428],["BCI IV 2a",9,0.9157349596600666,0.587962962962963,0.6717931188106767],["BNCI2015-001",1,1.0723872216956025,0.9,0.95],["BNCI2015-001",2,1.1215873859211773,0.94,0.9099999999999999],["BNCI2015-001",3,0.5412739886728919,0.76,0.8099999999999999],["BNCI2015-001",4,0.6357580637243447,0.75,0.64],["BNCI2015-001",5,0.44508144205929007,0.73,0.82],["BNCI2015-001",6,0.278708524689801,0.4499999999999999,0.48],["BNCI2015-001",7,0.5734502254134208,0.8,0.82],["BNCI2015-001",8,0.16361108535324212,0.17,0.20999999999999996],["BNCI2015-001",9,0.20763766367152978,0.52,0.14999999999999997],["BNCI2015-001",10,0.2871695333360256,0.26,0.43000000000000005],["BNCI2015-001",11,0.37408026250854776,0.05,0.86],["BNCI2015-001",12,0.16283673269025822,0.02,0.13],["Lee2019",1,0.16921979746093962,0.28,-0.059999999999999984],["Lee2019",2,0.23631663473748518,0.14,0.86],["Lee2019",3,0.2976673192979006,0.78,0.9199999999999999],["Lee2019",4,0.16310535336183696,0.0,0.09999999999999998],["Lee2019",5,0.22883512367599476,0.0799999999999999,0.86],["Lee2019",6,0.2171944011153582,0.5,0.54],["Lee2019",7,0.20913853690839235,0.14,0.16],["Lee2019",8,0.19517971677627988,-0.1399999999999999,-0.019999999999999997],["Lee2019",9,0.21346190276040047,0.16,0.72],["Lee2019",10,0.23160531452017638,0.0999999999999999,0.24000000000000005],["Lee2019",11,0.18879638209970298,0.0,0.039999999999999945],["Lee2019",12,0.26828738212838116,0.02,0.4],["Lee2019",13,0.19569097405492356,0.02,0.44000000000000006],["Lee2019",14,0.23772129375236453,0.0,0.15999999999999998],["Lee2019",15,0.26832185253664675,-0.06,0.23999999999999994],["Lee2019",16,0.3788231796242345,-0.08,0.12],["Lee2019",17,0.1990724552745172,0.0,0.5800000000000001],["Lee2019",18,0.28668147555192786,0.5800000000000001,0.9199999999999999],["Lee2019",19,0.2549816866356895,0.6599999999999999,0.6],["Lee2019",20,0.20128555011111027,0.0,0.5599999999999999],["Lee2019",21,0.31194795407275744,0.94,0.9800000000000001],["Lee2019",22,0.249132446211346,0.0,0.36],["Lee2019",23,0.23709639676641536,0.6599999999999999,0.8400000000000001],["Lee2019",24,0.2355416150798469,0.3,0.6],["Lee2019",25,0.22461092055074405,0.2199999999999999,0.2],["Lee2019",26,0.18341468672605343,0.06,0.019999999999999973],["Lee2019",27,0.1635690446724317,-0.1599999999999999,-0.20000000000000004],["Lee2019",28,0.3012427288938886,0.7,0.56],["Lee2019",29,0.6875188110868263,0.8200000000000001,0.5800000000000001],["Lee2019",30,0.18982392088831504,0.0,0.33999999999999997],["Lee2019",31,0.18702975376929282,-0.02,0.09999999999999998],["Lee2019",32,0.342324162603938,0.8,0.96],["Lee2019",33,0.2836961147911592,0.84,0.8400000000000001],["Lee2019",34,0.20599734794209124,0.0999999999999999,0.05999999999999996],["Lee2019",35,0.2224964460440474,0.0,0.6199999999999999],["Lee2019",36,0.37856567898284293,0.94,0.9399999999999998],["Lee2019",37,0.3227473134689089,0.48,0.9],["Lee2019",38,0.21647663262994776,0.04,0.09999999999999998],["Lee2019",39,0.22109412299569844,0.1999999999999999,0.5599999999999999],["Lee2019",40,0.22208787499883925,-0.04,0.05999999999999994],["Lee2019",41,0.1757777699118198,0.06,0.05999999999999996],["Lee2019",42,0.2138175009333499,0.26,0.09999999999999998],["Lee2019",43,0.24012924216910697,0.26,0.6399999999999999],["Lee2019",44,0.27217301116240106,0.9,0.76],["Lee2019",45,0.2557197165164139,0.6,0.72],["Lee2019",46,0.21710509369522318,0.0,0.07999999999999999],["Lee2019",47,0.19625829438967812,0.16,0.07999999999999996],["Lee2019",48,0.2342962279356943,0.14,0.44000000000000006],["Lee2019",49,0.22790871326580622,0.3,0.44000000000000006],["Lee2019",50,0.21452274377710373,0.0,0.25999999999999995],["Lee2019",51,0.20836180511774438,0.12,0.07999999999999999],["Lee2019",52,0.21793419875602976,0.12,0.38],["Lee2019",53,0.19358737031451906,0.2199999999999999,0.33999999999999997],["Lee2019",54,0.19331849514658464,-0.02,0.1]];
 
 (function () {
@@ -674,7 +710,7 @@ const BCI = [["BCI IV 2a",1,0.8379008939208142,0.6944444444444444,0.704187306706
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawFI(); drawTrace(1); });
   update(true);
 })();
-// ===================== shared helpers for demos 2 and 3 =====================
+// ===================== shared helpers for demos 2, 4 and 5 =====================
 (function () {
   const $ = id => document.getElementById(id);
   const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -688,7 +724,7 @@ const BCI = [["BCI IV 2a",1,0.8379008939208142,0.6944444444444444,0.704187306706
   function showTip(e, html) { tip.innerHTML = html; tip.style.display = 'block'; tip.style.left = Math.min(e.clientX + 14, window.innerWidth - 230) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; }
   function hideTip() { tip.style.display = 'none'; }
 
-  // ===================== 2. BCI: classDis vs cross-session kappa =====================
+  // ===================== 4. BCI: classDis vs cross-session kappa =====================
   const COH = [
     { key: 'BCI IV 2a', col: '#E69F00', on: true },
     { key: 'BNCI2015-001', col: '#56B4E9', on: true },
@@ -804,7 +840,7 @@ const BCI = [["BCI IV 2a",1,0.8379008939208142,0.6944444444444444,0.704187306706
   $('gCross').addEventListener('input', e => { thC = +e.target.value; $('gCrossV').textContent = thC.toFixed(2); bciDraw(); });
   chips();
 
-  // ===================== 3. CA1: the comb masks a real rhythm =====================
+  // ===================== 5. CA1: the comb masks a real rhythm =====================
   let jit = 5, gOn = true, gHz = 40, notch = false, seed = 1, cur = null, token = 0;
 
   function cCompute() {
@@ -886,11 +922,152 @@ const BCI = [["BCI IV 2a",1,0.8379008939208142,0.6944444444444444,0.704187306706
   $('cOn').addEventListener('change', e => { gOn = e.target.checked; $('cHz').disabled = !gOn; cCompute(); });
   $('cRoll').addEventListener('click', () => { seed = (seed * 48271 + 11) % 2147483647; cCompute(); });
 
-  const redraw = () => { bciDraw(); cDraw(); };
+  // ===================== 2. flyvis: separability index vs decoding, with the wiring cut on purpose =====================
+  const NETS = [
+    { key: '000', col: '#E69F00', on: true },
+    { key: '001', col: '#56B4E9', on: true },
+    { key: '002', col: '#CC79A7', on: true }];
+  const fLes = FLY.les.map(([m, dose, seed, idx, k]) => ({ m, dose, seed, idx, k }));
+  const fIntact = FLY.intact.map(([m, idx, k]) => ({ m, idx, k }));
+  const SETS = [
+    { key: 'T4_canonical_input', label: 'T4 canonical input' },
+    { key: 'onto_T5', label: 'onto T5' },
+    { key: 'onto_T4', label: 'onto T4' },
+    { key: 'from_photoreceptor', label: 'from photoreceptors', sanity: true },
+    { key: 'onto_T4_and_T5', label: 'onto T4 + T5', sanity: true }];
+  let fSet = 'onto_T5', fNet = '001', fPos = [];
+  const f3 = x => (x < 0 ? '−' : '+') + Math.abs(x).toFixed(3).replace(/^0/, '');
+  function partial(x, y, z) {               // correlation of x and y with z (lesion dose) removed
+    const rxy = pearson(x, y).r, rxz = pearson(x, z).r, ryz = pearson(y, z).r;
+    return (rxy - rxz * ryz) / Math.sqrt((1 - rxz * rxz) * (1 - ryz * ryz));
+  }
+  function fChips() {
+    const box = $('fNets');
+    NETS.forEach(c => {
+      const n = fLes.filter(p => p.m === c.key).length, b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.setAttribute('aria-pressed', 'true');
+      b.innerHTML = `<i style="background:${c.col}"></i>network ${c.key} (${n})`;
+      b.addEventListener('click', () => { c.on = !c.on; b.setAttribute('aria-pressed', c.on); fDraw(); });
+      box.appendChild(b);
+    });
+    const sb = $('fSet');
+    SETS.forEach(s => {
+      const n = FLY.spec.find(r => r[1] === s.key)[3], b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.dataset.set = s.key; b.setAttribute('aria-pressed', String(s.key === fSet));
+      b.textContent = s.label + ' (' + n + ')';
+      b.addEventListener('click', () => { fSet = s.key; sb.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); fSpec(); });
+      sb.appendChild(b);
+    });
+    document.querySelectorAll('#fNet button').forEach(b => b.addEventListener('click', () => {
+      fNet = b.dataset.net; document.querySelectorAll('#fNet button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); fSpec();
+    }));
+  }
+  function fDraw() {
+    const { g, w, h } = setup($('fsc'));
+    const L = 52, R = 14, T = 12, B = 40, pw = w - L - R, ph = h - T - B;
+    const XMIN = 0.3, XMAX = 2.0, YMIN = -0.1, YMAX = 1.05;
+    const X = x => L + pw * (x - XMIN) / (XMAX - XMIN), Y = y => T + ph * (1 - (y - YMIN) / (YMAX - YMIN));
+    const muted = css('--muted'), line = css('--line');
+    g.clearRect(0, 0, w, h); g.font = mono(); g.strokeStyle = line; g.fillStyle = muted; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(L, T); g.lineTo(L, T + ph); g.lineTo(L + pw, T + ph); g.stroke();
+    g.textAlign = 'right'; g.textBaseline = 'middle';
+    for (let y = 0; y <= 1.001; y += 0.25) g.fillText(y.toFixed(2), L - 6, Y(y));
+    g.textAlign = 'center'; g.textBaseline = 'top';
+    for (let x = 0.4; x <= 2.001; x += 0.2) g.fillText(x.toFixed(1), X(x), T + ph + 6);
+    g.fillText('separability index (no decoder trained)', L + pw / 2, T + ph + 22);
+    g.save(); g.translate(14, T + ph / 2); g.rotate(-Math.PI / 2); g.fillText('decoding κ (log-variance + LDA)', 0, -6); g.restore();
+    const on = NETS.filter(c => c.on);
+    on.forEach(c => {                       // per-network least-squares line over its 15 lesions
+      const q = fLes.filter(p => p.m === c.key), fit = pearson(q.map(p => p.idx), q.map(p => p.k));
+      const x0 = Math.min(...q.map(p => p.idx)), x1 = Math.max(...q.map(p => p.idx));
+      g.strokeStyle = c.col; g.globalAlpha = .55; g.lineWidth = 1.5; g.beginPath();
+      g.moveTo(X(x0), Y(fit.icpt + fit.slope * x0)); g.lineTo(X(x1), Y(fit.icpt + fit.slope * x1)); g.stroke(); g.globalAlpha = 1;
+    });
+    fPos = [];
+    on.forEach(c => {
+      fLes.filter(p => p.m === c.key).forEach(p => {   // dot size grows with the fraction of pathways cut
+        const x = X(p.idx), y = Y(p.k); g.fillStyle = c.col; g.globalAlpha = .85;
+        g.beginPath(); g.arc(x, y, 2.5 + p.dose * 14, 0, 7); g.fill(); g.globalAlpha = 1; fPos.push({ x, y, p, c });
+      });
+      const t = fIntact.find(p => p.m === c.key), x = X(t.idx), y = Y(t.k);   // intact network: hollow diamond
+      g.strokeStyle = c.col; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y - 7); g.lineTo(x + 7, y); g.lineTo(x, y + 7); g.lineTo(x - 7, y); g.closePath(); g.stroke();
+      fPos.push({ x, y, p: Object.assign({ intact: true }, t), c });
+    });
+    g.textAlign = 'left'; g.textBaseline = 'top'; g.fillStyle = muted;
+    g.fillText('dot size: share of pathways cut (5–25%)  ◇ intact', L + 8, T + 4);
+    fTable(on);
+  }
+  function fTable(on) {
+    const rows = []; let zsum = 0, wsum = 0, n = 0;
+    on.forEach(c => {
+      const q = fLes.filter(p => p.m === c.key), x = q.map(p => p.idx), y = q.map(p => p.k);
+      const fit = pearson(x, y), [lo, hi] = ci(fit.r, fit.n);
+      zsum += Math.atanh(fit.r) * (fit.n - 3); wsum += fit.n - 3; n += fit.n;
+      rows.push(`<tr><td><span style="color:${c.col}">●</span> network ${c.key}</td><td class="num">${fit.n}</td><td class="num">${f3(fit.r)}</td><td class="num">[${f3(lo)}, ${f3(hi)}]</td><td class="num">${f3(partial(x, y, q.map(p => p.dose)))}</td></tr>`);
+    });
+    if (rows.length > 1) {
+      const zb = zsum / wsum, se = 1 / Math.sqrt(wsum);
+      rows.push(`<tr><td><b>Combined (Fisher z)</b></td><td class="num">${n}</td><td class="num"><b>${f3(Math.tanh(zb))}</b></td><td class="num">[${f3(Math.tanh(zb - 1.96 * se))}, ${f3(Math.tanh(zb + 1.96 * se))}]</td><td class="num">&ndash;</td></tr>`);
+    }
+    $('ftab').innerHTML = rows.length ? '<tr><th>Network</th><th class="num">lesions</th><th class="num">r</th><th class="num">95% CI</th><th class="num">r, dose removed</th></tr>' + rows.join('') : '';
+  }
+  // specificity: one anatomically targeted cut against three random cuts of exactly the same size
+  function specRows(m, set) {
+    const all = FLY.spec.filter(r => r[0] === m);
+    return { intact: all.find(r => r[1] === 'intact'), tg: all.find(r => r[1] === set), rd: all.filter(r => r[1].startsWith('random_match_' + set + '_s')) };
+  }
+  const below = (v, arr) => v < Math.min(...arr);
+  function fSpec() {
+    const { g, w, h } = setup($('fsp'));
+    const { intact, tg, rd } = specRows(fNet, fSet), col = NETS.find(c => c.key === fNet).col;
+    const muted = css('--muted'), line = css('--line'), ink = css('--ink-soft');
+    g.clearRect(0, 0, w, h); g.font = mono();
+    const L = 150, R = 20, rowsY = [h * 0.32, h * 0.76], pw = w - L - R;
+    [{ i: 4, label: 'separability index', max: 2.0 }, { i: 5, label: 'decoding κ', max: 1.05 }].forEach((mtr, j) => {
+      const y = rowsY[j], X = v => L + pw * Math.max(0, v) / mtr.max;
+      g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.moveTo(L, y); g.lineTo(L + pw, y); g.stroke();
+      g.fillStyle = muted; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(mtr.label, L - 14, y);
+      g.textAlign = 'center'; g.textBaseline = 'top';
+      for (let t = 0; t <= mtr.max + 1e-9; t += mtr.max > 1.5 ? 0.5 : 0.25) g.fillText(t.toFixed(2), X(t), y + 12);
+      const lo = Math.min(...rd.map(r => r[mtr.i])), hi = Math.max(...rd.map(r => r[mtr.i]));
+      g.fillStyle = css('--shade'); g.fillRect(X(lo), y - 9, Math.max(2, X(hi) - X(lo)), 18);        // range of the three random cuts
+      rd.forEach(r => { g.fillStyle = ink; g.globalAlpha = .7; g.beginPath(); g.arc(X(r[mtr.i]), y, 4, 0, 7); g.fill(); g.globalAlpha = 1; });
+      const xi = X(intact[mtr.i]); g.strokeStyle = ink; g.lineWidth = 1.5; g.beginPath(); g.moveTo(xi, y - 7); g.lineTo(xi + 7, y); g.lineTo(xi, y + 7); g.lineTo(xi - 7, y); g.closePath(); g.stroke();
+      g.fillStyle = col; g.beginPath(); g.arc(X(tg[mtr.i]), y, 6.5, 0, 7); g.fill();
+    });
+    // legend, drawn with the same marks as the chart
+    let lx = 14; const ly = 14; g.textAlign = 'left'; g.textBaseline = 'middle';
+    const item = (draw, text) => { draw(lx, ly); g.fillStyle = muted; g.fillText(text, lx + 12, ly); lx += 24 + g.measureText(text).width; };
+    item((x, y) => { g.fillStyle = col; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); }, 'targeted cut');
+    item((x, y) => { g.fillStyle = ink; g.globalAlpha = .7; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); g.globalAlpha = 1; }, 'three random cuts of the same size (shaded: their range)');
+    item((x, y) => { g.strokeStyle = ink; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, y - 5); g.lineTo(x + 5, y); g.lineTo(x, y + 5); g.lineTo(x - 5, y); g.closePath(); g.stroke(); }, 'intact');
+    // verdicts: "destroys information" = the decoder's κ falls below all three random cuts; the index "flags" it when it falls below all three too
+    const dec = below(tg[5], rd.map(r => r[5])), idx = below(tg[4], rd.map(r => r[4]));
+    let agree = 0, inf = 0, infAgree = 0;
+    ['000', '001'].forEach(m => SETS.forEach(s => {
+      const q = specRows(m, s.key), a = below(q.tg[5], q.rd.map(r => r[5])) === below(q.tg[4], q.rd.map(r => r[4]));
+      agree += a; if (!s.sanity) { inf++; infAgree += a; }
+    }));
+    const set = SETS.find(s => s.key === fSet);
+    $('fOut').innerHTML = `Network ${fNet}, ${set.label}, ${tg[3]} pathways: decoder says <b>${dec ? 'information lost' : 'nothing lost'}</b> &middot; index <b>${idx ? 'flags it' : 'stays quiet'}</b> &middot; ` +
+      (dec === idx ? '<span class="c-ok">agree</span>' : '<span class="c-real">disagree</span>') + (set.sanity ? ' (sanity check: destructive by construction)' : '') +
+      `<br><span class="meta">All 10 targeted cuts: ${agree}/10 agree. The 6 that are real tests: ${infAgree}/${inf}; exact p = 1/C(6,3) = 0.05.</span>`;
+  }
+  $('fsc').addEventListener('mousemove', e => {
+    const r = e.target.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    let best = null, bd = 64; for (const q of fPos) { const d = (q.x - mx) ** 2 + (q.y - my) ** 2; if (d < bd) { bd = d; best = q; } }
+    if (!best) return hideTip();
+    const p = best.p;
+    showTip(e, `<b>network ${best.c.key} &middot; ${p.intact ? 'intact' : Math.round(p.dose * 100) + '% of pathways cut, lesion seed ' + p.seed}</b><br>separability index ${p.idx.toFixed(3)}<br>decoding &kappa; ${p.k.toFixed(3)}<br>mean of 3 noise draws`);
+  });
+  $('fsc').addEventListener('mouseleave', hideTip);
+  fChips();
+
+  const redraw = () => { bciDraw(); cDraw(); fDraw(); fSpec(); };
   window.addEventListener('resize', redraw);
   new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
-  bciDraw(); cCompute();
+  bciDraw(); cCompute(); fDraw(); fSpec();
 })();
 
 // ===================== caveats: collapsed by default, remembered per demo =====================
@@ -974,6 +1151,11 @@ document.querySelectorAll('details.caveats').forEach(function (d) {
     bci: {
       read: () => ({ gate: $('gate').checked ? 1 : 0, within: $('gWithin').value, cross: $('gCross').value }),
       apply: q => { setCheck($('gate'), q.get('gate')); setRange($('gWithin'), q.get('within')); setRange($('gCross'), q.get('cross')); }
+    },
+    flyvis: {
+      read: () => ({ cut: pressed('#fSet').set, net: pressed('#fNet').net }),
+      apply: q => { const a = document.querySelector('#fSet button[data-set="' + q.get('cut') + '"]'); if (a) a.click();
+                    const b = document.querySelector('#fNet button[data-net="' + q.get('net') + '"]'); if (b) b.click(); }
     },
     comb: {
       read: () => ({ gamma: $('cOn').checked ? 1 : 0, hz: $('cHz').value, jitter: $('cJit').value, stat: pressed('#cStat').n }),
