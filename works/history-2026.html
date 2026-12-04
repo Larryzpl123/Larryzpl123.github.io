@@ -79,8 +79,10 @@
   .pdf-btn:hover{border-color:var(--accent);color:var(--accent)}
   .pdf-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
   .pdf-btn.primary:hover{color:var(--bg);opacity:.9}
-  /* the pages' own light/dark button: as tall as the two links beside it */
-  .pdf-mode{background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 11px}
+  /* the pages' own light/dark button, at the top right corner of the document; it stays there while you scroll */
+  .pdf-viewer{position:relative}
+  .pdf-tools{position:sticky;top:0;height:0;z-index:5;display:flex;justify-content:flex-end}
+  .pdf-mode{width:36px;height:36px;margin:14px 14px 0 0;padding:0;background:var(--bg-elev);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
   .pdf-mode[hidden]{display:none}
   .pdf-mode svg{width:16px;height:16px;display:none}
   .pdf-mode[data-mode="dark"] svg.icon-sun,.pdf-mode[data-mode="light"] svg.icon-moon{display:block}
@@ -134,10 +136,12 @@
     <div class="pdf-actions">
       <a class="pdf-btn primary" href="/works/history-2026.pdf" download="history-2026.pdf">Download PDF</a>
       <a class="pdf-btn" href="/works/history-2026.pdf" target="_blank" rel="noopener">Open in new tab</a>
-      <button class="pdf-btn pdf-mode" type="button" aria-label="Page colours" title="Page colours"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
     </div>
   </div>
-  <div class="pdf-pages" id="pdfPages" aria-hidden="true" data-pdf="/works/history-2026.pdf" data-name="The Most Famous Stranger in the World: Does Che Deserve His Iconic T-Shirt?" data-heads="bold" data-prefix="s" data-title="The Most Famous Stranger in the World: Does Che Deserve His Iconic T-Shirt?"><div class="pdf-ph"></div></div>
+  <div class="pdf-viewer">
+    <div class="pdf-tools"><button class="pdf-btn pdf-mode" type="button" aria-label="Page colours" title="Page colours"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></div>
+    <div class="pdf-pages" id="pdfPages" aria-hidden="true" data-pdf="/works/history-2026.pdf" data-name="The Most Famous Stranger in the World: Does Che Deserve His Iconic T-Shirt?" data-heads="bold" data-prefix="s" data-title="The Most Famous Stranger in the World: Does Che Deserve His Iconic T-Shirt?"><div class="pdf-ph"></div></div>
+  </div>
   <section class="pdf-text" aria-label="The Most Famous Stranger in the World: Does Che Deserve His Iconic T-Shirt? text">
 <p>The Most Famous Stranger in the World</p>
 <p>There is a face that more people can recognise than can name. It has been put on T-shirts, stenciled on walls in cities its subject never visited, printed on mugs, lighters, phone cases, bikinis, and even one brand of beer. Inquire of those wearing it as to the actual man&#x27;s actions and the answers thin out: a revolutionary, a Cuban thing, something to do with the sixties, a vibe. The photograph is Guerrillero Heroico, a 1960 image of Ernesto &quot;Che&quot; Guevara by Cuban photographer Alberto Korda, which is often referred to as the most reproduced photo in history.1</p>
