@@ -15,6 +15,19 @@ THREAD: Clubs
 TITLE: One Heart Sphere Foundation
 NOTE: volunteer; funded the “Small House” project
 
+START: 2023-09-01
+END: 2024-04-17
+THREAD: Clubs
+TITLE: Duke of Edinburgh’s International Award
+NOTE: Bronze
+
+START: 2023-09-01
+END: 2024-06-01
+WHEN: 2023–24
+THREAD: Clubs
+TITLE: Reading Buddies
+NOTE: volunteer
+
 START: 2024-07-06
 END: 2024-07-28
 WHEN: Jul 6 – 28, 2024
