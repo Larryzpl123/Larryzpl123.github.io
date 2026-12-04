@@ -55,6 +55,10 @@
         });
       }
       return page(1).then(realDates);
+    }).then(function (list) {
+      // hidden repos are filtered on every read, not only when fetching, so a list cached before a repo was hidden
+      // does not bring it back
+      return list.filter(function (r) { return HIDE.indexOf(r.name) < 0; });
     });
   }
   function zenodo(id) {
