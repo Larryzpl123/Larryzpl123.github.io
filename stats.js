@@ -220,7 +220,7 @@
           // with numbers already cached, draw at once (before the first paint), otherwise when they arrive
           var renderZ = function (z, cited) {
             var date = z.date ? fmtDateFixed(z.date) : '', ver = z.version ? 'v' + z.version : '';
-            var ic = function (k, x) { return x > 0 ? k + ' ' + x.toLocaleString() : ''; };
+            var ic = function (k, x) { return x > 0 ? x.toLocaleString() + ' ' + k : ''; };   // number, then icon, like 3 ★
             meta.__full = [n(cited, 'citation'), n(z.views, 'view'), n(z.downloads, 'download'), date, ver];
             // the compact row also leaves out the version (still in the citation under Expand), so Expand fits beside it
             meta.__compact = [ic(CITE, cited), ic(VIEW, z.views), ic(DOWN, z.downloads), date];
