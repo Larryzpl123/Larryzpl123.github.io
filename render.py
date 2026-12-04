@@ -150,8 +150,14 @@ def project_block(e):
     link = e.get("LINK", "")
     h3 = ('<h3><a href="%s" target="_blank" rel="noopener">%s</a></h3>'
           % (escape_html(link), title)) if link else "<h3>%s</h3>" % title
-    return ('<div class="project"><div class="project-tag">%s</div>%s%s<p>%s</p></div>'
-            % (escape_html(e.get("TAG", "")), h3, stats_slot(e.get("TITLE", ""), link),
+    repo = e.get("REPO", "")
+    btn = ('<a class="repo-btn" href="%s" target="_blank" rel="noopener" title="Repository on GitHub">Repo &rarr;</a>'
+           % escape_html(repo)) if repo else ""
+    tag = '<div class="project-tag">%s</div>' % escape_html(e.get("TAG", ""))
+    if btn:
+        tag = '<div class="project-top">%s%s</div>' % (tag, btn)
+    return ('<div class="project">%s%s%s<p>%s</p></div>'
+            % (tag, h3, stats_slot(e.get("TITLE", ""), repo or link),
                render_inline(e.get("DESCRIPTION", ""))))
 
 

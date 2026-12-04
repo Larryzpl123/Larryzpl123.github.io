@@ -32,27 +32,32 @@ DESCRIPTION: Built a platform where students taking CS courses run and simulate 
 
 TAG: Games · 2026
 TITLE: The Cruelest Years: WWII Strategy Board Game
-LINK: https://github.com/Larryzpl123/The-Cruelest-Years
+LINK: https://larryzpl123.github.io/The-Cruelest-Years/
+REPO: https://github.com/Larryzpl123/The-Cruelest-Years
 DESCRIPTION: Designed and led the build of a complex WWII wargame from scratch: 3D-printed units, a full rulebook and DLC, six playtests, and 8+ iterations to keep it deep but approachable.
 
 TAG: Games · 2025–2026
 TITLE: Civilization VI Mods
-LINK: https://github.com/Larryzpl123/Larrys-Civ-6-mods
+LINK: https://larryzpl123.github.io/Larrys-Civ-6-mods/
+REPO: https://github.com/Larryzpl123/Larrys-Civ-6-mods
 DESCRIPTION: Taught myself Lua, SQL, and XML to build original civilizations: part algorithm, part history research, part storytelling. Published to the Steam Workshop.
 
 TAG: Games · 2026
 TITLE: Skybreak Protocol
-LINK: https://github.com/Larryzpl123/Skybreak--Protocol
+LINK: https://peilinzhong2008.github.io/Skybreak-Protocol/
+REPO: https://github.com/Larryzpl123/Skybreak--Protocol
 DESCRIPTION: Build a plane from parts, then fly it: a 3D dogfighting game in the browser (three.js). Waves and bosses, an AI ladder, co-op and PvP, daily maps and weather.
 
 TAG: Web · 2025
 TITLE: Foosball Elo Rating & Ranking System
-LINK: https://github.com/Larryzpl123/FOOSBALL-ELOSYSTEM
+LINK: https://larryzpl123.github.io/FOOSBALL-ELOSYSTEM/
+REPO: https://github.com/Larryzpl123/FOOSBALL-ELOSYSTEM
 DESCRIPTION: I couldn't watch casual games stay scoreless, so I built a living rank system: offense/defense ratings, Fibonacci rank protection, a hidden rank, and a live web scoreboard. It ranked 32 players across 1,230 recorded player-games.
 
 TAG: Web · 2024–present
 TITLE: Smart Schedule
 LINK: https://smartschedule.pythonanywhere.com/app
+REPO: https://github.com/Larryzpl123/smart-schedule
 DESCRIPTION: SSA's rotating Day 1–8 schedule is confusing, so I built a web app that folds it into one clean view.
 
 === AWARDS ===

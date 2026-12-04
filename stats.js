@@ -22,7 +22,7 @@
 
   // Repositories that are plumbing for this site, not projects; and the messages of the site's own automatic commits
   // (.github/workflows/project-404.yml), which must not count as updates. Keep both in step with render_projects.py.
-  var HIDE = ['site-theme'];
+  var HIDE = ['site-theme', 'Larryzpl123.github.io'];
   var BOT_MESSAGES = ["Show the site's 404 page", "Use the main site's look for this page", "Update the site theme"];
   var GH_KEY = 'stats-gh-v4';
   // "Updated" = the newest commit that is not an automatic one. repo-dates.json (written by render_projects.py) has it
@@ -228,7 +228,8 @@
         if (!c.id) c.id = slug(title);
         var href = a ? a.getAttribute('href') : '';
         var zen = href.match(/doi\.org\/10\.5281\/zenodo\.(\d+)/);
-        var gh = href.match(/github\.com\/([^\/]+)\/([^\/#?]+)/);
+        var rb = c.querySelector('a.repo-btn');   // a card whose title goes to the project's own site names its repo here
+        var gh = (rb ? rb.getAttribute('href') : href).match(/github\.com\/([^\/]+)\/([^\/#?]+)/);
         var repoName = gh ? gh[2] : REPO_FOR_TITLE[Object.keys(REPO_FOR_TITLE).filter(function (k) { return title.toLowerCase().indexOf(k) >= 0; })[0]];
         if (!zen && !repoName) return;                       // nothing to show for this card
 
@@ -360,7 +361,7 @@
         // one click away. Same rule as render_projects.py.
         var site = r.pages ? (r.name.toLowerCase() === 'larryzpl123.github.io' ? 'https://larryzpl123.github.io/' : 'https://larryzpl123.github.io/' + r.name + '/') : '';
         return '<article class="repo"><h3>' + (site
-            ? '<a href="' + esc(site) + '">' + esc(r.name) + '</a><a class="code" href="' + esc(r.url) + '" target="_blank" rel="noopener" title="Repository on GitHub">Repo</a>'
+            ? '<a href="' + esc(site) + '">' + esc(r.name) + '</a><a class="code" href="' + esc(r.url) + '" target="_blank" rel="noopener" title="Repository on GitHub">Repo &rarr;</a>'
             : '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a>') +
 '</h3>' +
           (r.desc ? '<p>' + esc(r.desc) + '</p>' : '') + '<div class="project-meta">' + cells(repoCells(r)) + '</div></article>';

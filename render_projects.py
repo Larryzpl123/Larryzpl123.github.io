@@ -31,7 +31,7 @@ USER, PER = "Larryzpl123", 12
 PAGE = Path(__file__).resolve().parent / "projects.html"
 DATES = Path(__file__).resolve().parent / "repo-dates.json"
 # Repositories that are plumbing for this site, not projects. Keep in step with HIDE in stats.js.
-HIDE = {"site-theme"}
+HIDE = {"site-theme", "Larryzpl123.github.io"}
 # Commit messages of this site's automatic commits (.github/workflows/project-404.yml). Keep in step with stats.js.
 BOT_MESSAGES = {"Show the site's 404 page", "Use the main site's look for this page", "Update the site theme"}
 FORK = "\ue000\ue001"   # two characters wide when columns are measured; drawn as the fork icon (same as stats.js)
@@ -142,7 +142,7 @@ def title_html(r):
     site = site_url(r)
     if not site:
         return '<a href="%s" target="_blank" rel="noopener">%s</a>' % (html.escape(r["html_url"]), html.escape(r["name"]))
-    return ('<a href="%s">%s</a><a class="code" href="%s" target="_blank" rel="noopener" title="Repository on GitHub">Repo</a>'
+    return ('<a href="%s">%s</a><a class="code" href="%s" target="_blank" rel="noopener" title="Repository on GitHub">Repo &rarr;</a>'
             % (html.escape(site), html.escape(r["name"]), html.escape(r["html_url"])))
 
 
