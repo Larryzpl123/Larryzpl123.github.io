@@ -279,8 +279,20 @@
   }
 
   // ---------------------------------------------------------------- projects page
+  // GitHub topics that name a programming language: they are not shown as topic chips (the language menu covers
+  // them), and the language menu also finds a repository through them, not only through its main language.
+  // Keep in step with LANG_TOPICS in render_projects.py.
+  var LANG_TOPICS = { python: 'Python', python3: 'Python', java: 'Java', javascript: 'JavaScript', js: 'JavaScript',
+    'vanilla-javascript': 'JavaScript', typescript: 'TypeScript', html: 'HTML', html5: 'HTML', css: 'CSS', lua: 'Lua',
+    sql: 'SQL', xml: 'XML', cpp: 'C++', c: 'C', csharp: 'C#', tex: 'TeX', latex: 'TeX', gdscript: 'GDScript',
+    matlab: 'MATLAB', r: 'R', go: 'Go', rust: 'Rust', shell: 'Shell', bash: 'Shell' };
+  function langsOf(r) {
+    var out = r.lang ? [r.lang] : [];
+    (r.topics || []).forEach(function (t) { var l = LANG_TOPICS[t]; if (l && out.indexOf(l) < 0) out.push(l); });
+    return out;
+  }
   function topicChips(own) {
-    var n = {}; own.forEach(function (r) { (r.topics || []).forEach(function (t) { n[t] = (n[t] || 0) + 1; }); });
+    var n = {}; own.forEach(function (r) { (r.topics || []).forEach(function (t) { if (!LANG_TOPICS[t]) n[t] = (n[t] || 0) + 1; }); });
     var top = Object.keys(n).filter(function (t) { return n[t] >= 2; }).sort(function (a, b) { return n[b] - n[a] || (a < b ? -1 : 1); });
     var chip = function (t, label) { return '<button type="button" class="chip-f" data-topic="' + esc(t) + '" aria-pressed="false">' + esc(label) + '</button>'; };
     return top.length ? chip('', 'All') + top.map(function (t) { return chip(t, t); }).join('') : '';
@@ -297,7 +309,7 @@
       var q = state.q.toLowerCase();
       var list = all.filter(function (r) {
         if (r.fork) return false;                       // forks are copies kept for reference, not my work
-        if (state.lang && r.lang !== state.lang) return false;
+        if (state.lang && langsOf(r).indexOf(state.lang) < 0) return false;
         if (state.topic && (r.topics || []).indexOf(state.topic) < 0) return false;
         // the search also looks at the GitHub topics, with or without their hyphens
         var topics = (r.topics || []).join(' ');
@@ -355,17 +367,17 @@
       all = list;
       var own = list.filter(function (r) { return !r.fork; });
       W = widths(own.map(repoCells));          // one set of column widths for every page, filter and sort
-      // topic chips: every GitHub topic that two or more repositories share, most used first (same rule as
+      // topic chips: every GitHub topic (other than a language) that two or more repositories share, most used first (same rule as
       // render_projects.py, which writes the same chips into the page so it does not jump)
       $('topics').innerHTML = topicChips(own);
       if (state.topic && !own.some(function (r) { return (r.topics || []).indexOf(state.topic) >= 0; })) state.topic = '';
-      // the language menu lists only languages that a shown repo actually has
-      var langs = []; own.forEach(function (r) { if (r.lang && langs.indexOf(r.lang) < 0) langs.push(r.lang); });
+      // the language menu lists every language a shown repo has, as its main language or as a topic
+      var langs = []; own.forEach(function (r) { langsOf(r).forEach(function (l) { if (langs.indexOf(l) < 0) langs.push(l); }); });
       langs.sort().forEach(function (l) { var o = document.createElement('option'); o.value = l; o.textContent = l; $('lang').appendChild(o); });
       // right-hand rail: the same languages with their counts; a click filters like the menu does
       var rail = document.querySelector('.rail');
       if (rail) {
-        var count = function (l) { return own.filter(function (r) { return !l || r.lang === l; }).length; };
+        var count = function (l) { return own.filter(function (r) { return !l || langsOf(r).indexOf(l) >= 0; }).length; };
         rail.style.setProperty('--n', langs.length + 1);
         rail.insertAdjacentHTML('beforeend', [''].concat(langs).map(function (l) {
           return '<a data-lang="' + esc(l) + '"><b>' + esc(l || 'All') + '</b><span>' + count(l) + '</span><i></i></a>';

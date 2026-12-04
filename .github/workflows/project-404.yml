@@ -1,0 +1,40 @@
+# Every repository with its own GitHub Pages site serves everything under larryzpl123.github.io/<repo>/, so a
+# missing page there gets GitHub's plain 404 instead of this site's. Once a day (and on demand) this adds
+# .github/project-404.html as 404.html to each such site that has no 404.html yet; that file shows this site's
+# 404 page at the same address. A site that already has a 404.html is never touched.
+# Needs the secret PAGES_404_TOKEN: a fine-grained token for all repositories with Contents (read and write)
+# and Pages (read).
+name: 404 page for project sites
+on:
+  schedule:
+    - cron: '23 9 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  add-404:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add 404.html where a project site has none
+        env:
+          GH_TOKEN: ${{ secrets.PAGES_404_TOKEN }}
+          OWNER: Larryzpl123
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "The PAGES_404_TOKEN secret is not set."; exit 1; fi
+          content=$(base64 -w0 .github/project-404.html)
+          gh api --paginate "users/$OWNER/repos?type=owner&per_page=100" \
+            --jq '.[] | select(.has_pages and (.fork | not) and .name != "Larryzpl123.github.io") | .name' |
+          while read -r repo; do
+            site=$(gh api "repos/$OWNER/$repo/pages" --jq '[.build_type // "legacy", .source.branch // "", .source.path // "/"] | join(" ")') || { echo "FAILED $repo (cannot read its Pages settings)"; continue; }
+            set -- $site
+            if [ "$1" = "workflow" ]; then echo "skip   $repo (built by its own workflow)"; continue; fi
+            branch=$2; path=404.html; [ "$3" = "/docs" ] && path=docs/404.html
+            if gh api "repos/$OWNER/$repo/contents/$path?ref=$branch" >/dev/null 2>&1; then echo "ok     $repo/$path"; continue; fi
+            if gh api -X PUT "repos/$OWNER/$repo/contents/$path" -f message="Show the site's 404 page" \
+                 -f content="$content" -f branch="$branch" >/dev/null; then
+              echo "added  $repo/$path"
+            else
+              echo "FAILED $repo/$path"
+            fi
+          done

@@ -90,12 +90,20 @@ def build(repos):
     return rows, "%d %s" % (n, "repository" if n == 1 else "repositories"), pager_html(max(1, -(-n // PER)))
 
 
+# GitHub topics that name a programming language: not shown as chips (the language menu covers them).
+# Keep in step with LANG_TOPICS in stats.js.
+LANG_TOPICS = {"python", "python3", "java", "javascript", "js", "vanilla-javascript", "typescript", "html", "html5", "css",
+               "lua", "sql", "xml", "cpp", "c", "csharp", "tex", "latex", "gdscript", "matlab", "r", "go", "rust",
+               "shell", "bash"}
+
+
 def topics_html(repos):
-    """Every GitHub topic shared by two or more repositories, most used first (same rule as stats.js)."""
+    """Every GitHub topic (other than a language) shared by two or more repositories, most used first (as stats.js)."""
     n = {}
     for x in repos:
         for t in x.get("topics") or []:
-            n[t] = n.get(t, 0) + 1
+            if t not in LANG_TOPICS:
+                n[t] = n.get(t, 0) + 1
     top = sorted((t for t in n if n[t] >= 2), key=lambda t: (-n[t], t))
     chip = lambda t, label: '<button type="button" class="chip-f" data-topic="%s" aria-pressed="%s">%s</button>' % (
         html.escape(t), "true" if t == "" else "false", html.escape(label))
