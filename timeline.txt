@@ -41,7 +41,7 @@ TITLE: Smart Schedule
 NOTE: class and homework planner for SSA’s rotating schedule
 
 START: 2025-03-01
-END: 2025-06-01
+END: 2025-08-20
 THREAD: Building
 TITLE: Dorm foosball Elo system
 NOTE: 32 ranked players, 1,230 player-games
