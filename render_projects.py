@@ -77,13 +77,28 @@ def pager_html(last):
             + '<label class="jump">Go to page <input type="number" min="1" max="%d" value="1" aria-label="Page number" /></label>' % last)
 
 
+def site_url(r):
+    """The repo's own GitHub Pages site (its README page, or its own index), else None. Same rule as stats.js."""
+    if not r.get("has_pages"):
+        return None
+    return "https://larryzpl123.github.io/" if r["name"].lower() == "larryzpl123.github.io" else "https://larryzpl123.github.io/%s/" % r["name"]
+
+
+def title_html(r):
+    site = site_url(r)
+    if not site:
+        return '<a href="%s" target="_blank" rel="noopener">%s</a>' % (html.escape(r["html_url"]), html.escape(r["name"]))
+    return ('<a href="%s">%s</a><a class="code" href="%s" target="_blank" rel="noopener" title="Code on GitHub">Code</a>'
+            % (html.escape(site), html.escape(r["name"]), html.escape(r["html_url"])))
+
+
 def build(repos):
     repos = sorted(repos, key=lambda r: r.get("pushed_at") or "", reverse=True)
     table = [row_cells(r) for r in repos]
     w = [max(len(row[j]) for row in table) for j in range(3)]
     cols = " ".join("%dch" % (x + 3 if k < 2 else x) for k, x in enumerate(w))
-    rows = "".join('<article class="repo"><h3><a href="%s" target="_blank" rel="noopener">%s</a></h3>%s%s</article>'
-                   % (html.escape(r["html_url"]), html.escape(r["name"]),
+    rows = "".join('<article class="repo"><h3>%s</h3>%s%s</article>'
+                   % (title_html(r),
                       ("<p>%s</p>" % html.escape(r["description"])) if r.get("description") else "",
                       meta_html(c, cols)) for r, c in zip(repos, table))
     n = len(repos)

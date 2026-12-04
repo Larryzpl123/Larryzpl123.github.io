@@ -21,12 +21,12 @@
   function getJSON(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
 
   function ghRepos() {
-    return cached('stats-gh-v2', function () {
+    return cached('stats-gh-v3', function () {
       var out = [];
       function page(p) {
         return getJSON('https://api.github.com/users/' + USER + '/repos?per_page=100&type=owner&page=' + p).then(function (a) {
           a.forEach(function (x) {
-            out.push({ name: x.name, url: x.html_url, desc: x.description || '', lang: x.language || '', pushed: x.pushed_at,
+            out.push({ name: x.name, url: x.html_url, pages: !!x.has_pages, desc: x.description || '', lang: x.language || '', pushed: x.pushed_at,
                        stars: x.stargazers_count || 0, forks: x.forks_count || 0, fork: !!x.fork, topics: x.topics || [] });
           });
           return a.length === 100 && p < 10 ? page(p + 1) : out;
@@ -333,7 +333,12 @@
       $('count').textContent = list.length + (list.length === 1 ? ' repository' : ' repositories');
       var slice = list.slice((state.page - 1) * PER, state.page * PER);
       root.innerHTML = slice.length ? slice.map(function (r) {
-        return '<article class="repo"><h3><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a>' +
+        // a repo with its own Pages site opens that site (its README page or its own index); a small Code button keeps the repo
+        // one click away. Same rule as render_projects.py.
+        var site = r.pages ? (r.name.toLowerCase() === 'larryzpl123.github.io' ? 'https://larryzpl123.github.io/' : 'https://larryzpl123.github.io/' + r.name + '/') : '';
+        return '<article class="repo"><h3>' + (site
+            ? '<a href="' + esc(site) + '">' + esc(r.name) + '</a><a class="code" href="' + esc(r.url) + '" target="_blank" rel="noopener" title="Code on GitHub">Code</a>'
+            : '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a>') +
 '</h3>' +
           (r.desc ? '<p>' + esc(r.desc) + '</p>' : '') + '<div class="project-meta">' + cells(repoCells(r)) + '</div></article>';
       }).join('') : '<p class="empty">No repositories match.</p>';
