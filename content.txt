@@ -56,7 +56,7 @@ DESCRIPTION: I couldn't watch casual games stay scoreless, so I built a living r
 
 TAG: Web · 2024–present
 TITLE: Smart Schedule
-LINK: https://smartschedule.pythonanywhere.com/app
+LINK: https://smartschedule.pythonanywhere.com/sample
 REPO: https://github.com/Larryzpl123/smart-schedule
 DESCRIPTION: SSA's rotating Day 1–8 schedule is confusing, so I built a web app that folds it into one clean view.
 

@@ -31,7 +31,7 @@ USER, PER = "Larryzpl123", 12
 PAGE = Path(__file__).resolve().parent / "projects.html"
 DATES = Path(__file__).resolve().parent / "repo-dates.json"
 # Repositories that are plumbing for this site, not projects. Keep in step with HIDE in stats.js.
-HIDE = {"site-theme", "Larryzpl123.github.io"}
+HIDE = {"site-theme", "Larryzpl123.github.io", "Larryzpl123"}
 # Commit messages of this site's automatic commits (.github/workflows/project-404.yml). Keep in step with stats.js.
 BOT_MESSAGES = {"Show the site's 404 page", "Use the main site's look for this page", "Update the site theme"}
 FORK = "\ue000\ue001"   # two characters wide when columns are measured; drawn as the fork icon (same as stats.js)

@@ -13,7 +13,7 @@
   var mode = box.getAttribute('data-heads') || 'bold', prefix = box.getAttribute('data-prefix') || 's';
   var norm = function (s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
   var title = norm(box.getAttribute('data-title') || '');
-  var doc = null, lastW = 0, jumped = false;
+  var doc = null, lastW = 0, jumped = false, gen = 0;   // gen: only the newest draw may replace the pages
   function fallback() { box.innerHTML = '<div class="pdf-frame"><iframe src="' + src + '" title="' + name + ' (PDF)"></iframe></div>'; }
   if (!window.pdfjsLib) return fallback();
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -38,7 +38,15 @@
       if (!l) { l = { y: y, size: Math.abs(t.transform[0]), items: [] }; lines.push(l); }
       l.items.push(t);
     });
+    // a heading is a short line; a bold sentence inside a paragraph runs (nearly) the full width of the text block
+    var extent = function (l) {
+      var x0 = Math.min.apply(null, l.items.map(function (t) { return t.transform[4]; }));
+      var x1 = Math.max.apply(null, l.items.map(function (t) { return t.transform[4] + t.width; }));
+      return x1 - x0;
+    };
+    var full = Math.max.apply(null, lines.map(extent).concat([1]));
     lines.forEach(function (l) {
+      if (extent(l) > 0.8 * full) return;
       var bold = l.items.every(function (t) {
         var f = pg.commonObjs.has(t.fontName) ? pg.commonObjs.get(t.fontName) : null;
         return f && (f.bold || /bold|black|heavy/i.test(f.name || ''));
@@ -53,8 +61,18 @@
     });
   }
 
+  // dark theme: draw the pages in the site's colours (light text on the raised background) instead of a white sheet.
+  // pdf.js maps every colour on the page between these two by brightness, so figures keep their shading.
+  function pageColors() {
+    var r = document.documentElement;
+    if (r.getAttribute('data-theme') === 'light') return null;
+    var cs = getComputedStyle(r);
+    return { background: cs.getPropertyValue('--bg-elev').trim() || '#161B22', foreground: cs.getPropertyValue('--ink').trim() || '#E6EDF3' };
+  }
+
   function draw() {
     var w = box.clientWidth; if (!doc || Math.abs(w - lastW) < 2) return; lastW = w;
+    var colors = pageColors(), my = ++gen;
     var dpr = Math.min(window.devicePixelRatio || 1, 3), jobs = [];
     for (var n = 1; n <= doc.numPages; n++) jobs.push(doc.getPage(n));
     Promise.all(jobs).then(function (pages) {
@@ -90,13 +108,16 @@
           wrap.appendChild(mark);
           heads.push({ id: id, label: label, page: i, top: top, mark: mark });
         }
-        var render = pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+        var params = { canvasContext: c.getContext('2d'), viewport: vp };
+        if (colors) params.pageColors = colors;
+        var render = pg.render(params).promise;
         // the fonts are known once the page is drawn, so bold headings are read after rendering
         var hp = Promise.all([text, render]).then(function (r) {
           if (mode === 'caps') capsHeads(r[0], v, i, add); else boldHeads(r[0], v, pg, add);
         });
         return Promise.all([render, hp, tlp]);
       })).then(function () {
+        if (my !== gen) return;
         box.innerHTML = ''; box.appendChild(frag);
         var rail = document.querySelector('.rail'), R = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
         heads.sort(function (a, b) { return a.page - b.page || a.top - b.top; });
@@ -118,4 +139,6 @@
   }
   pdfjsLib.getDocument(src).promise.then(function (d) { doc = d; draw(); }).catch(fallback);
   var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(draw, 200); });
+  // redraw in the other colours when the theme is switched
+  new MutationObserver(function () { lastW = 0; draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 })();
