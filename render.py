@@ -61,6 +61,7 @@ INDEX_SECTION_ORDER = [
     "writing",
     "projects",
     "awards",
+    "timeline",
     "contact",
 ]
 

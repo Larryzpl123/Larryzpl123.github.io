@@ -1,0 +1,143 @@
+# Timeline. render_timeline.py turns this file into timeline.html (all entries, newest first, grouped by year)
+# and into the Timeline section of the home page (the five newest). Run it, or let the pre-commit hook run it.
+#
+# One entry per block, blocks separated by a blank line:
+#   START   YYYY-MM-DD
+#   END     empty for a single day, "now" for something still going on, or YYYY-MM-DD
+#   WHEN    optional: the date as shown, if it should not be worked out from START and END
+#   THREAD  Research, Writing, Building or Clubs
+#   TITLE   the name, shown in bold
+#   NOTE    optional: a few words after the name
+
+START: 2023-09-01
+END: now
+THREAD: Clubs
+TITLE: One Heart Sphere Foundation
+NOTE: volunteer; funded the “Small House” project
+
+START: 2024-07-06
+END: 2024-07-28
+WHEN: Jul 6 – 28, 2024
+THREAD: Building
+TITLE: HKU Summer Institute
+NOTE: Future Innovators in STEM; Advanced AI in Python
+
+START: 2024-08-01
+END: 2024-11-01
+THREAD: Research
+TITLE: Computational Neuroscience
+NOTE: University of Washington, on Coursera
+
+START: 2024-09-01
+END: now
+THREAD: Clubs
+TITLE: Founded the Computing Club
+NOTE: co-president
+
+START: 2024-09-01
+END: now
+THREAD: Building
+TITLE: Smart Schedule
+NOTE: class and homework planner for SSA’s rotating schedule
+
+START: 2024-09-01
+END: 2026-06-01
+THREAD: Building
+TITLE: Dorm foosball Elo system
+NOTE: 32 ranked players, 1,230 player-games
+
+START: 2024-12-05
+THREAD: Building
+TITLE: Caribou Senior Coding Contest
+NOTE: 1st of 53
+
+START: 2025-01-01
+END: 2025-12-31
+WHEN: 2025
+THREAD: Clubs
+TITLE: Foosball Club
+NOTE: president
+
+START: 2025-03-01
+THREAD: Research
+TITLE: Pittsburgh Regional Brain Bee
+NOTE: Runner-Up
+
+START: 2025-04-05
+THREAD: Building
+TITLE: Shady Hacks
+NOTE: Compute Award
+
+START: 2025-08-14
+THREAD: Writing
+TITLE: John Locke Essay Competition, History
+NOTE: Shortlisted
+
+START: 2025-08-19
+END: now
+THREAD: Research
+TITLE: Hippocampal CA1 microcircuit research
+
+START: 2025-09-01
+END: now
+THREAD: Research
+TITLE: Stanford Neuroscience Journal Club
+NOTE: remote, monthly
+
+START: 2025-09-01
+END: now
+THREAD: Clubs
+TITLE: Neuroscience Club
+NOTE: co-president, then president
+
+START: 2025-09-01
+END: now
+THREAD: Writing
+TITLE: Civilization VI leader and civilization mods
+NOTE: 21 on the Steam Workshop
+
+START: 2026-04-20
+THREAD: Writing
+TITLE: McCarthyism and academic freedom
+NOTE: HI300 research paper
+
+START: 2026-04-24
+END: now
+THREAD: Research
+TITLE: Motor-imagery BCI diagnostic framework
+
+START: 2026-05-13
+END: 2026-06-04
+WHEN: May 13 – Jun 4, 2026
+THREAD: Writing
+TITLE: The Cruelest Years
+NOTE: WWII strategy board game, Immersive term, team lead
+
+START: 2026-07-14
+THREAD: Research
+TITLE: CA1 preprint, version 2
+NOTE: retracts version 1’s conclusion
+
+START: 2026-07-23
+THREAD: Research
+TITLE: BCI preprint and code
+
+START: 2026-07-28
+THREAD: Research
+TITLE: Surrogate-model preprint
+
+START: 2026-09-01
+END: now
+THREAD: Building
+TITLE: SSA CS platform
+
+START: 2026-09-01
+END: now
+THREAD: Clubs
+TITLE: CS Department Associate
+
+START: 2026-10-01
+WHEN: Oct 2026
+THREAD: Writing
+TITLE: John Locke, History and Psychology
+NOTE: Commendation ×2

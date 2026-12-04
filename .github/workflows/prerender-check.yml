@@ -9,3 +9,5 @@ jobs:
         with: { python-version: '3.x' }
       # Fails the build if content.txt was edited without re-running render.py.
       - run: python3 render.py --check
+      # Fails the build if timeline.txt was edited without re-running render_timeline.py.
+      - run: python3 render_timeline.py --check
