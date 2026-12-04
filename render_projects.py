@@ -3,7 +3,7 @@
 
 The Projects page lists the repositories live from the GitHub API in the visitor's browser. Without
 JavaScript (search engines, AI tools that fetch the page) that list would be empty, so the same list is also
-written into the HTML between <!--REPOS--> ... <!--/REPOS--> (and the count and pager the same way).
+written into the HTML between <!--REPOS--> ... <!--/REPOS--> (and the count, pager and topic chips the same way).
 In a browser, stats.js then redraws the list from live data, so stars, forks and dates are always current;
 the snapshot only has to be close enough not to make the page jump.
 
@@ -90,6 +90,18 @@ def build(repos):
     return rows, "%d %s" % (n, "repository" if n == 1 else "repositories"), pager_html(max(1, -(-n // PER)))
 
 
+def topics_html(repos):
+    """Every GitHub topic shared by two or more repositories, most used first (same rule as stats.js)."""
+    n = {}
+    for x in repos:
+        for t in x.get("topics") or []:
+            n[t] = n.get(t, 0) + 1
+    top = sorted((t for t in n if n[t] >= 2), key=lambda t: (-n[t], t))
+    chip = lambda t, label: '<button type="button" class="chip-f" data-topic="%s" aria-pressed="%s">%s</button>' % (
+        html.escape(t), "true" if t == "" else "false", html.escape(label))
+    return (chip("", "All") + "".join(chip(t, t) for t in top)) if top else ""
+
+
 def put(doc, name, body):
     pat = r"(<!--%s-->).*?(<!--/%s-->)" % (name, name)
     if not re.search(pat, doc, flags=re.S):
@@ -105,7 +117,7 @@ def main():
         return 0
     rows, count, pager = build(repos)
     doc = PAGE.read_text(encoding="utf-8")
-    new = put(put(put(doc, "REPOS", rows), "COUNT", count), "PAGER", pager)
+    new = put(put(put(put(doc, "REPOS", rows), "COUNT", count), "PAGER", pager), "TOPICS", topics_html(repos))
     if new != doc:
         PAGE.write_text(new, encoding="utf-8")
         print("updated  projects.html (%s)" % count)

@@ -21,13 +21,13 @@
   function getJSON(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
 
   function ghRepos() {
-    return cached('stats-gh-v1', function () {
+    return cached('stats-gh-v2', function () {
       var out = [];
       function page(p) {
         return getJSON('https://api.github.com/users/' + USER + '/repos?per_page=100&type=owner&page=' + p).then(function (a) {
           a.forEach(function (x) {
             out.push({ name: x.name, url: x.html_url, desc: x.description || '', lang: x.language || '', pushed: x.pushed_at,
-                       stars: x.stargazers_count || 0, forks: x.forks_count || 0, fork: !!x.fork });
+                       stars: x.stargazers_count || 0, forks: x.forks_count || 0, fork: !!x.fork, topics: x.topics || [] });
           });
           return a.length === 100 && p < 10 ? page(p + 1) : out;
         });
@@ -255,7 +255,7 @@
             if (!r) throw new Error('no repo');
             meta.__cells = repoCells(r); meta.innerHTML = cells(meta.__cells);
           };
-          var gc = cacheGet('stats-gh-v1');
+          var gc = cacheGet('stats-gh-v2');
           if (gc) { try { renderR(gc); } catch (e) { meta.remove(); } }
           else jobs.push(ghRepos().then(renderR).catch(function () { meta.remove(); }));
         }
@@ -279,19 +279,29 @@
   }
 
   // ---------------------------------------------------------------- projects page
+  function topicChips(own) {
+    var n = {}; own.forEach(function (r) { (r.topics || []).forEach(function (t) { n[t] = (n[t] || 0) + 1; }); });
+    var top = Object.keys(n).filter(function (t) { return n[t] >= 2; }).sort(function (a, b) { return n[b] - n[a] || (a < b ? -1 : 1); });
+    var chip = function (t, label) { return '<button type="button" class="chip-f" data-topic="' + esc(t) + '" aria-pressed="false">' + esc(label) + '</button>'; };
+    return top.length ? chip('', 'All') + top.map(function (t) { return chip(t, t); }).join('') : '';
+  }
   function projectsPage() {
     var root = document.getElementById('repos'); if (!root) return;
-    var PER = 12, state = { q: '', lang: '', sort: 'pushed', page: 1 };
+    var PER = 12, state = { q: '', lang: '', sort: 'pushed', page: 1, topic: '' };
     var $ = function (id) { return document.getElementById(id); };
     var all = [], W = null;
     var hp = (location.hash.match(/p=(\d+)/) || [])[1]; if (hp) state.page = +hp;
+    var ht = (location.hash.match(/t=([^&]+)/) || [])[1]; if (ht) state.topic = decodeURIComponent(ht);
 
     function filtered() {
       var q = state.q.toLowerCase();
       var list = all.filter(function (r) {
         if (r.fork) return false;                       // forks are copies kept for reference, not my work
         if (state.lang && r.lang !== state.lang) return false;
-        return !q || (r.name + ' ' + r.desc).toLowerCase().indexOf(q) >= 0;
+        if (state.topic && (r.topics || []).indexOf(state.topic) < 0) return false;
+        // the search also looks at the GitHub topics, with or without their hyphens
+        var topics = (r.topics || []).join(' ');
+        return !q || (r.name + ' ' + r.desc + ' ' + topics + ' ' + topics.replace(/-/g, ' ')).toLowerCase().indexOf(q) >= 0;
       });
       var by = { pushed: function (a, b) { return b.pushed.localeCompare(a.pushed); },
                  stars: function (a, b) { return b.stars - a.stars || b.pushed.localeCompare(a.pushed); },
@@ -325,7 +335,9 @@
           b('›', state.page + 1, state.page === last) + b('»', last, state.page === last) +
           '<label class="jump">Go to page <input type="number" min="1" max="' + last + '" value="' + state.page + '" aria-label="Page number" /></label>';
       }
-      if (history.replaceState) history.replaceState(null, '', state.page > 1 ? '#p=' + state.page : location.pathname);
+      var hash = [state.topic ? 't=' + encodeURIComponent(state.topic) : '', state.page > 1 ? 'p=' + state.page : ''].filter(Boolean).join('&');
+      if (history.replaceState) history.replaceState(null, '', hash ? '#' + hash : location.pathname);
+      document.querySelectorAll('#topics .chip-f').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.topic === state.topic)); });
       document.querySelectorAll('.rail a[data-lang]').forEach(function (a) { if (a.dataset.lang === state.lang) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
       if (window.Rail) Rail.fill();
     }
@@ -334,11 +346,19 @@
     $('q').addEventListener('input', function (e) { state.q = e.target.value; state.page = 1; draw(); });
     $('lang').addEventListener('change', function (e) { state.lang = e.target.value; state.page = 1; draw(); });
     $('sort').addEventListener('change', function (e) { state.sort = e.target.value; state.page = 1; draw(); });
+    $('topics').addEventListener('click', function (e) {
+      var b = e.target.closest('.chip-f'); if (!b) return;
+      state.topic = b.dataset.topic === state.topic ? '' : b.dataset.topic; state.page = 1; draw();
+    });
 
     ghRepos().then(function (list) {
       all = list;
       var own = list.filter(function (r) { return !r.fork; });
       W = widths(own.map(repoCells));          // one set of column widths for every page, filter and sort
+      // topic chips: every GitHub topic that two or more repositories share, most used first (same rule as
+      // render_projects.py, which writes the same chips into the page so it does not jump)
+      $('topics').innerHTML = topicChips(own);
+      if (state.topic && !own.some(function (r) { return (r.topics || []).indexOf(state.topic) >= 0; })) state.topic = '';
       // the language menu lists only languages that a shown repo actually has
       var langs = []; own.forEach(function (r) { if (r.lang && langs.indexOf(r.lang) < 0) langs.push(r.lang); });
       langs.sort().forEach(function (l) { var o = document.createElement('option'); o.value = l; o.textContent = l; $('lang').appendChild(o); });
