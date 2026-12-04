@@ -79,15 +79,20 @@
   .pdf-btn:hover{border-color:var(--accent);color:var(--accent)}
   .pdf-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
   .pdf-btn.primary:hover{color:var(--bg);opacity:.9}
+  /* the pages' own light/dark button: as tall as the two links beside it */
+  .pdf-mode{background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 11px}
+  .pdf-mode[hidden]{display:none}
+  .pdf-mode svg{width:16px;height:16px;display:none}
+  .pdf-mode[data-mode="dark"] svg.icon-sun,.pdf-mode[data-mode="light"] svg.icon-moon{display:block}
   .pdf-pages{display:flex;flex-direction:column;gap:18px;margin-bottom:48px}
   .pdf-page{position:relative}
   .pdf-page a{position:absolute;display:block;z-index:3}
   .pdf-page a:hover{background:rgba(31,58,95,.08);outline:1px solid rgba(31,58,95,.35)}
-  .pdf-pages canvas{display:block;width:100%;height:auto;background:var(--bg-elev);border:1px solid var(--line);box-shadow:0 2px 14px rgba(0,0,0,.12)}
-  :root[data-theme="light"] .pdf-pages canvas{background:#fff}
-  /* dark theme: pdfview.js draws the pages in the site's own colours, so selection and link marks use the accent */
-  :root:not([data-theme="light"]) .textLayer ::selection{background:rgba(121,168,255,.35)}
-  :root:not([data-theme="light"]) .pdf-page a:hover{background:rgba(121,168,255,.10);outline-color:rgba(121,168,255,.45)}
+  .pdf-pages canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);box-shadow:0 2px 14px rgba(0,0,0,.12)}
+  /* pages in dark colours (pdfview.js sets .pdf-dark): selection and link marks use the accent */
+  .pdf-pages.pdf-dark canvas{background:var(--bg-elev)}
+  .pdf-pages.pdf-dark .textLayer ::selection{background:rgba(121,168,255,.35)}
+  .pdf-pages.pdf-dark .pdf-page a:hover{background:rgba(121,168,255,.10);outline-color:rgba(121,168,255,.45)}
   .pdf-ph{aspect-ratio:8.5/11;background:#fff;border:1px solid var(--line);box-shadow:0 2px 14px rgba(0,0,0,.12)}
   .pdf-frame{border:1px solid var(--line);background:var(--bg-elev);margin-bottom:48px}
   .pdf-frame iframe{display:block;width:100%;aspect-ratio:8.5/11;border:0;background:#fff}
@@ -128,6 +133,7 @@
     <div class="pdf-actions">
       <a class="pdf-btn primary" href="/cv.pdf" download="Peilin_Zhong_CV.pdf">Download PDF</a>
       <a class="pdf-btn" href="/cv.pdf" target="_blank" rel="noopener">Open in new tab</a>
+      <button class="pdf-btn pdf-mode" type="button" aria-label="Page colours" title="Page colours"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
     </div>
   </div>
   <div class="pdf-pages" id="pdfPages" aria-hidden="true" data-pdf="/cv.pdf" data-name="CV" data-heads="caps" data-prefix="cv" data-title="CV"><div class="pdf-ph"></div></div>
