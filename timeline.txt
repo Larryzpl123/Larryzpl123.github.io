@@ -9,7 +9,7 @@
 #   TITLE   the name, shown in bold
 #   NOTE    optional: a few words after the name
 
-START: 2023-09-01
+START: 2022-09-01
 END: now
 THREAD: Clubs
 TITLE: One Heart Sphere Foundation
@@ -118,7 +118,7 @@ THREAD: Research
 TITLE: CA1 preprint, version 2
 NOTE: retracts version 1’s conclusion
 
-START: 2026-07-23
+START: 2026-07-24
 THREAD: Research
 TITLE: BCI preprint and code
 
@@ -131,7 +131,7 @@ END: now
 THREAD: Building
 TITLE: SSA CS platform
 
-START: 2026-09-01
+START: 2026-10-01
 END: now
 THREAD: Clubs
 TITLE: CS Department Associate
