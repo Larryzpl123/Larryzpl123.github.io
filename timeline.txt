@@ -6,6 +6,7 @@
 #   END     empty for a single day, "now" for something still going on, or YYYY-MM-DD
 #   WHEN    optional: the date as shown, if it should not be worked out from START and END
 #   THREAD  Research, Writing, Building or Clubs
+#   LINK    optional: where the title goes (a page of this site, or the paper / project itself)
 #   TITLE   the name, shown in bold
 #   NOTE    optional: a few words after the name
 
@@ -51,12 +52,14 @@ START: 2024-09-01
 END: now
 THREAD: Building
 TITLE: Smart Schedule
+LINK: https://smartschedule.pythonanywhere.com/sample
 NOTE: class and homework planner for SSA’s rotating schedule
 
 START: 2025-03-01
 END: 2025-08-20
 THREAD: Building
 TITLE: Dorm foosball Elo system
+LINK: /FOOSBALL-ELOSYSTEM/
 NOTE: 32 ranked players, 1,230 player-games
 
 START: 2024-12-05
@@ -84,12 +87,14 @@ NOTE: Compute Award
 START: 2025-08-14
 THREAD: Writing
 TITLE: John Locke Essay Competition, History
+LINK: /works/history-2025.html
 NOTE: Shortlisted
 
 START: 2025-08-19
 END: now
 THREAD: Research
 TITLE: Hippocampal CA1 microcircuit research
+LINK: /CA1-simplification/
 
 START: 2025-09-01
 END: now
@@ -107,42 +112,50 @@ START: 2025-09-01
 END: now
 THREAD: Writing
 TITLE: Civilization VI leader and civilization mods
+LINK: /Larrys-Civ-6-mods/
 NOTE: 21 on the Steam Workshop
 
 START: 2026-04-20
 THREAD: Writing
 TITLE: McCarthyism and academic freedom
+LINK: /works/us-history-research-paper.html
 NOTE: HI300 research paper
 
 START: 2026-04-24
 END: now
 THREAD: Research
 TITLE: Motor-imagery BCI diagnostic framework
+LINK: /mi-bci-failure-diagnosis/
 
 START: 2026-05-13
 END: 2026-06-04
 WHEN: May 13 – Jun 4, 2026
 THREAD: Writing
 TITLE: The Cruelest Years
+LINK: /The-Cruelest-Years/
 NOTE: WWII strategy board game, Immersive term, team lead
 
 START: 2026-07-14
 THREAD: Research
 TITLE: CA1 preprint, version 2
+LINK: https://doi.org/10.5281/zenodo.21352530
 NOTE: retracts version 1’s conclusion
 
 START: 2026-07-24
 THREAD: Research
 TITLE: BCI preprint and code
+LINK: https://doi.org/10.5281/zenodo.21538628
 
 START: 2026-07-28
 THREAD: Research
 TITLE: Surrogate-model preprint
+LINK: https://doi.org/10.5281/zenodo.21645656
 
 START: 2026-09-01
 END: now
 THREAD: Building
 TITLE: SSA CS platform
+LINK: https://ssacs.pythonanywhere.com/
 
 START: 2026-10-01
 END: now
@@ -153,4 +166,5 @@ START: 2026-10-01
 WHEN: Oct 2026
 THREAD: Writing
 TITLE: John Locke, History and Psychology
+LINK: /#the-most-famous-stranger-in-the-world-does-che-d
 NOTE: Commendation ×2
