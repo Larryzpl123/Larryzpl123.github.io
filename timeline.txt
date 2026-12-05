@@ -138,18 +138,18 @@ NOTE: WWII strategy board game, Immersive term, team lead
 START: 2026-07-14
 THREAD: Research
 TITLE: CA1 preprint, version 2
-LINK: https://doi.org/10.5281/zenodo.21352530
+LINK: https://doi.org/10.5281/zenodo.21272958
 NOTE: retracts version 1’s conclusion
 
 START: 2026-07-24
 THREAD: Research
 TITLE: BCI preprint and code
-LINK: https://doi.org/10.5281/zenodo.21538628
+LINK: https://doi.org/10.5281/zenodo.21538627
 
 START: 2026-07-28
 THREAD: Research
 TITLE: Surrogate-model preprint
-LINK: https://doi.org/10.5281/zenodo.21645656
+LINK: https://doi.org/10.5281/zenodo.21645655
 
 START: 2026-09-01
 END: now
