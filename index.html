@@ -195,6 +195,11 @@
     .award-name a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);transition:color .2s,border-color .2s}
     .award-name a:hover{color:var(--accent);border-bottom-color:var(--accent)}
     .award-detail{font-family:var(--font-mono);font-size:11px;color:var(--muted);text-align:right;letter-spacing:.04em}
+    /* the first five (in content.txt order) show; the rest open with the button under the list */
+    .awards:not(.open) li:nth-child(n+6){display:none}
+    .awards-more{grid-column:2;justify-self:start;margin-top:14px;font-family:var(--font-mono);font-size:12px;color:var(--accent);background:none;border:0;padding:0;cursor:pointer}
+    .awards-more:hover{text-decoration:underline}
+    .awards-more[hidden]{display:none}
     .waveform-wrap{grid-column:2;margin-top:56px;padding-top:28px;border-top:1px solid var(--line-soft)}
     .waveform-label{font-family:var(--font-mono);font-size:10px;color:var(--accent);letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
     :root[data-theme="light"] .waveform-label{color:var(--muted)}
@@ -225,7 +230,7 @@
       .hero{grid-template-columns:1fr;gap:40px;padding:56px 0 48px}.hero h1{font-size:clamp(54px,13vw,84px)}.tagline{font-size:16px}
       .photo-frame{width:100%;max-width:320px}
       section{padding:56px 0}.section-header,.content{grid-template-columns:1fr;gap:14px}.section-num{padding-top:0}.section-title{font-size:28px}
-      .content-body,.projects,.awards,.contact-grid,.waveform-wrap{grid-column:1}
+      .content-body,.projects,.awards,.awards-more,.contact-grid,.waveform-wrap{grid-column:1}
       .projects{grid-template-columns:1fr}.project:nth-child(odd){padding-right:0;border-right:none}.project:nth-child(even){padding-left:0}
       .chipbar{grid-column:1}.projects.filtered .project.pos-l,.projects.filtered .project.pos-r{padding-left:0;padding-right:0;border-right:none}
       .contact-grid{grid-template-columns:1fr}
@@ -338,7 +343,7 @@
       </div></section>
 
     <section id="awards"><div class="section-header"><div class="section-num">VI.</div><h2 class="section-title">Awards &amp; Activities</h2></div>
-      <div class="content"><div></div><ul class="awards" data-content="awards"><!--R:awards--><li><span class="award-year">2026</span><span class="award-name">John Locke Global Essay Competition, Commendation (History, Psychology)</span><span class="award-detail">History &amp; Psychology</span></li><li><span class="award-year">2025</span><span class="award-name">John Locke Global Essay Competition, Shortlist (History)</span><span class="award-detail">History</span></li><li><span class="award-year">2025</span><span class="award-name">Brain Bee, Regional Runner-Up (2nd)</span><span class="award-detail">Neuroscience</span></li><li><span class="award-year">2024</span><span class="award-name">Caribou Senior Coding Contest, 1st Place</span><span class="award-detail">Computing</span></li><li><span class="award-year">2025</span><span class="award-name">Shady Hacks, Compute Award, Victor</span><span class="award-detail">Hackathon</span></li><li><span class="award-year">2025</span><span class="award-name">Stanford Math Tournament, Calculus 5th &amp; Algebra HM</span><span class="award-detail">Math</span></li><li><span class="award-year">2024</span><span class="award-name">Berkeley Math Tournament, Distinguished Honorable Mention</span><span class="award-detail">Math</span></li><li><span class="award-year">2024–26</span><span class="award-name">Math League, National Qualifier (twice)</span><span class="award-detail">Math</span></li><li><span class="award-year">2026</span><span class="award-name">AP Scholar with Distinction · College Board National Recognition</span><span class="award-detail">College Board</span></li><li><span class="award-year">2024–present</span><span class="award-name">Founder &amp; Co-President · Computing Club  ·  President · Neuroscience Club</span><span class="award-detail">Shady Side Academy</span></li><li><span class="award-year">2025–present</span><span class="award-name">Stanford Neuroscience Journal Club (Stanford Neurosurgery)</span><span class="award-detail">Member · remote</span></li><li><span class="award-year">2023–24</span><span class="award-name">The Duke of Edinburgh's International Award</span><span class="award-detail">Bronze</span></li><!--/R--></ul></div></section>
+      <div class="content"><div></div><ul class="awards" data-content="awards"><!--R:awards--><li><span class="award-year">2026</span><span class="award-name">John Locke Global Essay Competition, Commendation (History, Psychology)</span><span class="award-detail">History &amp; Psychology</span></li><li><span class="award-year">2025</span><span class="award-name">John Locke Global Essay Competition, Shortlist (History)</span><span class="award-detail">History</span></li><li><span class="award-year">2025</span><span class="award-name">Brain Bee, Regional Runner-Up (2nd)</span><span class="award-detail">Neuroscience</span></li><li><span class="award-year">2024</span><span class="award-name">Caribou Senior Coding Contest, 1st Place</span><span class="award-detail">Computing</span></li><li><span class="award-year">2025</span><span class="award-name">Shady Hacks, Compute Award, Victor</span><span class="award-detail">Hackathon</span></li><li><span class="award-year">2025</span><span class="award-name">Stanford Math Tournament, Calculus 5th &amp; Algebra HM</span><span class="award-detail">Math</span></li><li><span class="award-year">2024</span><span class="award-name">Berkeley Math Tournament, Distinguished Honorable Mention</span><span class="award-detail">Math</span></li><li><span class="award-year">2024–26</span><span class="award-name">Math League, National Qualifier (twice)</span><span class="award-detail">Math</span></li><li><span class="award-year">2026</span><span class="award-name">AP Scholar with Distinction · College Board National Recognition</span><span class="award-detail">College Board</span></li><li><span class="award-year">2024–present</span><span class="award-name">Founder &amp; Co-President · Computing Club  ·  President · Neuroscience Club</span><span class="award-detail">Shady Side Academy</span></li><li><span class="award-year">2025–present</span><span class="award-name">Stanford Neuroscience Journal Club (Stanford Neurosurgery)</span><span class="award-detail">Member · remote</span></li><li><span class="award-year">2023–24</span><span class="award-name">The Duke of Edinburgh's International Award</span><span class="award-detail">Bronze</span></li><!--/R--></ul><button type="button" class="awards-more" id="awardsMore" aria-expanded="false" hidden>Show all</button><noscript><style>.awards li{display:grid !important}</style></noscript></div></section>
 
     <section id="timeline"><div class="section-header"><div class="section-num">VII.</div><h2 class="section-title">Timeline</h2></div>
       <div class="content"><div></div><div class="content-body"><!--TL--><ol class="tl"><li class="tl-span" data-t="Research"><span class="tl-when">Nov 2026 – Dec 2026</span><span class="tl-what"><b><a href="/lab.html#rdimc">Rotational dynamics in motor cortex</a></b>, Linear Algebra project with Ryan Gong<span class="tl-tag">Research</span></span></li><li class="tl-span" data-t="Clubs"><span class="tl-when">Oct 2026 – now</span><span class="tl-what"><b>CS Department Associate</b><span class="tl-tag">Clubs &amp; service</span></span></li><li class="" data-t="Writing"><span class="tl-when">Oct 2026</span><span class="tl-what"><b><a href="/#the-most-famous-stranger-in-the-world-does-che-d">John Locke, History and Psychology</a></b>, Commendation ×2<span class="tl-tag">History &amp; writing</span></span></li><li class="tl-span" data-t="Building"><span class="tl-when">Sep 2026 – now</span><span class="tl-what"><b><a href="https://ssacs.pythonanywhere.com/" target="_blank" rel="noopener">SSA CS platform</a></b><span class="tl-tag">Building</span></span></li><li class="" data-t="Research"><span class="tl-when">Jul 28, 2026</span><span class="tl-what"><b><a href="https://doi.org/10.5281/zenodo.21645655" target="_blank" rel="noopener">Surrogate-model preprint</a></b><span class="tl-tag">Research</span></span></li></ol><!--/TL--><a class="tl-more" href="timeline.html">Full timeline &rarr;</a></div></div>
@@ -495,6 +500,19 @@
     })();
   </script>
   <script src="rail.js"></script>
+  <script>
+    // Awards: the first five show; the button opens the rest ("Show all 12") and closes them again
+    (function () {
+      const ul = document.querySelector('.awards'), b = document.getElementById('awardsMore'); if (!ul || !b) return;
+      const sync = () => {
+        const n = ul.children.length, open = ul.classList.contains('open');
+        b.hidden = n <= 5; b.textContent = open ? 'Show fewer' : 'Show all ' + n; b.setAttribute('aria-expanded', String(open));
+      };
+      b.addEventListener('click', () => { ul.classList.toggle('open'); sync(); });
+      new MutationObserver(sync).observe(ul, { childList: true });   // content.txt may re-render the list
+      sync();
+    })();
+  </script>
   <script src="stats.js" defer></script>
 </body>
 </html>
