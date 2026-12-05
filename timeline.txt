@@ -168,3 +168,10 @@ THREAD: Writing
 TITLE: John Locke, History and Psychology
 LINK: /#the-most-famous-stranger-in-the-world-does-che-d
 NOTE: Commendation ×2
+
+START: 2026-11-20
+END: 2026-12-17
+THREAD: Research
+TITLE: Rotational dynamics in motor cortex
+LINK: /lab.html#rdimc
+NOTE: Linear Algebra project with Ryan Gong
