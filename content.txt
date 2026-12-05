@@ -11,7 +11,7 @@ I also build things that simply have to work: a platform where students taking C
 === CURRENTLY ===
 Three **computational-neuroscience preprints** out this year: one recovering emergent gamma in a reduced **CA1 microcircuit**, one diagnosing why **motor-imagery BCIs** fail, one showing that smooth surrogate models certify firing patterns a real neuron cannot produce.
 
-Building **SSA CS**, a platform where students taking CS courses run and simulate code on multiple test worlds; the CS chair put it on the department agenda for review.
+Maintaining and continuing to develop **SSA CS**, a practice site for CS courses: eight different courses, where students can run their code in their browser and check it for efficiency, code size compared to a sample solution, and robustness; some courses are still under development.
 
 Founder and co-president of the **Computing Club**, president of the **Neuroscience Club** at Shady Side Academy.
 
@@ -28,7 +28,7 @@ I'm also drawn to the **history and philosophy of science**: how ideas, institut
 TAG: Web · 2026–present
 TITLE: SSA CS Platform
 LINK: https://ssacs.pythonanywhere.com/
-DESCRIPTION: Built a platform where students taking CS courses run and simulate code (Karel the Robot, graphics problems) on multiple test worlds; the CS chair put it on the department agenda for review.
+DESCRIPTION: A practice site for the Shady Side Academy CS department, eight courses: Problem Solving, Web Programming, Robotics (VEX), Computer Architecture, Discrete Structures, Data Structures, AP CS A and Artificial Intelligence, each with five or more Advanced Challenges. Students' code runs in their browser (Python, Java, C++, Prolog, simulators); nothing is uploaded.
 
 TAG: Games · 2026
 TITLE: The Cruelest Years: WWII Strategy Board Game

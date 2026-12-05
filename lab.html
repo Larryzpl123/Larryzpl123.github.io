@@ -184,6 +184,11 @@
     <h2>Rotational dynamics in motor cortex</h2>
     <div class="embed-box"><iframe class="embed" src="/RDIMC/" title="Rotational dynamics in motor cortex (the project's site)" loading="lazy"></iframe></div>
     <div class="meta"><a href="/RDIMC/" target="_blank" rel="noopener">Open the full site &#8599;</a></div>
+    <details class="caveats" data-key="rdimc"><summary class="k">Caveats</summary><ul>
+      <li>A Linear Algebra class project with Ryan Gong.</li>
+      <li>Controls: drag to orbit; W/S or the scroll wheel zoom; A/D and Q/E move; R resets the view; &larr; &rarr; switch monkey, model or session.</li>
+      <li>Data: monkey N, the example data in the jPCA code pack of Churchland et al. (2012); monkey J, MC_Maze (DANDI 000128); the monkey army, every maze-task session in DANDI 000070; BCI, BCI Competition IV data set 2a.</li>
+      <li>The BCI tab is an independent, simplified analysis for this demo.</li></ul></details>
   </section>
 
   <section class="demo" id="flyvis">
@@ -206,6 +211,13 @@
     </div>
     <canvas id="fsp" aria-label="A targeted lesion against three random lesions of the same size"></canvas>
     <div class="verdict" id="fOut">&nbsp;</div>
+    <details class="caveats" data-key="flyvis"><summary class="k">Caveats</summary><ul>
+      <li>Three models of 51 available.</li>
+      <li>Hand-built grating stimuli, 15 trials per class, one noise family, one operating point (SNR = 1.0, itself created by added noise).</li>
+      <li>Three lesion seeds per dose; for two same-size targeted sets the matched random controls are the same three draws.</li>
+      <li>Anatomical lesions are not optimized, so nothing here bounds &ldquo;the worst possible k-pathway lesion&rdquo;.</li>
+      <li>Which pathways matter is model-dependent: onto T4 is below all randoms in one network and inside the random range in another.</li>
+      <li>This is a simulated system; none of it is evidence about human recordings.</li></ul></details>
   </section>
 
   <section class="demo" id="surrogate">
@@ -302,7 +314,7 @@
       </ul></details>
   </section>
 
-  <footer>1: the project&rsquo;s own site, a linear-algebra class project with Ryan Gong (<a href="https://github.com/Larryzpl123/RDIMC">github.com/Larryzpl123/RDIMC</a>). 2: per-lesion values from the repository&rsquo;s results (step5_all_models.csv, step6_both_models.csv; <a href="https://github.com/Larryzpl123/flyvis-separability">github.com/Larryzpl123/flyvis-separability</a>), each lesion averaged over its three noise draws; correlations recomputed live. 3: Connor-Stevens neuron, kinetics from Fehrman &amp; Meliza (2024), RK4 at 0.01 ms in your browser; measured curve from the preprint&rsquo;s code release (<a href="https://doi.org/10.5281/zenodo.21645655">10.5281/zenodo.21645655</a>). 4: per-subject values from the analysis archive (<a href="https://doi.org/10.5281/zenodo.21537476">10.5281/zenodo.21537476</a>); correlations and intervals recomputed live. 5: spike generator, Welch spectrum, prominence statistics and Poisson surrogates ported from the CA1 archive (<a href="https://doi.org/10.5281/zenodo.21265445">10.5281/zenodo.21265445</a>).</footer>
+  <footer>1: the project&rsquo;s own site, a Linear Algebra class project with Ryan Gong (<a href="https://github.com/Larryzpl123/RDIMC">github.com/Larryzpl123/RDIMC</a>). 2: per-lesion values from the repository&rsquo;s results (step5_all_models.csv, step6_both_models.csv; <a href="https://github.com/Larryzpl123/flyvis-separability">github.com/Larryzpl123/flyvis-separability</a>), each lesion averaged over its three noise draws; correlations recomputed live. 3: Connor-Stevens neuron, kinetics from Fehrman &amp; Meliza (2024), RK4 at 0.01 ms in your browser; measured curve from the preprint&rsquo;s code release (<a href="https://doi.org/10.5281/zenodo.21645655">10.5281/zenodo.21645655</a>). 4: per-subject values from the analysis archive (<a href="https://doi.org/10.5281/zenodo.21537476">10.5281/zenodo.21537476</a>); correlations and intervals recomputed live. 5: spike generator, Welch spectrum, prominence statistics and Poisson surrogates ported from the CA1 archive (<a href="https://doi.org/10.5281/zenodo.21265445">10.5281/zenodo.21265445</a>).</footer>
 <div class="tip" id="tip"></div>
 </div>
 
