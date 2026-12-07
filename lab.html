@@ -78,6 +78,8 @@
   button.plain.demo-btn{margin:2px 0 4px;font-family:var(--font-mono);font-size:12px;padding:5px 11px}
   .demo-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
   .toc{list-style:decimal;margin:0 0 10px 22px;font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+  /* the list of demos repeats the section rail; show it only when the rail is not on screen (narrow windows, or rail turned off) */
+  @media (min-width:1240px){ :root:not([data-rail="off"]) .toc{display:none} }
   .toc a{color:var(--ink-soft);text-decoration:none} .toc a:hover{color:var(--accent)}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chip{font:inherit;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:transparent;color:var(--ink-soft);cursor:pointer}
@@ -148,11 +150,11 @@
 <body>
   <nav class="rail" aria-label="Demos" data-spy style="--n:5">
     <span class="rail-track" aria-hidden="true"><span class="rail-fill"></span></span>
-    <a href="#rdimc"><b>Dynamics</b><span>I</span><i></i></a>
-    <a href="#flyvis"><b>Ground truth</b><span>II</span><i></i></a>
-    <a href="#surrogate"><b>Write side</b><span>III</span><i></i></a>
-    <a href="#bci"><b>Read side</b><span>IV</span><i></i></a>
-    <a href="#comb"><b>Rhythm</b><span>V</span><i></i></a>
+    <a href="#rdimc" title="Rotational dynamics in motor cortex"><b>Dynamics</b><span>I</span><i></i></a>
+    <a href="#flyvis" title="Does a classifier-free separability index track real decodability?"><b>Ground truth</b><span>II</span><i></i></a>
+    <a href="#surrogate" title="Ask a neuron for a firing rate"><b>Write side</b><span>III</span><i></i></a>
+    <a href="#bci" title="75 subjects, three cohorts"><b>Read side</b><span>IV</span><i></i></a>
+    <a href="#comb" title="A gamma peak under a theta comb"><b>Rhythm</b><span>V</span><i></i></a>
   </nav>
 
 <div class="wrap">
