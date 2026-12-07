@@ -124,6 +124,8 @@
     :root[data-theme="light"] .section-title{font-weight:400;font-variation-settings:"opsz" 60}
     .content{display:grid;grid-template-columns:80px 1fr;gap:32px}
     .content-body{grid-column:2;max-width:720px}
+    /* the timeline is a list, not prose: it takes the full column like the project cards and awards */
+    #timeline .content-body{max-width:none}
     .content-body p{margin-bottom:18px;font-size:16.5px;color:var(--ink-soft)}
     :root[data-theme="light"] .content-body p{font-size:17.5px}
     :root[data-theme="light"] .content-body p,:root[data-theme="light"] .project p,:root[data-theme="light"] .tagline{font-weight:430}
