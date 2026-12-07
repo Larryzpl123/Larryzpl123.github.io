@@ -10,9 +10,10 @@ ol.tl li[hidden]{display:none}
 .tl-what{font-size:16px;color:var(--ink-soft)}
 .tl-what b{font-weight:500;color:var(--ink)}
 :root[data-theme="light"] .tl-what b{font-weight:450}
-/* a linked title looks like the others until hovered, as the project titles on the home page */
-.tl-what b a{color:inherit;text-decoration:none;transition:color .2s}
-.tl-what b a:hover{color:var(--accent)}
+/* a linked title: a thin underline marks it as a link (the same on the home page and on timeline.html) */
+.tl-what b a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(121,168,255,.3);transition:color .2s,border-color .2s}
+:root[data-theme="light"] .tl-what b a{border-bottom-color:var(--line)}
+.tl-what b a:hover{color:var(--accent);border-bottom-color:var(--accent)}
 .tl-tag{display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:1px}
 .tl-more{display:inline-block;margin:16px 0 0 27px;font-family:var(--font-mono);font-size:12px;color:var(--accent);text-decoration:none}
 .tl-more:hover{text-decoration:underline}
