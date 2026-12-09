@@ -445,11 +445,12 @@
   // ---------------------------------------------------------------- contact: copy the e-mail address in one click
   function enhanceContact() {
     document.querySelectorAll('[data-content="contacts"] a[href^="mailto:"]').forEach(function (a) {
-      if (a.parentNode.querySelector('.copy-btn')) return;
+      var item = a.closest('.contact-item') || a.parentNode;   // the button sits at the card's top right, level with the label
+      if (item.querySelector('.copy-btn')) return;
       var b = document.createElement('button'); b.type = 'button'; b.className = 'copy-btn'; b.textContent = 'Copy';
       b.setAttribute('aria-label', 'Copy e-mail address');
       b.addEventListener('click', function () { copy(a.getAttribute('href').replace(/^mailto:/, ''), b); });
-      a.parentNode.appendChild(b);
+      item.appendChild(b);
     });
   }
   // run on the pre-rendered page straight away (no jump after the first paint); if the content loader

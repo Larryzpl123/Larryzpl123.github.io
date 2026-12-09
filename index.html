@@ -184,7 +184,8 @@
     .cite-head{display:flex;gap:10px;align-items:center;font-family:var(--font-mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
     .cite-head button{font-family:var(--font-mono);font-size:11px;text-transform:none;letter-spacing:0;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--ink-soft);padding:3px 9px;cursor:pointer}
     .cite-head button:hover{border-color:var(--accent);color:var(--accent)}
-    .copy-btn{display:block;margin:10px 0 0;font-family:var(--font-mono);font-size:11px;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--ink-soft);padding:2px 8px;cursor:pointer;vertical-align:middle}
+    .contact-item:has(.copy-btn){position:relative}
+    .copy-btn{position:absolute;top:20px;right:24px;margin:0;font-family:var(--font-mono);font-size:11px;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--ink-soft);padding:2px 8px;cursor:pointer;vertical-align:middle}
     .copy-btn:hover{border-color:var(--accent);color:var(--accent)}
     .cite pre{white-space:pre-wrap;word-break:break-word;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft);background:var(--bg);border:1px solid var(--line-soft);padding:8px 10px;margin:0 0 8px}
     .awards{list-style:none;grid-column:2}
