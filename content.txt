@@ -162,7 +162,7 @@ TITLE: Smooth Surrogate Models Approve Impossible Firing Patterns: A Hidden Flaw
 LINK: https://doi.org/10.5281/zenodo.21645655
 DESCRIPTION: Independent research on the write side of a neural interface. Optimizing stimulation against a smooth, differentiable surrogate of a neuron's rate-current curve certifies target firing rates the real cell cannot produce: the surrogate reports zero error while the neuron stays silent. Whether that happens is set by the cell's onset bifurcation class, and a feasibility screen against the true curve removes it. Python, with full code. *Zenodo preprint.*
 
-TAG: U.S. History · research paper
+TAG: History · research paper
 TITLE: McCarthyism's Effects on Academic Freedom and Higher Education
 LINK: /works/us-history-research-paper.html
 DESCRIPTION: A semester-long research paper arguing that the Second Red Scare damaged the American university less through congressional pressure than through administrative capitulation: loyalty oaths and HUAC hearings did the visible work, but it was universities policing themselves that made the damage stick. Institutions failed the value they claimed to exist for.
