@@ -407,7 +407,7 @@
     // The body above is pre-rendered from content.txt by render.py, so the page
     // has real text with JS off. At runtime we re-hash content.txt:
     //   match     -> the pre-render is current, leave it alone
-    //   mismatch  -> content.txt wins, re-render live, and show a STALE banner
+    //   mismatch  -> content.txt wins, re-render live; STALE banner only on a local preview
     //   no fetch  -> keep the pre-render
     const sha256hex = async (s) => {
       const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
@@ -497,7 +497,12 @@
       if (live && live === pre) { fadeIn(); ready(); return; }    // in sync — nothing to do
 
       renderLive(splitSections(text));                   // content.txt always wins
-      if (live) staleBanner(pre, live);
+      // Live site: a mismatch only means the browser cached an older index.html (Pages caches for 10 min)
+      // while content.txt was fetched fresh; the page above is already the current content, so say nothing.
+      // Local preview: it means render.py has not been run, so show the banner.
+      const local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+      if (live && local) staleBanner(pre, live);
+      else if (live) console.info('[render] cached index.html is older than content.txt; showing the current content.txt');
       fadeIn(); ready();
     })();
   </script>

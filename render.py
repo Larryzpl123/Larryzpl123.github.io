@@ -17,7 +17,7 @@ CONTRACT WITH THE BROWSER
     At load time the page fetches content.txt and re-hashes it:
         hash matches   -> keep the pre-rendered DOM, do nothing
         hash differs   -> re-render from content.txt (content.txt always wins)
-                          and show a red STALE banner + console.error
+                          and, on a local preview only, a red STALE banner + console.error
         fetch fails    -> keep the pre-rendered DOM
     So if you edit content.txt and forget to run this, the live site is still
     correct -- it just yells at you until you re-run it.
