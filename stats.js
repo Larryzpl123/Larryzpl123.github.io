@@ -358,7 +358,9 @@
     function draw() {
       var list = filtered(), last = Math.max(1, Math.ceil(list.length / PER));
       state.page = Math.min(Math.max(1, state.page), last);
-      $('count').textContent = list.length + (list.length === 1 ? ' repository' : ' repositories');
+      // more than one page: which ones are showing, "13–24 of 31 repositories"
+      $('count').textContent = (list.length > PER ? ((state.page - 1) * PER + 1) + '\u2013' + Math.min(state.page * PER, list.length) + ' of ' : '') +
+        list.length + (list.length === 1 ? ' repository' : ' repositories');
       var slice = list.slice((state.page - 1) * PER, state.page * PER);
       root.innerHTML = slice.length ? slice.map(function (r) {
         // a repo with its own Pages site opens that site (its README page or its own index); a small Repo button keeps the repo

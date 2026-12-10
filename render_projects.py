@@ -156,7 +156,8 @@ def build(repos):
                       ("<p>%s</p>" % html.escape(r["description"])) if r.get("description") else "",
                       meta_html(c, cols)) for r, c in zip(repos, table))
     n = len(repos)
-    return rows, "%d %s" % (n, "repository" if n == 1 else "repositories"), pager_html(max(1, -(-n // PER)))
+    shown = ("1\u2013%d of " % PER) if n > PER else ""          # page 1 of several: "1–12 of 31 repositories", as stats.js
+    return rows, "%s%d %s" % (shown, n, "repository" if n == 1 else "repositories"), pager_html(max(1, -(-n // PER)))
 
 
 # GitHub topics that name a programming language: not shown as chips (the language menu covers them).
