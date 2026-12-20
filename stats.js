@@ -24,7 +24,11 @@
   // (.github/workflows/project-404.yml), which must not count as updates. Keep both in step with render_projects.py.
   var HIDE = ['site-theme', 'Larryzpl123.github.io', 'Larryzpl123'];
   var BOT_MESSAGES = ["Show the site's 404 page", "Use the main site's look for this page", "Update the site theme"];
-  var GH_KEY = 'stats-gh-v4';
+  var GH_KEY = 'stats-gh-v5';
+  // forks are left out of the Projects page, except these: forks whose main copy lives in an organization of mine
+  // (Cross-Dimension-Duel's is G-a-m-e/Cross-Dimension-Duel). Keep in step with render_projects.py.
+  var SHOW_FORKS = ['Cross-Dimension-Duel'];
+  function shown(r) { return !r.fork || SHOW_FORKS.indexOf(r.name) >= 0; }
   // "Updated" = the newest commit that is not an automatic one. repo-dates.json (written by render_projects.py) has it
   // for every repo as of the last site build; a repo pushed since then is looked up here (one request, cached).
   function realDates(list) {
@@ -335,7 +339,7 @@
     function filtered() {
       var q = state.q.toLowerCase();
       var list = all.filter(function (r) {
-        if (r.fork) return false;                       // forks are copies kept for reference, not my work
+        if (!shown(r)) return false;                    // forks are copies kept for reference, not my work
         if (state.lang && langsOf(r).indexOf(state.lang) < 0) return false;
         if (state.topic && (r.topics || []).indexOf(state.topic) < 0) return false;
         // the search also looks at the GitHub topics, with or without their hyphens
@@ -400,7 +404,7 @@
 
     ghRepos().then(function (list) {
       all = list;
-      var own = list.filter(function (r) { return !r.fork; });
+      var own = list.filter(shown);
       W = widths(own.map(repoCells));          // one set of column widths for every page, filter and sort
       // topic chips: every GitHub topic (other than a language) that two or more repositories share, most used first (same rule as
       // render_projects.py, which writes the same chips into the page so it does not jump)

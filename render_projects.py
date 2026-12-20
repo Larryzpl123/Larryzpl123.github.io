@@ -7,7 +7,7 @@ written into the HTML between <!--REPOS--> ... <!--/REPOS--> (and the count, pag
 In a browser, stats.js then redraws the list from live data, so stars, forks and dates are always current;
 the snapshot only has to be close enough not to make the page jump.
 
-Mirrors stats.js: forks are left out, newest update first, 12 per page, the same row format and columns.
+Mirrors stats.js: forks are left out (except SHOW_FORKS), newest update first, 12 per page, the same row format and columns.
 
 "Updated" is the date of the newest commit that is not one of this site's own automatic commits (the daily
 workflow adds a 404 page and the theme settings to every project site, which would otherwise make every repo look
@@ -28,6 +28,9 @@ import urllib.request
 from pathlib import Path
 
 USER, PER = "Larryzpl123", 12
+# forks are left out, except these: forks whose main copy lives in an organization of mine
+# (Cross-Dimension-Duel's is G-a-m-e/Cross-Dimension-Duel). Same list as stats.js.
+SHOW_FORKS = ["Cross-Dimension-Duel"]
 PAGE = Path(__file__).resolve().parent / "projects.html"
 DATES = Path(__file__).resolve().parent / "repo-dates.json"
 # Repositories that are plumbing for this site, not projects. Keep in step with HIDE in stats.js.
@@ -71,7 +74,7 @@ def fetch():
         if len(batch) < 100:
             break
         page += 1
-    return [x for x in out if not x.get("fork") and x["name"] not in HIDE]
+    return [x for x in out if (not x.get("fork") or x["name"] in SHOW_FORKS) and x["name"] not in HIDE]
 
 
 def real_updates(repos):

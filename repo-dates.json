@@ -7,9 +7,13 @@
   "pushed": "2026-12-04T18:38:22Z",
   "updated": "2026-09-08T12:45:54Z"
  },
+ "Cross-Dimension-Duel": {
+  "pushed": "2026-12-20T16:49:39Z",
+  "updated": "2026-09-06T23:39:02Z"
+ },
  "FOOSBALL-ELOSYSTEM": {
-  "pushed": "2026-12-04T00:25:08Z",
-  "updated": "2026-07-27T11:24:23Z"
+  "pushed": "2026-12-10T15:20:37Z",
+  "updated": "2026-12-10T15:20:37Z"
  },
  "Games": {
   "pushed": "2026-12-04T18:38:26Z",
@@ -40,8 +44,8 @@
   "updated": "2026-04-21T05:26:29Z"
  },
  "RDIMC": {
-  "pushed": "2026-12-09T00:57:35Z",
-  "updated": "2026-12-09T00:57:33Z"
+  "pushed": "2026-12-18T18:11:41Z",
+  "updated": "2026-12-18T18:11:39Z"
  },
  "ROM": {
   "pushed": "2026-04-14T01:36:07Z",
@@ -56,8 +60,8 @@
   "updated": "2025-11-05T01:23:26Z"
  },
  "Skybreak--Protocol": {
-  "pushed": "2026-12-10T00:31:10Z",
-  "updated": "2026-12-10T00:31:08Z"
+  "pushed": "2026-12-20T03:36:16Z",
+  "updated": "2026-12-20T03:36:15Z"
  },
  "Slope-Derivative": {
   "pushed": "2026-12-04T18:38:40Z",
@@ -88,8 +92,8 @@
   "updated": "2026-02-12T16:22:32Z"
  },
  "dose": {
-  "pushed": "2026-12-10T00:13:49Z",
-  "updated": "2026-12-09T19:14:17Z"
+  "pushed": "2026-12-10T19:34:27Z",
+  "updated": "2026-12-10T19:34:26Z"
  },
  "flyvis-separability": {
   "pushed": "2026-12-04T18:38:24Z",
@@ -103,13 +107,17 @@
   "pushed": "2026-07-05T12:41:05Z",
   "updated": "2026-07-05T12:41:05Z"
  },
+ "rift-of-ages": {
+  "pushed": "2026-12-20T16:46:04Z",
+  "updated": "2026-12-20T16:46:03Z"
+ },
  "sat-practice": {
   "pushed": "2026-12-04T18:38:38Z",
   "updated": "2026-09-12T00:39:46Z"
  },
  "smart-schedule": {
-  "pushed": "2026-12-04T18:38:42Z",
-  "updated": "2026-12-04T14:32:58Z"
+  "pushed": "2026-12-14T17:50:00Z",
+  "updated": "2026-12-14T17:49:58Z"
  },
  "ssa_e-dining": {
   "pushed": "2026-12-04T00:51:03Z",
