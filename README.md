@@ -1,6 +1,6 @@
 # larryzpl123.github.io
 
-Personal site for Peilin (Larry) Zhong — computational neuroscience, brain-computer interfaces, and history.
+Personal site for Peilin Larry Zhong — computational neuroscience, brain-computer interfaces, and history.
 
 **Live at [larryzpl123.github.io](https://larryzpl123.github.io)**
 
@@ -73,7 +73,7 @@ To disable analytics entirely, delete the `<script data-goatcounter=...>` tag fr
 
 ## Identity metadata
 
-`index.html` carries a JSON-LD `Person` block binding the three name forms — `Peilin Zhong` (the name on the papers), `Larry Zhong`, and `Peilin (Larry) Zhong` — to one ORCID, plus `sameAs` links to GitHub, LinkedIn and the Zenodo DOIs. This exists because "Peilin Zhong" is also an active CS researcher; the block is what tells a search engine which one this site is about. If you add a profile anywhere, add it to `sameAs`.
+`index.html` carries a JSON-LD `Person` block binding the name forms — `Peilin Larry Zhong` (the name on the papers from December 2026), `Larry Zhong`, and the earlier `Peilin (Larry) Zhong` and `Peilin Zhong` — to one ORCID, plus `sameAs` links to GitHub, LinkedIn and the Zenodo DOIs. This exists because "Peilin Zhong" is also an active CS researcher; the block is what tells a search engine which one this site is about. If you add a profile anywhere, add it to `sameAs`.
 
 ## Editing the site
 

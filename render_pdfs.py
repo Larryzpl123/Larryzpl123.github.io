@@ -23,7 +23,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SITE = "https://larryzpl123.github.io"
-ME = "Peilin (Larry) Zhong"
+ME = "Peilin Larry Zhong"
 
 
 def pdf_text(pdf, cv):

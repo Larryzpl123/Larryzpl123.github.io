@@ -22,7 +22,7 @@
 
   // Repositories that are plumbing for this site, not projects; and the messages of the site's own automatic commits
   // (.github/workflows/project-404.yml), which must not count as updates. Keep both in step with render_projects.py.
-  var HIDE = ['site-theme', 'Larryzpl123.github.io', 'Larryzpl123'];
+  var HIDE = ['site-theme', 'Larryzpl123.github.io', 'Larryzpl123', 'open-problem-runs'];
   var BOT_MESSAGES = ["Show the site's 404 page", "Use the main site's look for this page", "Update the site theme"];
   var GH_KEY = 'stats-gh-v5';
   // forks are left out of the Projects page, except these: forks whose main copy lives in an organization of mine
@@ -66,7 +66,7 @@
     });
   }
   function zenodo(id) {
-    return cached('stats-zen-v1-' + id, function () {
+    return cached('stats-zen-v2-' + id, function () {
       return getJSON('https://zenodo.org/api/records/' + id).then(function (j) {
         var s = j.stats || {};
         return { title: j.metadata.title, creators: (j.metadata.creators || []).map(function (c) { return c.name; }),
@@ -181,7 +181,7 @@
       '  author    = {' + a.map(function (x) { return x.last + ', ' + x.first; }).join(' and ') + '},\n' +
       '  title     = {' + z.title + '},\n  year      = {' + year + '},\n  publisher = {Zenodo},\n' +
       (z.version ? '  version   = {' + z.version + '},\n' : '') +
-      '  doi       = {' + doi + '},\n  url       = {https://doi.org/' + doi + '},\n  note      = {Preprint}\n}';
+      '  doi       = {' + doi + '},\n  url       = {https://doi.org/' + doi + '},\n  note      = {Preprint}}';
     return { apa: apa, bib: bib };
   }
   function copy(text, btn) {
@@ -270,14 +270,14 @@
             });
             var cit = citations(z);
             det.innerHTML =
-              '<dl><dt>DOI</dt><dd><a href="https://doi.org/' + esc(z.conceptdoi) + '" target="_blank" rel="noopener">' + esc(z.conceptdoi) + '</a> <small>(always resolves to the latest version)</small></dd>' +
+              '<dl><dt>DOI</dt><dd><a href="https://doi.org/' + esc(z.conceptdoi) + '" target="_blank" rel="noopener">' + esc(z.conceptdoi) + '</a><br><small>(always resolves to the latest version)</small></dd>' +
               (z.version ? '<dt>Version</dt><dd>' + esc(z.version) + (z.date ? ', published ' + esc(fmtDate(z.date)) : '') + '</dd>' : '') +
-              '<dt>Counts</dt><dd><small>Views and downloads are unique and summed over all versions (Zenodo). Citations come from OpenAlex and are shown once there is at least one.</small></dd></dl>' +
+              '<dt>Counts</dt><dd><small>Views and downloads are unique and summed over all versions (Zenodo). Citations come from OpenAlex.</small></dd></dl>' +
               '<div class="cite"><div class="cite-head"><span>Cite</span><button type="button" data-f="apa">Copy APA</button><button type="button" data-f="bib">Copy BibTeX</button></div>' +
               '<pre class="cite-apa">' + esc(cit.apa) + '</pre><pre class="cite-bib">' + esc(cit.bib) + '</pre></div>';
             det.querySelectorAll('.cite button').forEach(function (b) { b.addEventListener('click', function () { copy(cit[b.dataset.f], b); }); });
           };
-          var zc = cacheGet('stats-zen-v1-' + id), oc = cacheGet('stats-oa-v1-' + doi);
+          var zc = cacheGet('stats-zen-v2-' + id), oc = cacheGet('stats-oa-v1-' + doi);
           if (zc && oc) renderZ(zc, oc.cited);
           else jobs.push(Promise.all([zenodo(id), openalex(doi)]).then(function (r) { renderZ(r[0], r[1].cited); }).catch(function () { (meta.closest('.meta-line') || meta).remove(); }));
         } else {
