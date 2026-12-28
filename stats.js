@@ -18,6 +18,7 @@
     if (!inflight[k]) inflight[k] = fn().then(function (d) { cacheSet(k, d); return d; }).finally(function () { delete inflight[k]; });
     return inflight[k];
   }
+  function fresh(k, fn) { return fn().then(function (d) { cacheSet(k, d); return d; }); }   // skip the cache, keep the answer
   function getJSON(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
 
   // Repositories that are plumbing for this site, not projects; and the messages of the site's own automatic commits
@@ -65,8 +66,8 @@
       return list.filter(function (r) { return HIDE.indexOf(r.name) < 0; });
     });
   }
-  function zenodo(id) {
-    return cached('stats-zen-v2-' + id, function () {
+  function zenodo(id, force) {
+    return (force ? fresh : cached)('stats-zen-v2-' + id, function () {
       return getJSON('https://zenodo.org/api/records/' + id).then(function (j) {
         var s = j.stats || {};
         return { title: j.metadata.title, creators: (j.metadata.creators || []).map(function (c) { return c.name; }),
@@ -75,8 +76,8 @@
       });
     });
   }
-  function openalex(doi) {
-    return cached('stats-oa-v1-' + doi, function () {
+  function openalex(doi, force) {
+    return (force ? fresh : cached)('stats-oa-v1-' + doi, function () {
       return getJSON('https://api.openalex.org/works/doi:' + doi).then(function (j) { return { cited: j.cited_by_count || 0 }; },
                                                                        function () { return { cited: 0 }; });
     });
@@ -250,6 +251,9 @@
           var id = zen[1], doi = '10.5281/zenodo.' + id;
           // with numbers already cached, draw at once (before the first paint), otherwise when they arrive
           var renderZ = function (z, cited) {
+            var oldDet = c.querySelector('.project-details'), wasOpen = !!(oldDet && !oldDet.hidden);
+            if (oldDet) oldDet.remove();
+            var oldBtn = c.querySelector('.details-btn'); if (oldBtn) oldBtn.remove();
             var date = z.date ? fmtDateFixed(z.date) : '', ver = z.version ? 'v' + z.version : '';
             var ic = function (k, x) { return x > 0 ? x.toLocaleString() + ' ' + k : ''; };   // number, then icon, like 3 ★
             meta.__full = [n(cited, 'citation'), n(z.views, 'view'), n(z.downloads, 'download'), date, ver];
@@ -268,6 +272,7 @@
               det.hidden = !det.hidden; btn.setAttribute('aria-expanded', String(!det.hidden)); btn.textContent = det.hidden ? 'Expand' : 'Collapse';
               if (!det.hidden && history.replaceState) history.replaceState(null, '', '#' + c.id);
             });
+            if (wasOpen) { det.hidden = false; btn.setAttribute('aria-expanded', 'true'); btn.textContent = 'Collapse'; }
             var cit = citations(z);
             det.innerHTML =
               '<dl><dt>DOI</dt><dd><a href="https://doi.org/' + esc(z.conceptdoi) + '" target="_blank" rel="noopener">' + esc(z.conceptdoi) + '</a><br><small>(always resolves to the latest version)</small></dd>' +
@@ -278,7 +283,12 @@
             det.querySelectorAll('.cite button').forEach(function (b) { b.addEventListener('click', function () { copy(cit[b.dataset.f], b); }); });
           };
           var zc = cacheGet('stats-zen-v2-' + id), oc = cacheGet('stats-oa-v1-' + doi);
-          if (zc && oc) renderZ(zc, oc.cited);
+          if (zc && oc) {
+            renderZ(zc, oc.cited);
+            Promise.all([zenodo(id, true), openalex(doi, true)]).then(function (r) {
+              if (JSON.stringify(r[0]) !== JSON.stringify(zc) || r[1].cited !== oc.cited) { renderZ(r[0], r[1].cited); alignBox(); }
+            }).catch(function () {});
+          }
           else jobs.push(Promise.all([zenodo(id), openalex(doi)]).then(function (r) { renderZ(r[0], r[1].cited); }).catch(function () { (meta.closest('.meta-line') || meta).remove(); }));
         } else {
           var renderR = function (all) {
