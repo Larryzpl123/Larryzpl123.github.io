@@ -175,3 +175,11 @@ THREAD: Research
 TITLE: Rotational dynamics in motor cortex
 LINK: /lab.html#rdimc
 NOTE: Linear Algebra project with Ryan Gong
+
+START: 2026-12-28
+END: 2026-12-29
+WHEN: Dec 28 – 29, 2026
+THREAD: Research
+TITLE: Preprints released
+LINK: /#writing
+NOTE: new versions of all three: CA1 v6, BCI v4, surrogate v1.5
