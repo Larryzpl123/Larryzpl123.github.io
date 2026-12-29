@@ -85,9 +85,11 @@
 
   // ---------------------------------------------------------------- helpers
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-  function fmtDate(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }); }
+  // a date without a time (Zenodo's) is that calendar day everywhere, not UTC midnight (the day before in the US)
+  function toDate(iso) { return new Date(/^\d{4}-\d\d-\d\d$/.test(iso) ? iso + 'T00:00:00' : iso); }
+  function fmtDate(iso) { var d = toDate(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }); }
   function fmtDateFixed(iso) {
-    var d = new Date(iso); if (isNaN(d)) return '';
+    var d = toDate(iso); if (isNaN(d)) return '';
     var m = d.toLocaleDateString('en-US', { month: 'short' }), day = d.getDate();
     return m + ' ' + (day < 10 ? '\u2007' : '') + day + ', ' + d.getFullYear();
   }

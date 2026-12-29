@@ -157,13 +157,13 @@ TAG: Computational Neuroscience · preprint
 TITLE: Diagnosing motor-imagery failure: a four-step framework
 LINK: https://doi.org/10.5281/zenodo.21538627
 REPO: https://github.com/Larryzpl123/mi-bci-failure-diagnosis
-DESCRIPTION: Why do motor-imagery BCIs fail? A four-step diagnostic: classDis (Lotte & Jeunet, 2018) measures class separability before any decoder is trained; a transfer gate flags subjects who decode within a session but not across one; filter-bank CSP and a Riemannian classifier, each tested against its own permuted-label null, check whether a stronger decoder recovers them; and decoding the test session on its own separates a failure to transfer from an undecodable test session. Pooled across three cohorts (75 subjects), classDis tracks cross-session decoding at r = .66.
+DESCRIPTION: Why do motor-imagery BCIs fail? A four-step diagnostic: classDis (Lotte & Jeunet, 2018) measures class separability before any decoder is trained; a transfer gate flags subjects who decode within a session but not across one; filter-bank CSP and a Riemannian classifier, each tested against its own permuted-label null, check whether a stronger decoder recovers them; and decoding the test session on its own separates a failure to transfer from an undecodable test session. Pooled across three cohorts (75 subjects), classDis tracks cross-session decoding at r = .66.
 
 TAG: Computational Neuroscience · preprint
 TITLE: Smooth surrogate f-I curves approve impossible firing rates
 LINK: https://doi.org/10.5281/zenodo.21645655
 REPO: https://github.com/Larryzpl123/surrogate-write-blindness
-DESCRIPTION: For the write side of a neural interface: choosing the current for a target firing rate by inverting a smooth approximation of a neuron's f-I curve can show zero error against the approximation while the neuron does not fire at all. Under constant current the Hodgkin-Huxley neuron fires only from about 54 Hz up, so the currents computed for 30 Hz gave no spikes with all four approximations tested, including one with R² = 1.000. Type I models instead start firing at a few hertz, and screening the requests against the true firing range catches every infeasible one.
+DESCRIPTION: For the write side of a neural interface: choosing the current for a target firing rate by inverting a smooth approximation of a neuron's f-I curve can show zero error against the approximation while the neuron does not fire at all. Under constant current the Hodgkin-Huxley neuron fires only from about 54 Hz up, so the currents computed for 30 Hz gave no spikes with all four approximations tested, including one with R² = 1. Type I models instead start firing at a few hertz, and screening the requests against the true firing range catches every infeasible one.
 
 TAG: History · research paper
 TITLE: McCarthyism's Effects on Academic Freedom and Higher Education
