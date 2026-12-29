@@ -180,6 +180,6 @@ START: 2026-12-28
 END: 2026-12-29
 WHEN: Dec 28 – 29, 2026
 THREAD: Research
-TITLE: Preprints released
+TITLE: Three preprints revised
 LINK: /#writing
-NOTE: new versions of all three: CA1 v6, BCI v4, surrogate v1.5
+NOTE: CA1 v6.0, BCI v4.0.0, surrogate v1.5.0
