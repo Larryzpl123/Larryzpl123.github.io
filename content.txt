@@ -9,7 +9,7 @@ The question is not only a technical one. I spent a semester on a paper arguing 
 I also build things that simply have to work: a platform where students taking CS courses at my school run and simulate their code, and a rating engine that turned my dorm's foosball table into a social hub. What drives me is curiosity about the brain: how it computes, remembers, and might one day interface with machines, and I care about using what I build to help people, from a scholarship-funded housing project for rural families to reading with kids.
 
 === CURRENTLY ===
-Three **computational-neuroscience preprints** out this year: one recovering emergent gamma in a reduced **CA1 microcircuit**, one diagnosing why **motor-imagery BCIs** fail, one showing that smooth surrogate models certify firing patterns a real neuron cannot produce.
+Three **computational-neuroscience preprints** out this year: one testing which part of a gamma-band peak in a reduced **CA1 network** survives spike-train nulls, one diagnosing why **motor-imagery BCIs** fail, one showing that smooth surrogate f-I curves approve firing rates a real neuron cannot produce.
 
 Maintaining and continuing to develop **SSA CS**, a practice site for CS courses: eight different courses, where students can run their code in their browser and check it for efficiency, code size compared to a sample solution, and robustness; some courses are still under development.
 
@@ -148,19 +148,19 @@ LINK: https://www.shadysideacademy.org/
 
 === WORKS ===
 TAG: Computational Neuroscience · preprint
-TITLE: Screens Reject, Only Mechanism Confirms: Recovering Emergent Gamma in a Reduced Hippocampal CA1 Microcircuit
+TITLE: What survives the nulls? A pathway required for one peak, 20-90 Hz, in a reduced CA1 network
 LINK: https://doi.org/10.5281/zenodo.21272958
-DESCRIPTION: Independent research. It shows the standard spectral test is blind to genuine gamma on a theta-driven CA1 network, builds a comb-notch statistic to recover it, and confirms emergent gamma with a pre-registered PING test, reversing the study's own earlier conclusion. Python, with full code. *Zenodo preprint.*
+DESCRIPTION: Independent research on a reduced CA1 network (320 + 80 cells, driven at 6 Hz): which features of a 20-90 Hz peak in the summed spike-rate spectrum survive two spike-train nulls, one destroying fine time-scale structure and one destroying only between-cell correlations? In pre-registered replications, removing the E→I pathway removed or weakened the peak at 14 of 15 GABA decay times, and once firing rate was restored the two nulls agreed: E→I is required for the peak, consistent with PING. No conclusion is drawn about I→I. Python, with full code. *Zenodo preprint.*
 
 TAG: Computational Neuroscience · preprint
-TITLE: Diagnosing Motor-Imagery Failure: A Four-Step Framework
+TITLE: Diagnosing motor-imagery failure: a four-step framework
 LINK: https://doi.org/10.5281/zenodo.21538627
 DESCRIPTION: Independent research on why motor-imagery BCIs fail. A four-step diagnostic: classDis (Lotte & Jeunet, 2018) measures class separability before any decoder is trained; a transfer gate flags subjects who decode within a session but not across one; filter-bank CSP and a Riemannian classifier, each tested against its own permuted-label null, check whether a stronger decoder recovers them; and decoding the test session on its own separates a failure to transfer from an undecodable test session. Pooled across three cohorts (75 subjects), classDis tracks cross-session decoding at r = .66. Python, with full code. *Zenodo preprint.*
 
 TAG: Computational Neuroscience · preprint
-TITLE: Smooth Surrogate Models Approve Impossible Firing Patterns: A Hidden Flaw in Writing Brain Codes
+TITLE: Smooth surrogate f-I curves approve impossible firing rates
 LINK: https://doi.org/10.5281/zenodo.21645655
-DESCRIPTION: Independent research on the write side of a neural interface. Optimizing stimulation against a smooth, differentiable surrogate of a neuron's rate-current curve certifies target firing rates the real cell cannot produce: the surrogate reports zero error while the neuron stays silent. Whether that happens is set by the cell's onset bifurcation class, and a feasibility screen against the true curve removes it. Python, with full code. *Zenodo preprint.*
+DESCRIPTION: Independent research on the write side of a neural interface. Choosing the current for a target firing rate by inverting a smooth approximation of a neuron's f-I curve can show zero error against the approximation while the neuron does not fire at all. Under constant current the Hodgkin-Huxley neuron fires only from about 54 Hz up, so the currents computed for 30 Hz gave no spikes with all four approximations tested, including one with R² = 1.000. Type I models instead start firing at a few hertz, and screening the requests against the true firing range catches every infeasible one. Python, with full code. *Zenodo preprint.*
 
 TAG: History · research paper
 TITLE: McCarthyism's Effects on Academic Freedom and Higher Education
