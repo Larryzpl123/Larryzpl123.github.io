@@ -277,7 +277,7 @@
             det.innerHTML =
               '<dl><dt>DOI</dt><dd><a href="https://doi.org/' + esc(z.conceptdoi) + '" target="_blank" rel="noopener">' + esc(z.conceptdoi) + '</a><br><small>(always resolves to the latest version)</small></dd>' +
               (z.version ? '<dt>Version</dt><dd>' + esc(z.version) + (z.date ? ', published ' + esc(fmtDate(z.date)) : '') + '</dd>' : '') +
-              '<dt>Counts</dt><dd><small>Views and downloads are unique and summed over all versions (Zenodo). Citations come from OpenAlex.</small></dd></dl>' +
+              '<dt>Counts</dt><dd><small>Views and downloads are unique and summed over all versions (Zenodo).' + (cited > 0 ? ' Citations come from OpenAlex.' : '') + '</small></dd></dl>' +
               '<div class="cite"><div class="cite-head"><span>Cite</span><button type="button" data-f="apa">Copy APA</button><button type="button" data-f="bib">Copy BibTeX</button></div>' +
               '<pre class="cite-apa">' + esc(cit.apa) + '</pre><pre class="cite-bib">' + esc(cit.bib) + '</pre></div>';
             det.querySelectorAll('.cite button').forEach(function (b) { b.addEventListener('click', function () { copy(cit[b.dataset.f], b); }); });
