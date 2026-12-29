@@ -159,7 +159,7 @@ def project_block(e):
     # the card's id, as stats.js's slug(): lets a link such as /#the-most-famous-stranger-... land on the card
     cid = re.sub(r"^-|-$", "", re.sub(r"[^a-z0-9]+", "-", e.get("TITLE", "").lower()))[:48]
     return ('<div class="project" id="%s">%s%s%s<p>%s</p></div>'
-            % (cid, tag, h3, stats_slot(e.get("TITLE", ""), repo or link),
+            % (cid, tag, h3, stats_slot(e.get("TITLE", ""), link + " " + (repo or "")),
                render_inline(e.get("DESCRIPTION", ""))))
 
 
