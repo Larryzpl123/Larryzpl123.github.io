@@ -38,7 +38,23 @@
     var id = a.getAttribute('href').slice(1), t = id && document.getElementById(id); if (!t) return;
     e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (history.pushState) history.pushState(null, '', '#' + id);
+    moved = false;
   });
+  // the #section stays in the address while the visitor is at that section, so the link can be copied, and goes once they
+  // scroll on to another one. Only the visitor's own scrolling counts, not the smooth scroll above or the jump on arrival.
+  var moved = false;
+  ['wheel', 'touchmove'].forEach(function (ev) { addEventListener(ev, function () { moved = true; }, { passive: true }); });
+  addEventListener('keydown', function (e) { if (/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(e.key)) moved = true; });
+  addEventListener('mousedown', function (e) { if (e.clientX >= document.documentElement.clientWidth) moved = true; });   // the scroll bar
+  function dropHash() {
+    var id = location.hash.slice(1), t = moved && id && document.getElementById(id); if (!t) return;   // lab.html's #demo?settings never match
+    // still there: part of it is on screen. A rail section runs to the next one's heading (a README's target is only the heading)
+    var r = rail(), ls = r ? [].slice.call(r.querySelectorAll('a[href^="#"]')) : [], k = ls.map(function (x) { return x.getAttribute('href'); }).indexOf('#' + id);
+    var b = t.getBoundingClientRect(), next = k >= 0 && ls[k + 1] && document.getElementById(ls[k + 1].getAttribute('href').slice(1));
+    var end = next ? next.getBoundingClientRect().top : k >= 0 ? innerHeight : b.bottom;
+    if (b.top < innerHeight && end > 0) return;
+    try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
+  }
   var clicked = -1;
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('.rail a[href^="#"]'); if (!a) return;
@@ -75,7 +91,7 @@
   });
   addEventListener('storage', function (e) { if (e.key === 'rail') setRail(e.newValue === 'off'); });
   railLabel();
-  addEventListener('scroll', spy, { passive: true });
+  addEventListener('scroll', function () { spy(); dropHash(); }, { passive: true });
   addEventListener('resize', spy);
   function start() { setupButton(); showButton(); spy(); }
   // this script sits at the end of <body>, so the rail already exists: mark it now, before the first paint,
