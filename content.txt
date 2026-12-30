@@ -137,8 +137,8 @@ LINK:
 
 === CONTACTS ===
 LABEL: Email
-VALUE: 27zhongp@shadysideacademy.org
-LINK: mailto:27zhongp@shadysideacademy.org
+VALUE: larryzpl123@outlook.com
+LINK: mailto:larryzpl123@outlook.com
 
 LABEL: GitHub
 VALUE: github.com/Larryzpl123
