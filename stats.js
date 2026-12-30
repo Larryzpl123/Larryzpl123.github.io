@@ -348,11 +348,17 @@
     var PER = 12, state = { q: '', lang: '', sort: 'pushed', page: 1, topic: '' };
     var $ = function (id) { return document.getElementById(id); };
     var all = [], W = null;
-    var hp = (location.hash.match(/p=(\d+)/) || [])[1]; if (hp) state.page = +hp;
-    var ht = (location.hash.match(/t=([^&]+)/) || [])[1]; if (ht) state.topic = decodeURIComponent(ht);
+    // the search, menus, topic and page live in the address (projects.html?search=foosball&page=2), so a reload, Back or a
+    // shared link shows the same list. Older links kept the topic and page after a # (#t=…&p=…); those still work.
+    var url = new URLSearchParams(location.search), old = new URLSearchParams(location.hash.slice(1));
+    state.q = url.get('search') || ''; state.lang = url.get('lang') || '';
+    state.topic = url.get('topic') || old.get('t') || ''; state.page = +(url.get('page') || old.get('p')) || 1;
+    if (['stars', 'name'].indexOf(url.get('sort')) >= 0) state.sort = url.get('sort');
+    $('q').value = state.q; $('sort').value = state.sort;
+    if (state.q || state.lang || state.topic || state.page > 1 || state.sort !== 'pushed') root.style.visibility = 'hidden';   // not the default list first
 
     function filtered() {
-      var q = state.q.toLowerCase();
+      var q = state.q.trim().toLowerCase();
       var list = all.filter(function (r) {
         if (!shown(r)) return false;                    // forks are copies kept for reference, not my work
         if (state.lang && langsOf(r).indexOf(state.lang) < 0) return false;
@@ -401,8 +407,14 @@
           b('›', state.page + 1, state.page === last) + b('»', last, state.page === last) +
           '<label class="jump">Go to page <input type="number" min="1" max="' + last + '" value="' + state.page + '" aria-label="Page number" /></label>';
       }
-      var hash = [state.topic ? 't=' + encodeURIComponent(state.topic) : '', state.page > 1 ? 'p=' + state.page : ''].filter(Boolean).join('&');
-      if (history.replaceState) history.replaceState(null, '', hash ? '#' + hash : location.pathname);
+      root.style.visibility = '';
+      var u = new URLSearchParams();
+      if (state.q.trim()) u.set('search', state.q.trim());
+      if (state.lang) u.set('lang', state.lang);
+      if (state.topic) u.set('topic', state.topic);
+      if (state.sort !== 'pushed') u.set('sort', state.sort);
+      if (state.page > 1) u.set('page', state.page);
+      try { history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : '')); } catch (e) {}   // Safari limits how often
       document.querySelectorAll('#topics .chip-f').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.topic === state.topic)); });
       document.querySelectorAll('.rail a[data-lang]').forEach(function (a) { if (a.dataset.lang === state.lang) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
       if (window.Rail) Rail.fill();
@@ -428,6 +440,8 @@
       // the language menu lists every language a shown repo has, as its main language or as a topic
       var langs = []; own.forEach(function (r) { langsOf(r).forEach(function (l) { if (langs.indexOf(l) < 0) langs.push(l); }); });
       langs.sort().forEach(function (l) { var o = document.createElement('option'); o.value = l; o.textContent = l; $('lang').appendChild(o); });
+      if (langs.indexOf(state.lang) < 0) state.lang = '';
+      $('lang').value = state.lang;
       // right-hand rail: the same languages with their counts; a click filters like the menu does
       var rail = document.querySelector('.rail');
       if (rail) {
@@ -444,6 +458,7 @@
       }
       draw();
     }).catch(function () {
+      root.style.visibility = '';
       root.innerHTML = '<p class="empty">Couldn’t reach GitHub right now. <a href="https://github.com/' + USER + '?tab=repositories">See the repositories on GitHub</a>.</p>';
     });
   }
