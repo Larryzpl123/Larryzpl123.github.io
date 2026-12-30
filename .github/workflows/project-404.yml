@@ -1,20 +1,24 @@
 # Every repository with its own GitHub Pages site serves everything under larryzpl123.github.io/<repo>/, so a
-# missing page there gets GitHub's plain 404 instead of this site's. Once a day (and on demand) this adds
+# missing page there gets GitHub's plain 404 instead of this site's. Run by hand after making a new repository, this adds
 # .github/project-404.html as 404.html to each such site that has no 404.html yet; that file shows this site's
 # 404 page at the same address. A site that already has a 404.html is never touched.
 # The second step gives every site that GitHub renders from its README (no index page of its own) the main site's
 # top bar, fonts and colours: it writes a short _config.yml that points at the Jekyll layout in
-# Larryzpl123/site-theme, pinned to that repository's latest commit, and moves the pin when the theme changes (the
-# commit rebuilds the site). Sites named in README_TOO have their own index page and get their README rendered beside it, as
+# Larryzpl123/site-theme, pinned to that repository's latest commit. A site already set up is left alone, so an ordinary run
+# commits only to new repositories. Tick "update_theme" to move every site to the newest theme (one commit in each repository,
+# which rebuilds it and also puts it at the top of GitHub's "last updated" order). Sites named in README_TOO have their own index page and get their README rendered beside it, as
 # README.html. Any other site with its own index page, a .nojekyll, or a _config.yml it did not write is
 # never touched.
 # Needs the secret PAGES_404_TOKEN: a fine-grained token for all repositories with Contents (read and write)
 # and Pages (read).
 name: 404 page and theme for project sites
 on:
-  schedule:
-    - cron: '23 9 * * *'
   workflow_dispatch:
+    inputs:
+      update_theme:
+        description: 'Also move existing sites to the newest theme (commits to every repository)'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -50,6 +54,7 @@ jobs:
           OWNER: Larryzpl123
           THEME: site-theme
           README_TOO: ' FOOSBALL-ELOSYSTEM '
+          UPDATE_THEME: ${{ inputs.update_theme }}
         run: |
           theme_sha=$(gh api "repos/$OWNER/$THEME/commits/HEAD" --jq .sha) || { echo "No $OWNER/$THEME repository; nothing to do."; exit 0; }
           mark="# Added by Larryzpl123.github.io (.github/workflows/project-404.yml) so this README page uses the main site's look."
@@ -73,6 +78,7 @@ jobs:
             if old=$(gh api "repos/$OWNER/$repo/contents/$path?ref=$branch" 2>/dev/null); then
               if ! printf '%s' "$old" | jq -r .content | base64 -d | head -1 | grep -qxF "$mark"; then echo "skip   $repo (has its own _config.yml)"; continue; fi
               if printf '%s' "$old" | jq -r .content | base64 -d | cmp -s - "$config"; then echo "ok     $repo"; continue; fi
+              if [ "$UPDATE_THEME" != "true" ]; then echo "ok     $repo (older theme, left alone)"; continue; fi
               file_sha=$(printf '%s' "$old" | jq -r .sha)
               gh api -X PUT "repos/$OWNER/$repo/contents/$path" -f message="Update the site theme" -f content="$content" \
                 -f branch="$branch" -f sha="$file_sha" >/dev/null && echo "moved  $repo" || echo "FAILED $repo"

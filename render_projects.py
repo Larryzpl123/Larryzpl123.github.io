@@ -9,7 +9,7 @@ the snapshot only has to be close enough not to make the page jump.
 
 Mirrors stats.js: forks are left out (except SHOW_FORKS), newest update first, 12 per page, the same row format and columns.
 
-"Updated" is the date of the newest commit that is not one of this site's own automatic commits (the daily
+"Updated" is the date of the newest commit that is not one of this site's own automatic commits (the
 workflow adds a 404 page and the theme settings to every project site, which would otherwise make every repo look
 freshly updated). Those dates are written to repo-dates.json, which stats.js reads; a repo whose last push is newer
 than its entry there is looked up again in the browser.
