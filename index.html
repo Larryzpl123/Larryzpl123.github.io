@@ -230,14 +230,16 @@
     :root[data-theme="light"] .contact-value{font-family:var(--font-body);font-size:15px}
     .contact-value a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .2s,color .2s}
     .contact-value a:hover{border-color:var(--accent);color:var(--accent)}
-    /* after Contact: the other pages, for a visitor who has scrolled past the top bar (a div: the bare nav rule is the top bar's) */
-    .more-pages{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr)}
+    /* after Contact: the other pages, for a visitor who has scrolled past the top bar (the bare nav rule is the top bar's, so it is undone here).
+       No role attribute and no divs in either menu: Chrome's Reading mode drops those, and with them the links */
+    nav.more-pages{padding:0;border-bottom:none;border-top:1px solid var(--line);display:grid;justify-content:normal;align-items:normal;grid-template-columns:repeat(3,1fr)}
+    .more-pages p{display:contents}
     .more-pages a{padding:28px 32px 30px;border-left:1px solid var(--line);text-decoration:none}
-    .more-pages a:first-child{padding-left:0;border-left:none}
+    .more-pages p:first-child a{padding-left:0;border-left:none}
     .more-pages b{display:block;font-family:var(--font-display);font-size:20px;font-weight:500;color:var(--ink);transition:color .2s}
     .more-pages span{display:block;margin-top:6px;font-size:14.5px;line-height:1.5;color:var(--ink-soft)}
     .more-pages a:hover b{color:var(--accent)}
-    @media(max-width:768px){ .more-pages{grid-template-columns:1fr} .more-pages a{padding:20px 0;border-left:none} .more-pages a+a{border-top:1px solid var(--line)} }
+    @media(max-width:768px){ nav.more-pages{grid-template-columns:1fr;padding:0} .more-pages a{padding:20px 0;border-left:none} .more-pages p+p a{border-top:1px solid var(--line)} }
     footer{padding:40px 0 56px;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
     :root[data-theme="light"] footer{text-transform:none}
     ::selection{background:var(--accent);color:var(--bg)}
@@ -311,19 +313,19 @@
   <div class="container">
     <nav>
       <a class="brand" href="./">L.Z. — '27</a>
-      <div class="nav-right">
-        <div class="nav-links">
+      <span class="nav-right">
+        <span class="nav-links">
           <a href="./" aria-current="page">Home</a>
           <a href="lab.html">Explorables</a>
           <a href="projects.html">Projects</a>
           <a href="cv.html">CV</a>
-        </div>
+        </span>
         <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
         <button class="rail-toggle" type="button" aria-label="Hide section rail" title="Hide section rail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path class="rt-bar" d="M15 4.5v15"/></svg></button>
-      </div>
+      </span>
     </nav>
 
     <header class="hero">
@@ -368,11 +370,11 @@
     <section id="contact"><div class="section-head"><div class="section-num">VIII.</div><h2 class="section-title">Contact</h2></div>
       <address class="content"><div></div><ol class="contact-grid" data-content="contacts"><!--R:contacts--><li class="contact-item"><span class="contact-label">Email</span> <span class="contact-value"><a href="mailto:larryzpl123@outlook.com">larryzpl123@outlook.com</a></span></li><li class="contact-item"><span class="contact-label">GitHub</span> <span class="contact-value"><a href="https://github.com/Larryzpl123/">github.com/Larryzpl123</a></span></li><li class="contact-item"><span class="contact-label">LinkedIn</span> <span class="contact-value"><a href="https://www.linkedin.com/in/larry-zhong/">in/larry-zhong</a></span></li><li class="contact-item"><span class="contact-label">ORCID</span> <span class="contact-value"><a href="https://orcid.org/0009-0006-5542-8057">0009-0006-5542-8057</a></span></li><li class="contact-item"><span class="contact-label">Location</span> <span class="contact-value"><a href="https://www.visitpittsburgh.com/">Pittsburgh, PA</a></span></li><li class="contact-item"><span class="contact-label">School</span> <span class="contact-value"><a href="https://www.shadysideacademy.org/">Shady Side Academy</a></span></li><!--/R--></ol></address></section>
 
-    <div class="more-pages" role="navigation" aria-label="More pages">
-      <a href="lab.html"><b>Explorables &rarr;</b><span>Interactive demos of the research, live in the browser</span></a>
-      <a href="projects.html"><b>Projects &rarr;</b><span>Code, games and tools, with search</span></a>
-      <a href="cv.html"><b>CV &rarr;</b><span>Read it here or download the PDF</span></a>
-    </div>
+    <nav class="more-pages" aria-label="More pages">
+      <p><a href="lab.html"><b>Explorables &rarr;</b> <span>Interactive demos of the research, live in the browser</span></a></p>
+      <p><a href="projects.html"><b>Projects &rarr;</b> <span>Code, games and tools, with search</span></a></p>
+      <p><a href="cv.html"><b>CV &rarr;</b> <span>Read it here or download the PDF</span></a></p>
+    </nav>
 
     <footer><div>© 2026 Peilin Larry Zhong</div><div><span id="updated"></span>Pittsburgh</div></footer>
   </div>
