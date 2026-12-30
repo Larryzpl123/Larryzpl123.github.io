@@ -171,8 +171,8 @@ def award_block(e):
     if link:
         name = ('<a href="%s" target="_blank" rel="noopener">%s</a>'
                 % (escape_html(link), name))
-    return ('<li><span class="award-year">%s</span>'
-            '<span class="award-name">%s</span>'
+    return ('<li><span class="award-year">%s</span> '
+            '<span class="award-name">%s</span> '
             '<span class="award-detail">%s</span></li>'
             % (escape_html(e.get("YEAR", "")), name,
                escape_html(e.get("DETAIL", ""))))
@@ -183,8 +183,8 @@ def contact_block(e):
     link = e.get("LINK", "")
     if link:
         value = '<a href="%s">%s</a>' % (escape_html(link), value)
-    return ('<div class="contact-item"><div class="contact-label">%s</div>'
-            '<div class="contact-value">%s</div></div>'
+    return ('<li class="contact-item"><span class="contact-label">%s</span> '
+            '<span class="contact-value">%s</span></li>'
             % (escape_html(e.get("LABEL", "")), value))
 
 

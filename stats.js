@@ -99,13 +99,14 @@
   function n(x, word) { return x > 0 ? x.toLocaleString() + ' ' + word + (x === 1 || /s$/.test(word) ? '' : 's') : ''; }
   function slug(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48); }
   // a stats row = fixed columns; an empty string keeps its column (so numbers line up across cards) but shows nothing
+  // the icons carry their own size and colours for readers that drop the page's CSS (Chrome's Reading mode)
   // FORK stands for the fork icon inside a cell's text: two characters wide when columns are measured
   var FORK = '\uE000\uE001';
-  var FORK_SVG = '<svg class="fork" viewBox="0 0 16 16" role="img" aria-label="forks"><circle cx="4" cy="3" r="1.6"/><circle cx="12" cy="3" r="1.6"/><circle cx="8" cy="13" r="1.6"/><path d="M4 4.6v1.4c0 1.4 1 2.2 2.2 2.2h3.6C11 8.2 12 7.4 12 6V4.6M8 8.2v3.2"/></svg>';
+  var FORK_SVG = '<svg class="fork" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16" role="img" aria-label="forks"><circle cx="4" cy="3" r="1.6"/><circle cx="12" cy="3" r="1.6"/><circle cx="8" cy="13" r="1.6"/><path d="M4 4.6v1.4c0 1.4 1 2.2 2.2 2.2h3.6C11 8.2 12 7.4 12 6V4.6M8 8.2v3.2"/></svg>';
   // compact paper rows (used only when the word version does not fit its card): an icon stands for the word,
   // two characters wide like the fork icon; hovering it names it
   var CITE = '\uE002\uE003', VIEW = '\uE004\uE005', DOWN = '\uE006\uE007';
-  function icon(name, body) { return '<svg class="fork ico" viewBox="0 0 16 16" role="img" aria-label="' + name + '"><title>' + name + '</title>' + body + '</svg>'; }
+  function icon(name, body) { return '<svg class="fork ico" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16" role="img" aria-label="' + name + '"><title>' + name + '</title>' + body + '</svg>'; }
   var ICONS = [[FORK, FORK_SVG],
     [CITE, icon('citations', '<path d="M3.2 11.8c-.2-3.4 1-5.6 3.6-7M9.2 11.8c-.2-3.4 1-5.6 3.6-7"/><circle cx="4.6" cy="11" r="1.6"/><circle cx="10.6" cy="11" r="1.6"/>')],
     [VIEW, icon('views', '<path d="M1.5 8S3.9 3.6 8 3.6 14.5 8 14.5 8 12.1 12.4 8 12.4 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/>')],
@@ -114,7 +115,7 @@
     return list.map(function (x) {
       var h = esc(x || ''); ICONS.forEach(function (p) { h = h.split(p[0]).join(p[1]); });
       return '<span class="st">' + h + '</span>';
-    }).join('');
+    }).join(' ');
   }
   function repoCells(r) { return [[r.stars > 0 ? r.stars + ' \u2605' : '', r.forks > 0 ? r.forks + ' ' + FORK : ''].filter(Boolean).join('  '), (r.updated || r.pushed) ? 'Updated ' + fmtDateFixed(r.updated || r.pushed) : '', r.lang]; }
   // line columns up across every row in a group: each column gets the width of its longest entry (monospace font),

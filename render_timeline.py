@@ -64,8 +64,8 @@ def item(f):
     if f.get("LINK"):           # a page of this site opens in place; anything else in a new tab
         out = "" if f["LINK"].startswith("/") else ' target="_blank" rel="noopener"'
         title = '<a href="%s"%s>%s</a>' % (html.escape(f["LINK"]), out, title)
-    return ('<li class="%s" data-t="%s"><span class="tl-when">%s</span><span class="tl-what"><b>%s</b>%s'
-            '<span class="tl-tag">%s</span></span></li>') % (
+    return ('<li class="%s" data-t="%s"><span class="tl-when">%s</span> <span class="tl-what"><b>%s</b>%s'
+            ' <span class="tl-tag">%s</span></span></li>') % (
         "tl-span" if f.get("END") else "", f["THREAD"], e(when(f)), title, note, e(THREADS[f["THREAD"]]))
 
 

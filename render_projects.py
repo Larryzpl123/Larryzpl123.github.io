@@ -38,7 +38,7 @@ HIDE = {"site-theme", "Larryzpl123.github.io", "Larryzpl123", "open-problem-runs
 # Commit messages of this site's automatic commits (.github/workflows/project-404.yml). Keep in step with stats.js.
 BOT_MESSAGES = {"Show the site's 404 page", "Use the main site's look for this page", "Update the site theme"}
 FORK = "\ue000\ue001"   # two characters wide when columns are measured; drawn as the fork icon (same as stats.js)
-FORK_SVG = ('<svg class="fork" viewBox="0 0 16 16" role="img" aria-label="forks"><circle cx="4" cy="3" r="1.6"/>'
+FORK_SVG = ('<svg class="fork" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16" role="img" aria-label="forks"><circle cx="4" cy="3" r="1.6"/>'
             '<circle cx="12" cy="3" r="1.6"/><circle cx="8" cy="13" r="1.6"/>'
             '<path d="M4 4.6v1.4c0 1.4 1 2.2 2.2 2.2h3.6C11 8.2 12 7.4 12 6V4.6M8 8.2v3.2"/></svg>')
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
@@ -118,7 +118,7 @@ def meta_html(cells, cols):
         before = any(cells[: k + 1])
         cls = "st" + ("" if (nxt and before) else " nodot")
         spans.append('<span class="%s">%s</span>' % (cls, html.escape(x, quote=False).replace(FORK, FORK_SVG)))
-    return '<div class="project-meta" style="grid-template-columns: %s;">%s</div>' % (cols, "".join(spans))
+    return '<div class="project-meta" style="grid-template-columns: %s;">%s</div>' % (cols, " ".join(spans))
 
 
 def pager_html(last):
