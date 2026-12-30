@@ -14,19 +14,22 @@
 
   var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
   if (!nav || (nav.type !== 'reload' && nav.type !== 'back_forward')) return;
-  if (location.hash || !('scrollRestoration' in history)) return;   // a #link decides the position itself
+  if (!('scrollRestoration' in history)) return;
   var s = null;
   try { s = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
   if (!s || typeof s.y !== 'number') return;
 
+  // off only while this script holds the position. The setting is stored with the history entry, so leaving it off would
+  // make the next reload at a #section start from the top.
   history.scrollRestoration = 'manual';
   var stop = false, t0 = Date.now();
   ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (e) {
     addEventListener(e, function () { stop = true; }, { passive: true, capture: true });
   });
+  addEventListener('hashchange', function () { stop = true; });
   (function hold() {
-    if (stop) return;
+    if (stop || Date.now() - t0 > 4000) { history.scrollRestoration = 'auto'; return; }
     scrollTo(0, s.bottom ? document.documentElement.scrollHeight : s.y);
-    if (Date.now() - t0 < 4000) requestAnimationFrame(hold);
+    requestAnimationFrame(hold);
   })();
 })();
