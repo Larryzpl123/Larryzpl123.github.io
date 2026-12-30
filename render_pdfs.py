@@ -114,9 +114,9 @@ PAGE = """<!DOCTYPE html>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <script>
   (function () {{
-    var mode = null;   // the visitor's own choice from the toggle; none -> follow the system
+    var mode = null;   // the visitor's own choice from the toggle; none -> dark
     try {{ var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') mode = t; }} catch (e) {{}}
-    var eff = mode || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var eff = mode || 'dark';
     var r = document.documentElement;
     try {{ if (localStorage.getItem('rail') === 'off') r.setAttribute('data-rail', 'off'); }} catch (e) {{}}
     r.setAttribute('data-mode', eff);
@@ -255,12 +255,6 @@ PAGE = """<!DOCTYPE html>
     let mode = root.getAttribute('data-mode') === 'dark' ? 'dark' : 'light';
     apply(mode);
     btn.addEventListener('click', function () {{ mode = mode === 'light' ? 'dark' : 'light'; apply(mode); try {{ localStorage.setItem('theme', mode); }} catch (e) {{}} }});
-    // Until the visitor picks a theme, keep following the system when it changes.
-    const mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
-    if (mq) {{
-      const onSys = function () {{ let saved = null; try {{ saved = localStorage.getItem('theme'); }} catch (e) {{}} if (saved !== 'light' && saved !== 'dark') {{ mode = mq.matches ? 'dark' : 'light'; apply(mode); }} }};
-      if (mq.addEventListener) mq.addEventListener('change', onSys); else mq.addListener(onSys);
-    }}
   }})();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>

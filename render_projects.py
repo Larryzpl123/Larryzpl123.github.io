@@ -134,8 +134,15 @@ def pager_html(last):
             + '<label class="jump">Go to page <input type="number" min="1" max="%d" value="1" aria-label="Page number" /></label>' % last)
 
 
+# projects that run somewhere else: their name goes to the running site, not to the README page. Same list as stats.js.
+SITES = {"ssa_e-dining": "https://ssaedining.pythonanywhere.com/",
+         "smart-schedule": "https://smartschedule.pythonanywhere.com/sample"}
+
+
 def site_url(r):
     """The repo's own GitHub Pages site (its README page, or its own index), else None. Same rule as stats.js."""
+    if r["name"] in SITES:
+        return SITES[r["name"]]
     if not r.get("has_pages"):
         return None
     return "https://larryzpl123.github.io/" if r["name"].lower() == "larryzpl123.github.io" else "https://larryzpl123.github.io/%s/" % r["name"]

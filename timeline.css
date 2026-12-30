@@ -2,7 +2,7 @@
 .tl-year{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;color:var(--accent);margin:0 0 6px;scroll-margin-top:24px}
 .tl-year:not(:first-child){margin-top:30px}
 ol.tl{list-style:none;position:relative;margin:0 0 0 5px;padding:0;border-left:1px solid var(--line)}
-ol.tl li{position:relative;display:grid;grid-template-columns:140px 1fr;gap:20px;padding:9px 0 9px 22px;align-items:baseline}
+ol.tl li{position:relative;display:grid;grid-template-columns:140px 1fr;gap:28px;padding:9px 0 9px 22px;align-items:baseline}
 ol.tl li::before{content:'';position:absolute;left:-4px;top:17px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
 ol.tl li.tl-span::before{background:var(--bg);border:1px solid var(--accent);width:5px;height:5px}
 ol.tl li[hidden]{display:none}

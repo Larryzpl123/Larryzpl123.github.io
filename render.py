@@ -158,8 +158,10 @@ def project_block(e):
         tag = '<div class="project-top">%s%s</div>' % (tag, btn)
     # the card's id, as stats.js's slug(): lets a link such as /#the-most-famous-stranger-... land on the card
     cid = re.sub(r"^-|-$", "", re.sub(r"[^a-z0-9]+", "-", e.get("TITLE", "").lower()))[:48]
-    return ('<div class="project" id="%s">%s%s%s<p>%s</p></div>'
-            % (cid, tag, h3, stats_slot(e.get("TITLE", ""), link + " " + (repo or "")),
+    # SHOW: tag -> left out of "All", shown when the card's tag chip is picked
+    cls = "project tag-only" if e.get("SHOW", "").strip().lower() == "tag" else "project"
+    return ('<div class="%s" id="%s">%s%s%s<p>%s</p></div>'
+            % (cls, cid, tag, h3, stats_slot(e.get("TITLE", ""), link + " " + (repo or "")),
                render_inline(e.get("DESCRIPTION", ""))))
 
 

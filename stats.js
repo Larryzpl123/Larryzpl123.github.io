@@ -25,6 +25,8 @@
   // (.github/workflows/project-404.yml), which must not count as updates. Keep both in step with render_projects.py.
   var HIDE = ['site-theme', 'Larryzpl123.github.io', 'Larryzpl123', 'open-problem-runs'];
   var BOT_MESSAGES = ["Show the site's 404 page", "Use the main site's look for this page", "Update the site theme"];
+  // projects that run somewhere else: their name goes to the running site, not to the README page. Keep in step with render_projects.py.
+  var SITES = { 'ssa_e-dining': 'https://ssaedining.pythonanywhere.com/', 'smart-schedule': 'https://smartschedule.pythonanywhere.com/sample' };
   var GH_KEY = 'stats-gh-v5';
   // forks are left out of the Projects page, except these: forks whose main copy lives in an organization of mine
   // (Cross-Dimension-Duel's is G-a-m-e/Cross-Dimension-Duel). Keep in step with render_projects.py.
@@ -223,7 +225,7 @@
           var t = b.textContent;
           var k = 0;                         // the grid styles columns by nth-child, which hidden cards still count
           cards.forEach(function (c) {
-            var on = t === 'All' || c.dataset.cat === t;
+            var on = t === 'All' ? !c.classList.contains('tag-only') : c.dataset.cat === t;
             c.style.display = on ? '' : 'none';
             c.classList.remove('pos-l', 'pos-r', 'solo'); if (on) c.classList.add(k++ % 2 ? 'pos-r' : 'pos-l');
           });
@@ -381,7 +383,7 @@
       root.innerHTML = slice.length ? slice.map(function (r) {
         // a repo with its own Pages site opens that site (its README page or its own index); a small Repo button keeps the repo
         // one click away. Same rule as render_projects.py.
-        var site = r.pages ? (r.name.toLowerCase() === 'larryzpl123.github.io' ? 'https://larryzpl123.github.io/' : 'https://larryzpl123.github.io/' + r.name + '/') : '';
+        var site = SITES[r.name] || (r.pages ? (r.name.toLowerCase() === 'larryzpl123.github.io' ? 'https://larryzpl123.github.io/' : 'https://larryzpl123.github.io/' + r.name + '/') : '');
         return '<article class="repo"><h3>' + (site
             ? '<a href="' + esc(site) + '">' + esc(r.name) + '</a><a class="code" href="' + esc(r.url) + '" target="_blank" rel="noopener" title="Repository on GitHub">Repo &rarr;</a>'
             : '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a>') +

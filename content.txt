@@ -36,17 +36,17 @@ LINK: https://larryzpl123.github.io/The-Cruelest-Years/
 REPO: https://github.com/Larryzpl123/The-Cruelest-Years
 DESCRIPTION: Designed and led the build of a complex WWII wargame from scratch: 3D-printed units, a full rulebook and DLC, six playtests, and 8+ iterations to keep it deep but approachable.
 
+TAG: Games · 2026
+TITLE: Skybreak Protocol
+LINK: https://peilinzhong2008.github.io/Skybreak-Protocol/
+REPO: https://github.com/Larryzpl123/Skybreak-Protocol
+DESCRIPTION: Build a plane from parts, then fly it: a 3D dogfighting game in the browser (three.js). Waves and bosses, an AI ladder, co-op and PvP, daily maps and weather.
+
 TAG: Games · 2025–2026
 TITLE: Civilization VI Mods
 LINK: https://larryzpl123.github.io/Larrys-Civ-6-mods/
 REPO: https://github.com/Larryzpl123/Larrys-Civ-6-mods
 DESCRIPTION: Taught myself Lua, SQL, and XML to build original civilizations: part algorithm, part history research, part storytelling. Published to the Steam Workshop.
-
-TAG: Games · 2026
-TITLE: Skybreak Protocol
-LINK: https://peilinzhong2008.github.io/Skybreak-Protocol/
-REPO: https://github.com/Larryzpl123/Skybreak--Protocol
-DESCRIPTION: Build a plane from parts, then fly it: a 3D dogfighting game in the browser (three.js). Waves and bosses, an AI ladder, co-op and PvP, daily maps and weather.
 
 TAG: Web · 2025
 TITLE: Foosball Elo Rating & Ranking System
@@ -59,6 +59,20 @@ TITLE: Smart Schedule
 LINK: https://smartschedule.pythonanywhere.com/sample
 REPO: https://github.com/Larryzpl123/smart-schedule
 DESCRIPTION: SSA's rotating Day 1–8 schedule is confusing, so I built a web app that folds it into one clean view.
+
+TAG: Games · 2026
+SHOW: tag
+TITLE: Cross-Dimension Duel
+LINK: https://larryzpl123.github.io/Cross-Dimension-Duel/
+REPO: https://github.com/Larryzpl123/Cross-Dimension-Duel
+DESCRIPTION: A ball-battle auto-simulator in the browser: 100+ heroes, each reduced to one signature mechanic, bounce around an arena and fight until one side is left. Self-running 32-hero tournaments, with video recording built in. Plain JavaScript, no libraries.
+
+TAG: Games · 2025–2026
+SHOW: tag
+TITLE: Rift of Ages
+LINK: https://larryzpl123.github.io/rift-of-ages/
+REPO: https://github.com/Larryzpl123/rift-of-ages
+DESCRIPTION: A turn-based card battler, designed with my brother: eleven mythic heroes from different ages, each with its own 50-card deck. Play in the browser against the AI, on one screen or online, 1v1 or 3v3.
 
 === AWARDS ===
 YEAR: 2026
