@@ -182,7 +182,7 @@ DESCRIPTION: For the write side of a neural interface: choosing the current for 
 TAG: History · research paper
 TITLE: McCarthyism's Effects on Academic Freedom and Higher Education
 LINK: /works/us-history-research-paper.html
-DESCRIPTION: A semester-long research paper arguing that the Second Red Scare damaged the American university less through congressional pressure than through administrative capitulation: loyalty oaths and HUAC hearings did the visible work, but it was universities policing themselves that made the damage stick. Institutions failed the value they claimed to exist for.
+DESCRIPTION: A research paper arguing that the Second Red Scare damaged the American university less through congressional pressure than through administrative capitulation: loyalty oaths and HUAC hearings did the visible work, but it was universities policing themselves that made the damage stick. Institutions failed the value they claimed to exist for.
 
 TAG: History · John Locke 2025 (Shortlisted)
 TITLE: Beyond Shame and Pride: A Balanced Approach to National History
