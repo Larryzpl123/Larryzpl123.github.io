@@ -59,7 +59,7 @@ START: 2025-03-01
 END: 2025-08-20
 THREAD: Building
 TITLE: Dorm foosball Elo system
-LINK: /FOOSBALL-ELOSYSTEM/
+LINK: /FOOSBALL-ELOSYSTEM/README.html
 NOTE: 32 ranked players, 1,230 player-games
 
 START: 2024-12-05

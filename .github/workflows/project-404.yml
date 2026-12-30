@@ -5,7 +5,8 @@
 # The second step gives every site that GitHub renders from its README (no index page of its own) the main site's
 # top bar, fonts and colours: it writes a short _config.yml that points at the Jekyll layout in
 # Larryzpl123/site-theme, pinned to that repository's latest commit, and moves the pin when the theme changes (the
-# commit rebuilds the site). A site with its own index page, a .nojekyll, or a _config.yml it did not write is
+# commit rebuilds the site). Sites named in README_TOO have their own index page and get their README rendered beside it, as
+# README.html. Any other site with its own index page, a .nojekyll, or a _config.yml it did not write is
 # never touched.
 # Needs the secret PAGES_404_TOKEN: a fine-grained token for all repositories with Contents (read and write)
 # and Pages (read).
@@ -48,11 +49,12 @@ jobs:
           GH_TOKEN: ${{ secrets.PAGES_404_TOKEN }}
           OWNER: Larryzpl123
           THEME: site-theme
+          README_TOO: ' FOOSBALL-ELOSYSTEM '
         run: |
           theme_sha=$(gh api "repos/$OWNER/$THEME/commits/HEAD" --jq .sha) || { echo "No $OWNER/$THEME repository; nothing to do."; exit 0; }
           mark="# Added by Larryzpl123.github.io (.github/workflows/project-404.yml) so this README page uses the main site's look."
           printf '%s\nremote_theme: %s/%s@%s\nplugins:\n  - jekyll-remote-theme\n' "$mark" "$OWNER" "$THEME" "$theme_sha" > /tmp/config.yml
-          content=$(base64 -w0 /tmp/config.yml)
+          { cat /tmp/config.yml; printf 'include:\n  - README.md\n'; } > /tmp/config-readme.yml
           gh api --paginate "users/$OWNER/repos?type=owner&per_page=100" \
             --jq '.[] | select(.has_pages and (.fork | not) and .name != "Larryzpl123.github.io" and .name != "'"$THEME"'") | .name' |
           while read -r repo; do
@@ -62,12 +64,15 @@ jobs:
             branch=$2; dir=""; [ "$3" = "/docs" ] && dir=docs/
             list=contents; [ -n "$dir" ] && list=contents/docs
             names=$(gh api "repos/$OWNER/$repo/$list?ref=$branch" --jq '.[].name' 2>/dev/null) || { echo "FAILED $repo (cannot list its files)"; continue; }
-            if printf '%s\n' "$names" | grep -qixE 'index\.(html|htm|md|markdown)|\.nojekyll'; then echo "skip   $repo (has its own index page)"; continue; fi
+            config=/tmp/config.yml
+            case "$README_TOO" in *" $repo "*) config=/tmp/config-readme.yml;; esac
+            content=$(base64 -w0 "$config")
+            if [ "$config" = /tmp/config.yml ] && printf '%s\n' "$names" | grep -qixE 'index\.(html|htm|md|markdown)|\.nojekyll'; then echo "skip   $repo (has its own index page)"; continue; fi
             if ! printf '%s\n' "$names" | grep -qix 'readme\.md'; then echo "skip   $repo (no README)"; continue; fi
             path="${dir}_config.yml"
             if old=$(gh api "repos/$OWNER/$repo/contents/$path?ref=$branch" 2>/dev/null); then
               if ! printf '%s' "$old" | jq -r .content | base64 -d | head -1 | grep -qxF "$mark"; then echo "skip   $repo (has its own _config.yml)"; continue; fi
-              if printf '%s' "$old" | jq -r .content | base64 -d | cmp -s - /tmp/config.yml; then echo "ok     $repo"; continue; fi
+              if printf '%s' "$old" | jq -r .content | base64 -d | cmp -s - "$config"; then echo "ok     $repo"; continue; fi
               file_sha=$(printf '%s' "$old" | jq -r .sha)
               gh api -X PUT "repos/$OWNER/$repo/contents/$path" -f message="Update the site theme" -f content="$content" \
                 -f branch="$branch" -f sha="$file_sha" >/dev/null && echo "moved  $repo" || echo "FAILED $repo"

@@ -50,7 +50,7 @@ DESCRIPTION: Taught myself Lua, SQL, and XML to build original civilizations: pa
 
 TAG: Web · 2025
 TITLE: Foosball Elo Rating & Ranking System
-LINK: https://larryzpl123.github.io/FOOSBALL-ELOSYSTEM/
+LINK: https://larryzpl123.github.io/FOOSBALL-ELOSYSTEM/README.html
 REPO: https://github.com/Larryzpl123/FOOSBALL-ELOSYSTEM
 DESCRIPTION: I couldn't watch casual games stay scoreless, so I built a living rank system: offense/defense ratings, Fibonacci rank protection, a hidden rank, and a live web scoreboard. It ranked 32 players across 1,230 recorded player-games.
 

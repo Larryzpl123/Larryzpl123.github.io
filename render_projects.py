@@ -136,7 +136,8 @@ def pager_html(last):
 
 # projects that run somewhere else: their name goes to the running site, not to the README page. Same list as stats.js.
 SITES = {"ssa_e-dining": "https://ssaedining.pythonanywhere.com/",
-         "smart-schedule": "https://smartschedule.pythonanywhere.com/sample"}
+         "smart-schedule": "https://smartschedule.pythonanywhere.com/sample",
+         "FOOSBALL-ELOSYSTEM": "https://larryzpl123.github.io/FOOSBALL-ELOSYSTEM/README.html"}   # its index page is the scoreboard; the README links to it
 
 
 def site_url(r):
