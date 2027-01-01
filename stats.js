@@ -23,7 +23,7 @@
 
   // Repositories that are plumbing for this site, not projects; and the messages of the site's own automatic commits
   // (.github/workflows/project-404.yml), which must not count as updates. Keep both in step with render_projects.py.
-  var HIDE = ['site-theme', 'Larryzpl123.github.io', 'Larryzpl123', 'open-problem-runs'];
+  var HIDE = ['site-theme', 'Larryzpl123.github.io', 'Larryzpl123'];
   var BOT_MESSAGES = ["Show the site's 404 page", "Use the main site's look for this page", "Update the site theme"];
   // projects that run somewhere else: their name goes to the running site, not to the README page. Keep in step with render_projects.py.
   var SITES = { 'ssa_e-dining': 'https://ssaedining.pythonanywhere.com/', 'smart-schedule': 'https://smartschedule.pythonanywhere.com/sample',
