@@ -28,7 +28,7 @@
   // projects that run somewhere else: their name goes to the running site, not to the README page. Keep in step with render_projects.py.
   var SITES = { 'ssa_e-dining': 'https://ssaedining.pythonanywhere.com/', 'smart-schedule': 'https://smartschedule.pythonanywhere.com/sample',
     'FOOSBALL-ELOSYSTEM': 'https://larryzpl123.github.io/FOOSBALL-ELOSYSTEM/README.html' };   // its index page is the scoreboard; the README links to it
-  var GH_KEY = 'stats-gh-v5';
+  var GH_KEY = 'stats-gh-v6-' + HIDE.join();   // the saved list leaves out HIDE, so changing HIDE has to start a new one
   // forks are left out of the Projects page, except these: forks whose main copy lives in an organization of mine
   // (Cross-Dimension-Duel's is G-a-m-e/Cross-Dimension-Duel). Keep in step with render_projects.py.
   var SHOW_FORKS = ['Cross-Dimension-Duel'];
