@@ -141,20 +141,13 @@ SITES = {"ssa_e-dining": "https://ssaedining.pythonanywhere.com/",
 
 
 def site_url(r):
-    """The repo's own GitHub Pages site (its README page, or its own index), else None. Same rule as stats.js."""
-    if r["name"] in SITES:
-        return SITES[r["name"]]
-    if not r.get("has_pages"):
-        return None
-    return "https://larryzpl123.github.io/" if r["name"].lower() == "larryzpl123.github.io" else "https://larryzpl123.github.io/%s/" % r["name"]
+    """Every repo has a page here: its own site (its index page), or its README shown by readme.js. Same rule as stats.js."""
+    return SITES.get(r["name"]) or "https://larryzpl123.github.io/%s/" % r["name"]
 
 
 def title_html(r):
-    site = site_url(r)
-    if not site:
-        return '<a href="%s" target="_blank" rel="noopener">%s</a>' % (html.escape(r["html_url"]), html.escape(r["name"]))
     return ('<a href="%s">%s</a><a class="code" href="%s" target="_blank" rel="noopener" title="Repository on GitHub">Repo &rarr;</a>'
-            % (html.escape(site), html.escape(r["name"]), html.escape(r["html_url"])))
+            % (html.escape(site_url(r)), html.escape(r["name"]), html.escape(r["html_url"])))
 
 
 def build(repos):

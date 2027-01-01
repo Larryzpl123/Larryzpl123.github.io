@@ -5,6 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>404 · Peilin Larry Zhong</title>
 <meta name="robots" content="noindex" />
+<script>
+  // An address inside one of my repositories (/<repo>/..., with no page of its own here): show its README or Markdown file with
+  // readme.html, or send any other file (a PDF, a picture) to GitHub. If there is no such thing, this page shows as usual.
+  (function () {
+    var p = location.pathname, m = p.match(/^\/([\w.\-]+)(?:\/(.*))?$/);
+    if (window.NO_README || !m || m[1] === 'works' || (m[2] === undefined && /\.\w+$/.test(m[1]))) return;
+    var el = document.documentElement, back = function () { el.style.visibility = ''; }, x = (m[2] || '').match(/\.(\w+)$/);
+    el.style.visibility = 'hidden';
+    if (x && !/^(md|html?)$/i.test(x[1])) {
+      fetch('https://raw.githubusercontent.com/Larryzpl123/' + m[1] + '/HEAD/' + m[2], { method: 'HEAD' }).then(function (r) {
+        if (r.ok) location.replace('https://github.com/Larryzpl123/' + m[1] + '/blob/HEAD/' + m[2]); else back();
+      }).catch(back);
+    } else fetch('/readme.html').then(function (r) { if (!r.ok) throw r; return r.text(); })
+      .then(function (h) { back(); document.open(); document.write(h); document.close(); }).catch(back);
+  })();
+</script>
 <link rel="icon" href="/favicon.ico" sizes="32x32" />
 <link id="favicon" rel="icon" type="image/svg+xml" href="/favicon-dark.svg" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

@@ -389,13 +389,11 @@
         list.length + (list.length === 1 ? ' repository' : ' repositories');
       var slice = list.slice((state.page - 1) * PER, state.page * PER);
       root.innerHTML = slice.length ? slice.map(function (r) {
-        // a repo with its own Pages site opens that site (its README page or its own index); a small Repo button keeps the repo
+        // every repo has a page here: its own site (its index page), or its README shown by readme.js; a small Repo button keeps the repo
         // one click away. Same rule as render_projects.py.
-        var site = SITES[r.name] || (r.pages ? (r.name.toLowerCase() === 'larryzpl123.github.io' ? 'https://larryzpl123.github.io/' : 'https://larryzpl123.github.io/' + r.name + '/') : '');
-        return '<article class="repo"><h3>' + (site
-            ? '<a href="' + esc(site) + '">' + esc(r.name) + '</a><a class="code" href="' + esc(r.url) + '" target="_blank" rel="noopener" title="Repository on GitHub">Repo &rarr;</a>'
-            : '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a>') +
-'</h3>' +
+        var site = SITES[r.name] || 'https://larryzpl123.github.io/' + r.name + '/';
+        return '<article class="repo"><h3><a href="' + esc(site) + '">' + esc(r.name) + '</a><a class="code" href="' + esc(r.url) +
+          '" target="_blank" rel="noopener" title="Repository on GitHub">Repo &rarr;</a></h3>' +
           (r.desc ? '<p>' + esc(r.desc) + '</p>' : '') + '<div class="project-meta">' + cells(repoCells(r)) + '</div></article>';
       }).join('') : '<p class="empty">No repositories match.</p>';
       align([].slice.call(root.querySelectorAll('.project-meta')), W);

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>mi-bci-failure-diagnosis · Peilin Larry Zhong</title>
+<meta name="description" content="Diagnosing motor-imagery failure: a four-step framework (analysis code and derived results)" />
+<meta property="og:title" content="mi-bci-failure-diagnosis" />
+<meta property="og:description" content="Diagnosing motor-imagery failure: a four-step framework (analysis code and derived results)" />
+<link rel="canonical" href="https://larryzpl123.github.io/mi-bci-failure-diagnosis/" />
+<!-- made by render_readmes.py from readme.html -->
+<!-- shows the README of github.com/Larryzpl123/<repo> at larryzpl123.github.io/<repo>/, fetched when the page opens (readme.js).
+     render_readmes.py copies this file to <repo>/index.html; 404.html uses it for every other address inside a repository -->
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link id="favicon" rel="icon" type="image/svg+xml" href="/favicon-dark.svg" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<script>
+  (function () {
+    var mode = null;   // the visitor's own choice from the toggle; none -> dark
+    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') mode = t; } catch (e) {}
+    var eff = mode || 'dark';
+    var r = document.documentElement;
+    try { if (localStorage.getItem('rail') === 'off') r.setAttribute('data-rail', 'off'); } catch (e) {}
+    r.setAttribute('data-mode', eff);
+    if (eff === 'light') r.setAttribute('data-theme', 'light'); else r.removeAttribute('data-theme');
+    function fav() { var l = document.getElementById('favicon'); if (l) l.href = '/' + (r.getAttribute('data-theme') === 'light' ? 'favicon-light.svg' : 'favicon-dark.svg'); }
+    fav();
+    new MutationObserver(fav).observe(r, { attributes: true, attributeFilter: ['data-theme'] });
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,300..700&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="/rail.css" />
+<link rel="stylesheet" href="/readme.css" />
+</head>
+<body class="no-rail">
+<div class="wrap">
+  <nav>
+    <a class="brand" href="/">L.Z. &mdash; '27</a>
+    <span class="nav-right">
+      <span class="nav-links"><a href="/">Home</a> <a href="/lab.html">Explorables</a> <a href="/projects.html" aria-current="page">Projects</a> <a href="/cv.html">CV</a></span>
+      <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="rail-toggle" type="button" aria-label="Hide section rail" title="Hide section rail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path class="rt-bar" d="M15 4.5v15"/></svg></button>
+    </span>
+  </nav>
+  <div class="col">
+  <div class="kicker"></div>
+  <main class="md"><p class="wait">Loading&hellip;</p><noscript><p>This page shows a README from <a href="https://github.com/Larryzpl123">github.com/Larryzpl123</a> and needs JavaScript.</p></noscript></main>
+  </div>
+  <footer><div>&copy; 2027 Peilin Larry Zhong</div><div><a href="/projects.html">All projects</a></div></footer>
+</div>
+<script>
+  (function () {
+    const root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    const LABEL = { light: 'Switch to dark theme', dark: 'Switch to light theme' };
+    function apply(mode) {
+      root.setAttribute('data-mode', mode);
+      if (mode === 'light') root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+      btn.setAttribute('title', LABEL[mode]); btn.setAttribute('aria-label', LABEL[mode]);
+    }
+    let mode = root.getAttribute('data-mode') === 'dark' ? 'dark' : 'light';
+    apply(mode);
+    btn.addEventListener('click', function () { mode = mode === 'light' ? 'dark' : 'light'; apply(mode); try { localStorage.setItem('theme', mode); } catch (e) {} });
+  })();
+</script>
+<script src="/marked.js"></script>
+<script src="/readme.js"></script>
+</body>
+</html>
