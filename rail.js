@@ -6,9 +6,23 @@
     var r = rail(); if (!r) return;
     var f = r.querySelector('.rail-fill'), tr = r.querySelector('.rail-track'), cur = r.querySelector('a[aria-current] i');
     if (!f || !tr) return;
+    var dots = r.querySelectorAll('a i');     // the line runs from the first dot to the last, which are centred on one- or two-line labels
+    if (dots.length && dots[0].offsetWidth) {
+      var box = r.getBoundingClientRect(), a0 = dots[0].getBoundingClientRect(), a1 = dots[dots.length - 1].getBoundingClientRect();
+      tr.style.top = (a0.top + a0.height / 2 - box.top) + 'px'; tr.style.bottom = (box.bottom - a1.top - a1.height / 2) + 'px';
+    }
     if (!cur) { f.style.height = '0'; return; }
     var t = tr.getBoundingClientRect().top, d = cur.getBoundingClientRect();
     f.style.height = Math.max(0, d.top + d.height / 2 - t) + 'px';
+  }
+  // long labels wrap in full if the rail has the height, up to four lines; with many sections fewer lines, at worst one each
+  function fit() {
+    var r = rail(); if (!r) return;
+    var as = [].slice.call(r.querySelectorAll('a'));
+    function fits() { return as.reduce(function (h, a) { return h + a.offsetHeight + 8; }, -8) <= r.clientHeight; }
+    r.classList.remove('dense');
+    for (var n = 4; n > 1; n--) { r.style.setProperty('--lines', n); if (fits()) return; }
+    r.classList.add('dense');
   }
   function spy() {
     var r = rail(); if (!r || !r.hasAttribute('data-spy')) return fill();
@@ -75,7 +89,7 @@
     addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   }
   function showButton() { var r = rail(); if (btn && r) btn.hidden = !r.querySelector('a'); }
-  window.Rail = { spy: function () { spy(); showButton(); }, fill: fill };
+  window.Rail = { spy: function () { fit(); spy(); showButton(); }, fill: fill };
   // the button beside the theme toggle hides the rail and centres the page, or brings the rail back;
   // the choice is kept in localStorage, so every page (and every open tab) follows it
   var tog = document.querySelector('.rail-toggle'), root = document.documentElement;
@@ -92,8 +106,9 @@
   addEventListener('storage', function (e) { if (e.key === 'rail') setRail(e.newValue === 'off'); });
   railLabel();
   addEventListener('scroll', function () { spy(); dropHash(); }, { passive: true });
-  addEventListener('resize', spy);
-  function start() { setupButton(); showButton(); spy(); }
+  addEventListener('resize', function () { fit(); spy(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(); spy(); });
+  function start() { setupButton(); showButton(); fit(); spy(); }
   // this script sits at the end of <body>, so the rail already exists: mark it now, before the first paint,
   // with transitions off; mark it again once the browser has restored the scroll position on reload
   var r0 = rail(); if (r0) r0.classList.add('rail-init');

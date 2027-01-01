@@ -111,7 +111,6 @@
   .textLayer ::selection{background:rgba(31,58,95,.28)}
   /* the PDF as plain text, for readers that cannot see the page images (screen readers, crawlers); not shown */
   /* long headings: the rail label stops at the window edge with an ellipsis (hover shows the whole heading) */
-  @media (min-width:1320px){ .rail a b{max-width:calc(100vw - var(--cl) - 1100px - 56px - 84px);overflow:hidden;text-overflow:ellipsis} }
   .pdf-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
   @media (min-width:1240px){ .wrap{margin-left:max(0px,calc((100vw - 1100px) / 2 - 100px));margin-right:auto} }
   @media (max-width:768px){ .wrap{padding:0 24px 80px} nav{padding:22px 0} .nav-links{gap:18px;font-size:11px} }
