@@ -1,0 +1,32 @@
+# Builds another repository's README pages with this site's look, for repositories whose text contains "{{" or "{%" (maths
+# such as F_{{i},0}). GitHub's own build takes those for Jekyll template code and fails, and the page then stops updating.
+# The braces are kept apart only in the temporary copy that is built and joined again in the result; nothing is committed
+# to the repository. Called from a short workflow in that repository, whose Pages source must be "GitHub Actions":
+#   jobs:
+#     site:
+#       uses: Larryzpl123/Larryzpl123.github.io/.github/workflows/readme-site.yml@main
+name: README site (called by other repositories)
+on:
+  workflow_call:
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Prepare the temporary copy
+        run: |
+          # an invisible character (U+2060) between the two braces
+          find . -name .git -prune -o -type f \( -iname '*.md' -o -iname '*.markdown' \) -print0 |
+            xargs -0 -r perl -CSD -Mutf8 -pi -e 's/\{(?=[{%])/{\x{2060}/g'
+          printf 'remote_theme: Larryzpl123/site-theme\nplugins:\n  - jekyll-remote-theme\n' > _config.yml
+      - uses: actions/jekyll-build-pages@v1
+      - name: Join the braces again
+        run: |
+          sudo find _site -type f \( -name '*.html' -o -iname '*.md' -o -iname '*.markdown' \) -print0 |
+            sudo xargs -0 -r perl -CSD -Mutf8 -pi -e 's/\x{2060}//g'
+      - uses: actions/upload-pages-artifact@v5
+      - id: deploy
+        uses: actions/deploy-pages@v5
